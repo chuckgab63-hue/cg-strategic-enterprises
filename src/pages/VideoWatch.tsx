@@ -75,7 +75,9 @@ export default function VideoWatch() {
         </video>
         <figcaption className="text-slate-400 text-sm leading-relaxed mt-3">
           {file.seconds} {lang === 'es' ? 'segundos' : 'seconds'} &middot;{' '}
-          {file.captions ? t.captionsNote : t.noCaptionsNote}
+          {/* Three cases, not two: a captions file, words burnt into a narrated
+              picture, and on-screen text with no narration at all. */}
+          {file.captions ? t.captionsNote : file.burntInCaptions ? t.burntInNote : t.noCaptionsNote}
         </figcaption>
       </figure>
 

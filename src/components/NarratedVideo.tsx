@@ -2,11 +2,11 @@ import { useAfterPageLoad } from '../lib/deferred';
 import type { VideoFile } from '../config/videos';
 
 // The player for every narrated clip on the site: the meal-prep demo in the
-// hero of /meal-prep-ordering (English and Spanish), and the site-and-admin
-// tours on /pest-control and /lawn-care. Which file, which captions track and
-// which track label all come from the one row in src/config/videos.ts that the
-// caller hands over, so a page can never end up playing one language under
-// another's captions.
+// hero of /meal-prep-ordering (English and Spanish), the site-and-admin tours
+// on /pest-control and /lawn-care, and the DM Rescue ad on /dm-rescue. Which
+// file, which captions track and which track label all come from the one row
+// in src/config/videos.ts that the caller hands over, so a page can never end
+// up playing one language under another's captions.
 //
 // It plays only when the visitor asks for it. There is no autoplay of any kind,
 // muted or not: these clips are narrated, each is the reason its section exists
@@ -18,9 +18,11 @@ import type { VideoFile } from '../config/videos';
 // until a person starts it. The home page's phoenix clip needs all that
 // machinery (src/components/PhoenixHero.tsx) because it plays itself.
 //
-// Captions are a real track, not burnt in, and marked `default` so they are on
-// from the first frame -- the narration carries the whole tour, and a visitor
-// watching in a quiet office is the normal case, not the exception.
+// Where there is a captions file it is a real track, marked `default` so it is
+// on from the first frame -- the narration carries the whole tour, and a
+// visitor watching in a quiet office is the normal case, not the exception.
+// The DM Rescue ad is the exception to the file, not to the captions: its
+// words are burnt into the picture, so it ships no .vtt and gets no track.
 //
 // The poster arrives after the load event, not with the markup. preload="none"
 // holds back the video but not the poster attribute, so without this the still
@@ -71,9 +73,13 @@ export default function NarratedVideo({
           slate-800 hairline, over the dark surface. overflow-hidden is what
           makes the video's own corners follow the border's. */}
       <div className="overflow-hidden rounded-3xl border border-slate-800 bg-slate-900/60 shadow-[0_8px_30px_rgba(2,6,23,0.6)]">
-        {/* aspect-video plus the file's own width and height: the box is 16:9
-            from the first paint, before the poster or a single frame arrives,
-            so nothing shifts under it (CLS stayed 0 in every run). */}
+        {/* The file's own shape, from its own width and height, so the box is
+            the right size from the first paint -- before the poster or a
+            single frame arrives -- and nothing shifts under it (CLS stayed 0
+            in every run). An explicit aspect-ratio rather than Tailwind's
+            aspect-video, because the DM Rescue ad is 9:16 and a 16:9 class
+            would letterbox it into a strip. The caller gives the column its
+            width; this only has to not fight it. */}
         <video
           controls
           playsInline
@@ -82,13 +88,19 @@ export default function NarratedVideo({
           width={video.width}
           height={video.height}
           aria-label={label}
-          className="block aspect-video h-auto w-full bg-brand-ink"
+          style={{ aspectRatio: `${video.width} / ${video.height}` }}
+          className="block h-auto w-full bg-brand-ink"
         >
           {/* Sources before tracks: the parser expects them in that order. */}
           <source src={video.mp4} type="video/mp4" />
           {/* srclang is the clip's own narration language: there is no second
-              track to choose between. */}
-          <track kind="captions" srcLang={video.lang} label={video.captionsLabel} src={video.captions} default />
+              track to choose between. A clip whose words are burnt into the
+              picture ships no .vtt, and gets no track element rather than one
+              pointing at a file that is not there -- src="" resolves to the
+              page itself, and the browser downloads the HTML and fails on it. */}
+          {video.captions && (
+            <track kind="captions" srcLang={video.lang} label={video.captionsLabel} src={video.captions} default />
+          )}
         </video>
       </div>
       {caption && <figcaption className="mt-3 text-sm leading-relaxed text-slate-400">{caption}</figcaption>}

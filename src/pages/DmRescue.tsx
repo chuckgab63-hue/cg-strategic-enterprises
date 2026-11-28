@@ -8,7 +8,7 @@ import RescueBundleCard from '../components/RescueBundleCard';
 import NarratedVideo from '../components/NarratedVideo';
 import { bookingUrl } from '../config/booking';
 import { DM_RESCUE as OFFER, OFFER_CURRENCY, RESCUE_BUNDLE_ANCHOR, DM_RESCUE_DONE_FOR_YOU_ANCHOR, dmRescueSignupUrl } from '../config/offers';
-import { DM_RESCUE_FEATURED_AD } from '../config/videos';
+import { DM_RESCUE_FEATURED_AD, videoJsonLdText } from '../config/videos';
 import rescueBundle from '../i18n/rescueBundle';
 import { INSTAGRAM_DM_URL } from '../config/social';
 import { ORGANIZATION_ID, SITE_URL } from '../config/site';
@@ -143,6 +143,9 @@ export default function DmRescue() {
   const lang = useLang();
   const lp = useLocalePath();
 
+  /** The ad for this language, or undefined where there is no cut in it. */
+  const featuredAd = DM_RESCUE_FEATURED_AD[lang];
+
   const crumbs = [
     { name: t.breadcrumbs.home, path: '/' },
     { name: t.breadcrumbs.here, path: DM_RESCUE_PATH },
@@ -248,13 +251,27 @@ export default function DmRescue() {
         </div>
       </section>
 
-      {/* The featured ad slot. DM_RESCUE_FEATURED_AD is null until there is an
-          ad to show, and then this whole section does not render -- an empty
-          frame on a sales page is worse than no frame. */}
-      {DM_RESCUE_FEATURED_AD && (
+      {/* The featured ad. There is an English cut and no Spanish one, so this
+          section is absent from /es/dm-rescue entirely rather than showing an
+          English ad under Spanish copy -- an empty frame, or one a reader
+          cannot follow, is worse than no frame.
+
+          The VideoObject sits inside the condition with the player, so the
+          page never describes a clip it is not showing. /missed-call-rescue
+          and /meal-prep-ordering do the same for the clips in their heroes,
+          and the clip's own watch page (/videos/dm-rescue-demo) carries it
+          too: a sales page that plays a video and says nothing about it is a
+          video Search Console will not index at all.
+
+          No autoplay and no `muted`: the ad is narrated, so a visitor who
+          presses play and hears silence would think it was broken.
+          preload="none" means not a byte of the 5.3 MB arrives until they do
+          press play (src/components/NarratedVideo.tsx). */}
+      {featuredAd && (
         <ServiceSection title={t.featuredVideo.title}>
+          <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: videoJsonLdText(featuredAd) }} />
           <div className="mx-auto w-full max-w-sm">
-            <NarratedVideo video={DM_RESCUE_FEATURED_AD} label={t.featuredVideo.title} />
+            <NarratedVideo video={featuredAd} label={t.featuredVideo.title} />
           </div>
         </ServiceSection>
       )}

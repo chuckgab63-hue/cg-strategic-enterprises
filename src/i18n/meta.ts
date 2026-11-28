@@ -588,11 +588,11 @@ export const SITE_ROUTES: SiteRoute[] = [
     meta: {
       en: {
         title: `Instagram Auto-Reply Demo: DM Rescue | ${SHORT_NAME}`,
-        description: 'An 18-second look at DM Rescue: a customer messages at 9pm, gets an answer in seconds, and the owner gets a text. Instagram and Facebook replies on autopilot.',
+        description: 'A 27-second ad for DM Rescue: a customer asks for a quote, the reply goes out in seconds with your prices and a booking link, and you get a text with the lead.',
       },
       es: {
         title: `Demo de respuestas automáticas: DM Rescue | ${SHORT_NAME}`,
-        description: 'Un video de 18 segundos sobre DM Rescue: un cliente escribe a las 9 de la noche, recibe respuesta en segundos y el dueño recibe un mensaje de texto.',
+        description: 'Un anuncio de 27 segundos sobre DM Rescue: un cliente pide una cotización, la respuesta sale en segundos con sus precios y un enlace para agendar, y usted recibe un texto.',
       },
     },
     og: {
@@ -601,12 +601,12 @@ export const SITE_ROUTES: SiteRoute[] = [
       height: 630,
       type: 'video.other',
       alt: {
-        en: 'DM Rescue demo video: an instant reply to an Instagram message at 9pm',
-        es: 'Video de DM Rescue: una respuesta al instante a un mensaje de Instagram',
+        en: 'DM Rescue ad: an instant reply to a customer asking for a quote on Instagram',
+        es: 'Anuncio de DM Rescue: una respuesta al instante a un cliente que pide una cotización',
       },
-      video: { path: '/videos/dm-rescue-reel.mp4', type: 'video/mp4', width: 1080, height: 1920 },
+      video: { path: '/videos/dm-rescue-ad.mp4', type: 'video/mp4', width: 1080, height: 1920 },
     },
-    lastmod: '2026-11-23',
+    lastmod: '2026-11-28',
     langs: ['en'],
   },
   {

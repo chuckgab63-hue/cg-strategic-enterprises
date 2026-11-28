@@ -37,6 +37,14 @@ export type VideoFile = {
   height: number;
   seconds: number;
   uploadDate: string;
+  /**
+   * The clip is narrated aloud AND its words are burnt into the picture, so it
+   * ships no .vtt. Only the line under the player on a watch page reads this:
+   * without it that line says "on-screen text rather than narration", which is
+   * true of the reels and false of the ad. Omitted means the usual pair --
+   * narration with a captions file, or neither.
+   */
+  burntInCaptions?: boolean;
   /** The VideoObject's name and description, in the clip's own language. */
   name: string;
   description: string;
@@ -162,35 +170,25 @@ export const RESCUE_VIDEO: Record<Lang, VideoFile> = {
 };
 
 /**
- * The two vertical reels, made for Instagram and reused on their own watch
- * pages. They differ from every row above in three ways that matter to the
- * markup: they are 1080x1920 rather than 16:9, they are short enough to be
- * measured in seconds rather than minutes, and they carry no captions file —
- * their words are burnt-in on-screen text, not narration, so the watch page
- * prints them as a transcript instead of shipping a .vtt with invented
- * timings.
+ * The vertical clips, made for Instagram and reused on their own watch pages.
+ * They differ from every row above in three ways that matter to the markup:
+ * they are 1080x1920 rather than 16:9, they are short enough to be measured in
+ * seconds rather than minutes, and they carry no captions file — their words
+ * are burnt into the picture, so the watch page prints them as a transcript
+ * instead of shipping a .vtt with invented timings.
  *
- * `captions` is empty for both, and the player omits the track element rather
- * than pointing at a file that is not there.
+ * `captions` is empty, and the player omits the track element rather than
+ * pointing at a file that is not there.
  *
  * dm-call-manta-reel.mp4 is the already-compressed cut of that reel
  * (dm-call-manta-reel-ad.mp4 in the Runway folder, 6.7 MB against 12.8 MB for
  * the master, same 24s and same 1080x1920).
+ *
+ * The DM Rescue reel that used to sit here is gone: its burnt-in text quoted
+ * the done-for-you $397 + $129, which is no longer what DM Rescue is sold as.
+ * DM_RESCUE_AD below replaces it, on the same watch page.
  */
 export const REEL_VIDEO = {
-  dmRescue: {
-    mp4: '/videos/dm-rescue-reel.mp4',
-    poster: '/videos/dm-rescue-reel-poster.jpg',
-    captions: '',
-    captionsLabel: '',
-    lang: 'en',
-    width: 1080,
-    height: 1920,
-    seconds: 18, // 17.50s in the file
-    uploadDate: UPLOADED_TODAY,
-    name: `DM Rescue: instant Instagram and Facebook replies — ${BUSINESS_NAME}`,
-    description: 'An 18-second look at DM Rescue. A customer messages a business at 9:14 at night, nobody answers, and they message the next business instead. With DM Rescue the reply goes out in seconds and the owner gets a text the moment someone reaches out. $397 to set up and $129 a month, or $697 and $199 bundled with Missed-Call Rescue.',
-  },
   manta: {
     mp4: '/videos/dm-call-manta-reel.mp4',
     poster: '/videos/dm-call-manta-reel-poster.jpg',
@@ -207,23 +205,54 @@ export const REEL_VIDEO = {
 } as const satisfies Record<string, VideoFile>;
 
 /**
- * The featured ad slot on /dm-rescue.
+ * The DM Rescue ad: the vertical cut, 1080x1920, narrated with the words burnt
+ * into the picture. It is the subject of /videos/dm-rescue-demo and it plays in
+ * the featured slot on /dm-rescue, so both read this one row.
  *
- * `null` means the page renders no video section at all, which is deliberate:
- * an empty frame or a "coming soon" box on a live sales page is worse than
- * nothing. Set this to a VideoFile and the section appears, titled by
- * `featuredVideo.title` in src/i18n/dmRescue.ts, in both languages.
+ * The file shipped here is the web cut, 5.3 MB against 27 MB for the master in
+ * the Runway folder ("DM Rescue ad - final - vertical 9x16 (2026-11-28).mp4"),
+ * two-pass x264 at 1600k with faststart, same 26.27s and same 1080x1920. There
+ * is no .webm: no other clip on the site has one, and a second encode of every
+ * video to save a few hundred KB on browsers that all take H.264 is not a trade
+ * worth making.
  *
- * Reserved for the vertical ad planned in Phase 7 of the launch brief (25s,
- * 1080x1920, "Plans from $97/mo" on screen). Do NOT point this at
- * REEL_VIDEO.dmRescue: that reel's burnt-in text still quotes the done-for-you
- * $397 + $129, which is no longer what this page leads with.
- *
- * One entry, not one per language: the ad is one cut with on-screen text, and a
- * Spanish version would be its own VideoFile here (Record<Lang, VideoFile>)
- * rather than the English file shown on a Spanish page.
+ * `description` below is written from what is on the screen and in the
+ * narration, in the order the ad says it, so the structured data claims nothing
+ * the clip does not show — the same rule the rows above follow.
  */
-export const DM_RESCUE_FEATURED_AD: VideoFile | null = null;
+export const DM_RESCUE_AD: VideoFile = {
+  mp4: '/videos/dm-rescue-ad.mp4',
+  poster: '/videos/dm-rescue-ad-poster.webp',
+  captions: '',
+  captionsLabel: '',
+  burntInCaptions: true,
+  lang: 'en',
+  width: 1080,
+  height: 1920,
+  seconds: 27, // 26.27s in the file
+  uploadDate: '2026-11-28T18:00:00-05:00',
+  name: `DM Rescue: instant Instagram and Facebook replies, 7 days free — ${BUSINESS_NAME}`,
+  description: 'A 27-second ad for DM Rescue, narrated, with the words on screen. Miss a DM and you just missed a customer: a roofer, an HVAC technician, a barber, a food truck cook and a landscaper are all mid-job while the phone keeps buzzing. A customer asks "How much for a quote?" and DM Rescue answers in seconds with a warm welcome, the prices, a booking link and buttons for price, booking and the menu. The owner is texted every new lead and books the job. Set it up yourself in 10 minutes, try it free for 7 days, then $97 a month.',
+};
+
+/**
+ * The featured ad slot on /dm-rescue, per language.
+ *
+ * A language with no entry renders no video section at all, which is
+ * deliberate: an empty frame or an English ad under Spanish copy is worse than
+ * no frame. The section is titled by `featuredVideo.title` in
+ * src/i18n/dmRescue.ts.
+ *
+ * English only, and keyed by language rather than a single row, for the reason
+ * the tours are English only (src/components/TourVideo.tsx): the ad is one cut
+ * with English words burnt into the picture and English narration, so there is
+ * nothing to show a Spanish reader until a Spanish cut exists. When there is
+ * one, it is its own VideoFile under `es` here and /es/dm-rescue picks it up
+ * with no other change.
+ */
+export const DM_RESCUE_FEATURED_AD: Partial<Record<Lang, VideoFile>> = {
+  en: DM_RESCUE_AD,
+};
 
 /** The id on the Missed-Call Rescue figure, so #rescue-video reaches the player. */
 export const RESCUE_VIDEO_ANCHOR = 'rescue-video';

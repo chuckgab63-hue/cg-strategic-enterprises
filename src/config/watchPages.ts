@@ -18,7 +18,7 @@
 // Spanish hub still lists all six and labels those four.
 
 import type { Lang } from '../i18n/lang.ts';
-import { DEMO_VIDEO, REEL_VIDEO, RESCUE_VIDEO, TOUR_VIDEO, type VideoFile } from './videos.ts';
+import { DEMO_VIDEO, DM_RESCUE_AD, REEL_VIDEO, RESCUE_VIDEO, TOUR_VIDEO, type VideoFile } from './videos.ts';
 import { DM_RESCUE_PATH, MISSED_CALL_RESCUE_PATH, RESCUE_BUNDLE_ANCHOR } from './offers.ts';
 
 export const VIDEOS_HUB_PATH = '/videos';
@@ -50,8 +50,12 @@ export const WATCH_PAGES: WatchPage[] = [
     campaign: 'video-missed-call-rescue',
   },
   {
+    // The slug is older than the clip on it: it used to be the $397 + $129
+    // reel, and it is now the self-serve ad. Kept as it is because the URL is
+    // indexed and linked from /dm-rescue -- the page is still about one video
+    // showing DM Rescue answering a message.
     slug: 'dm-rescue-demo',
-    video: { en: REEL_VIDEO.dmRescue },
+    video: { en: DM_RESCUE_AD },
     offer: DM_RESCUE_PATH,
     campaign: 'video-dm-rescue',
   },

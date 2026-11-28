@@ -50,6 +50,8 @@ const en = {
   captionsNote: 'Captions are available in the player.',
   /** The reels have no captions track, so the transcript is the only text. */
   noCaptionsNote: 'This video has on-screen text rather than narration; the words are below.',
+  /** Narrated AND captioned on screen, so neither note above is true of it. */
+  burntInNote: 'This video is narrated, with the words on screen as it plays; they are below as well.',
   bookCta: 'Book a 30-minute intro call',
   bookNote: 'Free, and we rarely need the whole half hour.',
   backToHub: 'All demo videos',
@@ -66,15 +68,18 @@ const en = {
     },
     'dm-rescue-demo': {
       heading: 'DM Rescue: an instant reply to every Instagram and Facebook message',
-      intro: 'Someone messages a business at 9:14 at night. Nobody answers, so they message the next business instead. This is what happens with DM Rescue switched on, and what the owner gets on their phone.',
+      intro: 'The DM Rescue ad in full. A roofer, an HVAC technician, a barber, a food truck cook and a landscaper are all mid-job while the phone keeps buzzing. Then the question arrives, DM Rescue answers it in seconds with a welcome, the prices and a booking link, and the owner gets a text with the lead.',
       cta: 'See the DM Rescue offer',
+      // The words as they appear and are spoken, in order. The lines in
+      // quotation marks are the message thread and the alert on the screen.
       transcript: [
-        '9:14 PM. Still cooking.',
-        "Nobody's answering. They DM the next business.",
-        'With DM Rescue...',
-        '...they get an answer in seconds.',
-        'And you get a text, the moment they reach out.',
-        'DM Rescue. Instant replies to every Instagram & Facebook message. Text alerts to you. $397 setup + $129/mo. Pair it with Missed-Call Rescue: $697 + $199/mo. DM us DEMO, @cgstrategic.dev',
+        'Missed a DM? You just missed a customer.',
+        "You're on a roof, under a sink, behind the chair… and your phone won't stop.",
+        'DM Rescue replies instantly, with a warm welcome, your prices, and a booking link.',
+        'On the phone: "Hi! How much for a quote?" — "Hey, thanks for reaching out! Here\'s our pricing and a link to book." Price. Book. Menu.',
+        'Then it texts you every new lead — "New DM lead: someone asked for a quote, just now" — so you just book the job.',
+        'Set it up yourself in 10 minutes. Try free for 7 days.',
+        'DM Rescue, by CG Strategic. Try free for 7 days: cgstrategic.dev/dm-rescue. $97/mo after the 7-day free trial.',
       ],
     },
     'meal-prep-ordering-tour': {
@@ -118,6 +123,7 @@ const es: {
   transcriptHeading: string;
   captionsNote: string;
   noCaptionsNote: string;
+  burntInNote: string;
   bookCta: string;
   bookNote: string;
   backToHub: string;
@@ -138,6 +144,7 @@ const es: {
   transcriptHeading: 'Transcripción',
   captionsNote: 'Los subtítulos están disponibles en el reproductor.',
   noCaptionsNote: 'Este video lleva texto en pantalla en lugar de narración; las palabras están abajo.',
+  burntInNote: 'Este video lleva narración y el texto en pantalla mientras se reproduce; las palabras también están abajo.',
   // The "(Página en inglés.)" stays: the cal.com booking page has no Spanish.
   bookCta: 'Agende una llamada de 30 minutos',
   bookNote: 'Gratis, y casi nunca usamos la media hora completa. (Página en inglés.)',

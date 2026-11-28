@@ -106,12 +106,14 @@ const en = {
   },
 
   /**
-   * The featured video slot. Only used when a video is configured
-   * (DM_RESCUE_FEATURED_VIDEO in src/config/videos.ts); the section does not
-   * render at all otherwise, so the page never shows an empty frame.
+   * The featured video slot. Only used in a language that has a cut of the ad
+   * (DM_RESCUE_FEATURED_AD in src/config/videos.ts); the section does not
+   * render at all otherwise, so the page never shows an empty frame. The
+   * Spanish title below is written and waiting for a Spanish cut — today
+   * /es/dm-rescue shows no video section.
    */
   featuredVideo: {
-    title: 'See it in 25 seconds',
+    title: 'See it in 27 seconds',
   },
 
   problem: {
@@ -278,7 +280,7 @@ const es: typeof en = {
   },
 
   featuredVideo: {
-    title: 'Véalo en 25 segundos',
+    title: 'Véalo en 27 segundos',
   },
 
   problem: {
