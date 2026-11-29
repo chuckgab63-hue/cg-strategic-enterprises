@@ -185,7 +185,7 @@ export const RESCUE_VIDEO: Record<Lang, VideoFile> = {
  * the master, same 24s and same 1080x1920).
  *
  * The DM Rescue reel that used to sit here is gone: its burnt-in text quoted
- * the done-for-you $397 + $129, which is no longer what DM Rescue is sold as.
+ * a paid install that no longer exists -- DM Rescue is self-serve only.
  * DM_RESCUE_AD below replaces it, on the same watch page.
  */
 export const REEL_VIDEO = {

@@ -31,11 +31,15 @@ describe('DM Rescue offer', () => {
     // has to move with it.
     expect(OFFER.fromMonthlyPrice).toBe(97);
     expect(OFFER.trialDays).toBe(7);
-    // The done-for-you install, unchanged, and still what the bundle is made
-    // of (src/config/rescueBundle.test.ts).
+    /*
+      The retired done-for-you figures. They are not an offer any more — no
+      page reads them — and they survive only as the Rescue Bundle's
+      comparison inputs. Pinned so that removing them, which is the right end
+      state, fails here and sends somebody to reprice the bundle on purpose
+      rather than by accident.
+    */
     expect(OFFER.doneForYouSetupPrice).toBe(397);
     expect(OFFER.doneForYouMonthlyPrice).toBe(129);
-    expect(OFFER.liveInBusinessDays).toBe(3);
   });
 
   it('prints the same figures in both languages', () => {
@@ -155,10 +159,13 @@ describe('DM Rescue page copy', () => {
       const t = dmRescue[lang];
       expect(t.pricing.trial, lang).toContain(String(OFFER.trialDays));
       expect(t.pricing.monthly, lang).toContain(offerMoney(OFFER.fromMonthlyPrice, lang));
-      // The done-for-you block is the only place the install figures appear.
-      expect(t.doneForYou.price, lang).toContain(offerMoney(OFFER.doneForYouSetupPrice, lang));
-      expect(t.doneForYou.price, lang).toContain(offerMoney(OFFER.doneForYouMonthlyPrice, lang));
-      expect(t.doneForYou.body, lang).toContain(String(OFFER.liveInBusinessDays));
+      // Nothing visible on this page quotes the retired install any more.
+      const everything = JSON.stringify(t);
+      expect(everything, lang).not.toContain('397');
+      expect(everything, lang).not.toContain('129');
+      // The help card offers a call and names no price at all.
+      expect(t.help.title, lang).not.toContain('$');
+      expect(JSON.stringify(t.help), lang).not.toContain('$');
       // The self-serve prices never mention a setup fee, because there is not
       // one: "no setup fee" is a claim the plan has to keep.
       expect(JSON.stringify(t.pricing), lang).not.toContain('397');
