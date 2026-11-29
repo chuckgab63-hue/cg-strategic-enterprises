@@ -194,7 +194,7 @@ export const DM_RESCUE_AD: VideoFile = {
   height: 1920,
   seconds: 27, // 26.27s in the file
   uploadDate: '2026-11-28T18:00:00-05:00',
-  name: `DM Rescue: instant Instagram DM and comment replies, 7 days free — ${BUSINESS_NAME}`,
+  name: `DM Rescue: instant Instagram DM and keyword comment replies, 7 days free — ${BUSINESS_NAME}`,
   description: 'A 27-second ad for DM Rescue, narrated, with the words on screen. Miss a DM and you just missed a customer: a roofer, an HVAC technician, a barber, a food truck cook and a landscaper are all mid-job while the phone keeps buzzing. A customer asks "How much for a quote?" and DM Rescue answers in seconds with a warm welcome, the prices, a booking link and buttons for price, booking and the menu. The owner is texted every new lead and books the job. Set it up yourself in 10 minutes, try it free for 7 days, then $97 a month.',
 };
 

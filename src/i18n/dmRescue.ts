@@ -61,7 +61,7 @@ interface Included {
 const en = {
   eyebrow: 'Self-serve',
   name: 'DM Rescue',
-  tagline: "Every Instagram DM and comment gets an answer in seconds, even when you're on a job.",
+  tagline: "Every new Instagram DM gets an answer in seconds, and so does any comment with your keyword, even when you're on a job.",
   title: 'Stop losing customers in your DMs.',
   intro: `People ask for prices, menus and quotes in your Instagram DMs and under your posts. If nobody answers fast, they message the next business. DM Rescue answers instantly, sends your menu, quote form or booking link, and texts you so you can take it from there. You can switch it on yourself in a few minutes, and the first ${OFFER.trialDays} days are free.`,
 
@@ -126,8 +126,8 @@ const en = {
     intro: `Everything below is in every plan — no per-message charge and no setup fee. Plans from ${fromMonthlyEn}/mo, and the first ${OFFER.trialDays} days are free.`,
     items: {
       autoReply: {
-        title: 'An instant auto-reply to every new message',
-        body: 'Every new Instagram DM gets an answer in seconds, and so does anyone who comments on a post, written in your voice rather than a stock greeting.',
+        title: 'An instant auto-reply to every new conversation',
+        body: 'Every new Instagram DM gets an answer in seconds, and so does anyone who comments your keyword on a post, written in your voice rather than a stock greeting.',
       },
       keywords: {
         title: 'Keyword replies that send the right link',
@@ -237,7 +237,7 @@ const en = {
   // Structured data only; never shown on the page.
   schema: {
     name: 'DM Rescue',
-    category: 'Automated Instagram DM and comment replies',
+    category: 'Automated Instagram DM and keyword comment replies',
     audience: 'Local service businesses',
     planOffer: `Plans from ${fromMonthlyEn} a month, with a ${OFFER.trialDays}-day free trial`,
   },
@@ -246,7 +246,7 @@ const en = {
 const es: typeof en = {
   eyebrow: 'Autoservicio',
   name: 'Rescate de Mensajes',
-  tagline: 'Cada mensaje directo y comentario de Instagram recibe respuesta en segundos, incluso cuando usted está en un trabajo.',
+  tagline: 'Cada mensaje directo nuevo de Instagram recibe respuesta en segundos, y también cada comentario con su palabra clave, incluso cuando usted está en un trabajo.',
   title: 'Deje de perder clientes en sus mensajes.',
   intro: `La gente le pregunta precios, menús y cotizaciones por mensaje directo de Instagram y en los comentarios de sus publicaciones. Si nadie contesta rápido, le escriben al siguiente negocio. Rescate de Mensajes contesta al instante, envía su menú, su formulario de cotización o su enlace para agendar, y le manda un mensaje de texto a usted para que siga la conversación desde ahí. Usted lo puede activar por su cuenta en unos minutos, y los primeros ${OFFER.trialDays} días son gratis.`,
 
@@ -293,8 +293,8 @@ const es: typeof en = {
     intro: `Todo lo de abajo va incluido en cualquier plan: sin cargo por mensaje y sin costo de instalación. Planes desde ${fromMonthlyEs} al mes, y los primeros ${OFFER.trialDays} días son gratis.`,
     items: {
       autoReply: {
-        title: 'Una respuesta automática inmediata a cada mensaje nuevo',
-        body: 'Cada mensaje directo nuevo de Instagram recibe respuesta en segundos, y cada comentario en sus publicaciones también, escrita con sus palabras y no con un saludo genérico.',
+        title: 'Una respuesta automática inmediata a cada conversación nueva',
+        body: 'Cada mensaje directo nuevo de Instagram recibe respuesta en segundos, y también quien comenta su palabra clave en una publicación, escrita con sus palabras y no con un saludo genérico.',
       },
       keywords: {
         title: 'Respuestas por palabra clave que envían el enlace correcto',
@@ -400,7 +400,7 @@ const es: typeof en = {
 
   schema: {
     name: 'Rescate de Mensajes (DM Rescue)',
-    category: 'Respuestas automáticas a mensajes directos y comentarios de Instagram',
+    category: 'Respuestas automáticas a mensajes directos de Instagram y a comentarios con palabra clave',
     audience: 'Negocios locales de servicios',
     planOffer: `Planes desde ${fromMonthlyEs} al mes, con ${OFFER.trialDays} días de prueba gratis`,
   },
