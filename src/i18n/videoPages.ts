@@ -37,7 +37,7 @@ const en = {
   hub: {
     eyebrow: 'Demo videos',
     heading: 'Watch what we build',
-    intro: 'Every demo and tour in one place: an AI receptionist taking a call, instant replies to Instagram and Facebook messages, and full walkthroughs of the websites and admin areas behind two live local businesses.',
+    intro: 'Every demo and tour in one place: an AI receptionist taking a call, instant replies to Instagram DMs and comments, and full walkthroughs of the websites and admin areas behind two live local businesses.',
     /** Shown under each card. `%s` is the length in seconds. */
     length: (seconds: number) => `${seconds} seconds`,
     watch: 'Watch',
@@ -66,7 +66,7 @@ const en = {
       transcript: TRANSCRIPTS.missedCallRescueEn,
     },
     'dm-rescue-demo': {
-      heading: 'DM Rescue: an instant reply to every Instagram and Facebook message',
+      heading: 'DM Rescue: an instant reply to every Instagram DM and comment',
       intro: 'The DM Rescue ad in full. A roofer, an HVAC technician, a barber, a food truck cook and a landscaper are all mid-job while the phone keeps buzzing. Then the question arrives, DM Rescue answers it in seconds with a welcome, the prices and a booking link, and the owner gets a text with the lead.',
       cta: 'See the DM Rescue offer',
       // The words as they appear and are spoken, in order. The lines in
@@ -119,7 +119,7 @@ const es: {
   hub: {
     eyebrow: 'Videos de demostración',
     heading: 'Vea lo que construimos',
-    intro: 'Todas las demostraciones y recorridos en un solo lugar: una recepcionista con IA contestando una llamada, respuestas al instante a los mensajes de Instagram y Facebook, y recorridos completos por los sitios web y las áreas de administración de dos negocios locales reales.',
+    intro: 'Todas las demostraciones y recorridos en un solo lugar: una recepcionista con IA contestando una llamada, respuestas al instante a los mensajes directos y comentarios de Instagram, y recorridos completos por los sitios web y las áreas de administración de dos negocios locales reales.',
     length: (seconds: number) => `${seconds} segundos`,
     watch: 'Ver',
     /** The four English-only recordings are labelled on the Spanish hub. */

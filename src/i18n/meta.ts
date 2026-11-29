@@ -319,12 +319,12 @@ export const SITE_ROUTES: SiteRoute[] = [
     path: DM_RESCUE_PATH,
     meta: {
       en: {
-        title: `DM Rescue: Instant Instagram & Facebook Replies | ${SHORT_NAME}`,
-        description: 'Auto-reply to every Instagram DM and Facebook message in seconds, send your menu or quote link, and get a text alert. Plans from $97/mo, 7 days free.',
+        title: `DM Rescue: Instant Instagram DM Replies | ${SHORT_NAME}`,
+        description: 'Auto-reply to every Instagram DM and comment in seconds, send your menu or quote link, and get a text alert. Plans from $97/mo, 7 days free.',
       },
       es: {
-        title: `Rescate de Mensajes: Instagram y Facebook | ${SHORT_NAME}`,
-        description: 'Conteste cada mensaje de Instagram y Facebook en segundos y reciba una alerta por texto. Planes desde $97 al mes, con 7 días gratis.',
+        title: `Rescate de Mensajes: respuestas en Instagram | ${SHORT_NAME}`,
+        description: 'Conteste cada mensaje directo y comentario de Instagram en segundos y reciba una alerta por texto. Planes desde $97 al mes, con 7 días gratis.',
       },
     },
     // Drawn as a 1200x630 card rather than cropped from a master, so there is
@@ -343,8 +343,8 @@ export const SITE_ROUTES: SiteRoute[] = [
       height: 630,
       type: 'website',
       alt: {
-        en: 'DM Rescue: "Stop losing customers in your DMs.", instant replies to every Instagram and Facebook message, 7 days free and plans from $97 a month, from CG Strategic',
-        es: 'Vista previa de DM Rescue: "Stop losing customers in your DMs.", respuestas al instante a cada mensaje de Instagram y Facebook, 7 días gratis y planes desde $97 al mes',
+        en: 'DM Rescue: "Stop losing customers in your DMs.", instant replies to every Instagram DM and comment, 7 days free and plans from $97 a month, from CG Strategic',
+        es: 'Vista previa de DM Rescue: "Stop losing customers in your DMs.", respuestas al instante a cada mensaje directo y comentario de Instagram, 7 días gratis y planes desde $97 al mes',
       },
     },
     lastmod: '2026-11-28',
@@ -549,11 +549,11 @@ export const SITE_ROUTES: SiteRoute[] = [
     meta: {
       en: {
         title: `Demo Videos: AI Answering, Ordering & Websites | ${SHORT_NAME}`,
-        description: 'Watch the demos: an AI receptionist answering a missed call, instant Instagram and Facebook replies, and full tours of the websites and admin areas we build.',
+        description: 'Watch the demos: an AI receptionist answering a missed call, instant Instagram DM and comment replies, and full tours of the websites and admin areas we build.',
       },
       es: {
         title: `Videos: IA, pedidos en línea y sitios web | ${SHORT_NAME}`,
-        description: 'Vea las demostraciones: una recepcionista con IA contestando una llamada perdida, respuestas al instante en Instagram y Facebook, y recorridos por los sitios que construimos.',
+        description: 'Vea las demostraciones: una recepcionista con IA contestando una llamada perdida, respuestas al instante a los mensajes y comentarios de Instagram, y recorridos por los sitios que construimos.',
       },
     },
     lastmod: '2026-11-23',

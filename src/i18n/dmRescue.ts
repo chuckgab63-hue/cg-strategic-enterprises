@@ -61,9 +61,9 @@ interface Included {
 const en = {
   eyebrow: 'Self-serve',
   name: 'DM Rescue',
-  tagline: "Every Instagram and Facebook message gets an answer in seconds, even when you're on a job.",
+  tagline: "Every Instagram DM and comment gets an answer in seconds, even when you're on a job.",
   title: 'Stop losing customers in your DMs.',
-  intro: `People message your Instagram and Facebook Page asking for prices, menus and quotes. If nobody answers fast, they message the next business. DM Rescue answers instantly, sends your menu, quote form or booking link, and texts you so you can take it from there. You can switch it on yourself in a few minutes, and the first ${OFFER.trialDays} days are free.`,
+  intro: `People ask for prices, menus and quotes in your Instagram DMs and under your posts. If nobody answers fast, they message the next business. DM Rescue answers instantly, sends your menu, quote form or booking link, and texts you so you can take it from there. You can switch it on yourself in a few minutes, and the first ${OFFER.trialDays} days are free.`,
 
   /** The primary button everywhere on the page: straight into the app. */
   ctaTrial: `Start your ${OFFER.trialDays}-day free trial`,
@@ -127,7 +127,7 @@ const en = {
     items: {
       autoReply: {
         title: 'An instant auto-reply to every new message',
-        body: 'Every new Instagram DM and Facebook Page message gets an answer in seconds, written in your voice rather than a stock greeting.',
+        body: 'Every new Instagram DM gets an answer in seconds, and so does anyone who comments on a post, written in your voice rather than a stock greeting.',
       },
       keywords: {
         title: 'Keyword replies that send the right link',
@@ -146,8 +146,8 @@ const en = {
         body: 'Regulars who message you every week never get a robot greeting: the welcome fires on a new conversation, not on every message.',
       },
       existingAccounts: {
-        title: 'Runs on your existing business accounts',
-        body: 'Your own Instagram and Facebook Page, the ones your customers already follow. No new app for them to download, and no second inbox for you.',
+        title: 'Runs on the business account you already have',
+        body: 'Your own Instagram account, the one your customers already follow. No new app for them to download, and no second inbox for you.',
       },
     } as Record<DmInclusionKey, Included>,
   },
@@ -189,7 +189,7 @@ const en = {
     {
       id: 'cold-messages',
       question: 'Will it message people cold?',
-      answer: 'No. Instagram and Facebook only allow replies to people who message or comment first. That is exactly what this handles.',
+      answer: 'No. Instagram only allows replies to people who messaged or commented first. That is exactly what this handles.',
     },
     {
       id: 'reply-myself',
@@ -237,7 +237,7 @@ const en = {
   // Structured data only; never shown on the page.
   schema: {
     name: 'DM Rescue',
-    category: 'Automated Instagram and Facebook Page message replies',
+    category: 'Automated Instagram DM and comment replies',
     audience: 'Local service businesses',
     planOffer: `Plans from ${fromMonthlyEn} a month, with a ${OFFER.trialDays}-day free trial`,
   },
@@ -246,9 +246,9 @@ const en = {
 const es: typeof en = {
   eyebrow: 'Autoservicio',
   name: 'Rescate de Mensajes',
-  tagline: 'Cada mensaje de Instagram y Facebook recibe respuesta en segundos, incluso cuando usted está en un trabajo.',
+  tagline: 'Cada mensaje directo y comentario de Instagram recibe respuesta en segundos, incluso cuando usted está en un trabajo.',
   title: 'Deje de perder clientes en sus mensajes.',
-  intro: `La gente le escribe por Instagram y por su página de Facebook preguntando precios, menús y cotizaciones. Si nadie contesta rápido, le escriben al siguiente negocio. Rescate de Mensajes contesta al instante, envía su menú, su formulario de cotización o su enlace para agendar, y le manda un mensaje de texto a usted para que siga la conversación desde ahí. Usted lo puede activar por su cuenta en unos minutos, y los primeros ${OFFER.trialDays} días son gratis.`,
+  intro: `La gente le pregunta precios, menús y cotizaciones por mensaje directo de Instagram y en los comentarios de sus publicaciones. Si nadie contesta rápido, le escriben al siguiente negocio. Rescate de Mensajes contesta al instante, envía su menú, su formulario de cotización o su enlace para agendar, y le manda un mensaje de texto a usted para que siga la conversación desde ahí. Usted lo puede activar por su cuenta en unos minutos, y los primeros ${OFFER.trialDays} días son gratis.`,
 
   ctaTrial: `Empiece su prueba gratis de ${OFFER.trialDays} días`,
   // The "(Página en inglés.)" is the same note the booking link carries, for
@@ -294,7 +294,7 @@ const es: typeof en = {
     items: {
       autoReply: {
         title: 'Una respuesta automática inmediata a cada mensaje nuevo',
-        body: 'Cada mensaje nuevo de Instagram y de su página de Facebook recibe respuesta en segundos, escrita con sus palabras y no con un saludo genérico.',
+        body: 'Cada mensaje directo nuevo de Instagram recibe respuesta en segundos, y cada comentario en sus publicaciones también, escrita con sus palabras y no con un saludo genérico.',
       },
       keywords: {
         title: 'Respuestas por palabra clave que envían el enlace correcto',
@@ -313,8 +313,8 @@ const es: typeof en = {
         body: 'Los clientes de siempre que le escriben cada semana nunca reciben un mensaje de robot: el saludo sale con una conversación nueva, no con cada mensaje.',
       },
       existingAccounts: {
-        title: 'Funciona con las cuentas de negocio que ya tiene',
-        body: 'Su propio Instagram y su página de Facebook, los que sus clientes ya siguen. Ellos no descargan ninguna aplicación nueva y usted no tiene una segunda bandeja de entrada.',
+        title: 'Funciona con la cuenta de negocio que ya tiene',
+        body: 'Su propia cuenta de Instagram, la que sus clientes ya siguen. Ellos no descargan ninguna aplicación nueva y usted no tiene una segunda bandeja de entrada.',
       },
     },
   },
@@ -353,7 +353,7 @@ const es: typeof en = {
     {
       id: 'cold-messages',
       question: '¿Les va a escribir a personas que no lo contactaron?',
-      answer: 'No. Instagram y Facebook solo permiten responderle a quien escribe o comenta primero. Eso es exactamente lo que esto atiende.',
+      answer: 'No. Instagram solo permite responderle a quien escribe o comenta primero. Eso es exactamente lo que esto atiende.',
     },
     {
       id: 'reply-myself',
@@ -400,7 +400,7 @@ const es: typeof en = {
 
   schema: {
     name: 'Rescate de Mensajes (DM Rescue)',
-    category: 'Respuestas automáticas a mensajes de Instagram y de páginas de Facebook',
+    category: 'Respuestas automáticas a mensajes directos y comentarios de Instagram',
     audience: 'Negocios locales de servicios',
     planOffer: `Planes desde ${fromMonthlyEs} al mes, con ${OFFER.trialDays} días de prueba gratis`,
   },
