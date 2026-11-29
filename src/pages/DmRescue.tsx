@@ -4,12 +4,10 @@ import {
   PriceTiles, ServiceClosing, ServiceFaq, ServiceHero, ServicePage, ServiceSection, StepList,
   primaryButtonClass, secondaryButtonClass,
 } from '../components/ServicePage';
-import RescueBundleCard from '../components/RescueBundleCard';
 import NarratedVideo from '../components/NarratedVideo';
 import { bookingUrl } from '../config/booking';
-import { DM_RESCUE as OFFER, OFFER_CURRENCY, RESCUE_BUNDLE_ANCHOR, DM_RESCUE_HELP_ANCHOR, dmRescueSignupUrl } from '../config/offers';
+import { DM_RESCUE as OFFER, OFFER_CURRENCY, DM_RESCUE_HELP_ANCHOR, dmRescueSignupUrl } from '../config/offers';
 import { DM_RESCUE_FEATURED_AD, videoJsonLdText } from '../config/videos';
-import rescueBundle from '../i18n/rescueBundle';
 import { INSTAGRAM_DM_URL } from '../config/social';
 import { ORGANIZATION_ID, SITE_URL } from '../config/site';
 import { breadcrumbJsonLdText } from '../i18n/breadcrumbs';
@@ -130,7 +128,6 @@ function ChatMock({ t }: { t: typeof dmRescue.en.demo.mock }) {
 
 export default function DmRescue() {
   const t = useT(dmRescue);
-  const bundle = useT(rescueBundle);
   const lang = useLang();
   const lp = useLocalePath();
 
@@ -320,13 +317,6 @@ export default function DmRescue() {
             { label: t.pricing.monthly, detail: t.pricing.term },
           ]}
         />
-        {/* The bundle price is stated once, on the card below, so this is a
-            link to it rather than a second copy of the figures. */}
-        <p className="mt-6">
-          <a href={`#${RESCUE_BUNDLE_ANCHOR}`} className="text-brand-orange font-bold underline underline-offset-4 hover:text-white transition-colors">
-            {bundle.jumpLink} <span aria-hidden="true">&darr;</span>
-          </a>
-        </p>
         <div className="mt-6">{ctas('pricing')}</div>
 
         {/* Where the paid install used to be. Same anchor, because
@@ -340,9 +330,6 @@ export default function DmRescue() {
           <div className="mt-5">{bookButton('setup-help', primaryButtonClass)}</div>
         </div>
       </ServiceSection>
-
-      {/* Both offers together, directly after this page's own prices. */}
-      <RescueBundleCard medium="dm-rescue" />
 
       <ServiceClosing title={t.closing.title} body={t.closing.body}>
         <div className="flex flex-wrap items-start gap-3">

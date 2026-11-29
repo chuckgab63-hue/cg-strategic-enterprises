@@ -686,32 +686,6 @@ export const SITE_ROUTES: SiteRoute[] = [
     lastmod: '2026-11-23',
     langs: ['en'],
   },
-  {
-    path: '/videos/never-miss-a-customer',
-    meta: {
-      en: {
-        title: `Never Miss a Customer: Calls + DMs Answered | ${SHORT_NAME}`,
-        description: 'A 25-second look at Missed-Call Rescue and DM Rescue together: the call answered, the DMs replied to in seconds, and a text to you, even on your day off.',
-      },
-      es: {
-        title: `No pierda ningún cliente: llamadas y mensajes | ${SHORT_NAME}`,
-        description: 'Un video de 25 segundos con Missed-Call Rescue y DM Rescue juntos: la llamada contestada, los mensajes respondidos en segundos y un texto para usted.',
-      },
-    },
-    og: {
-      image: '/og/missed-call-rescue.jpg',
-      width: 1200,
-      height: 630,
-      type: 'video.other',
-      alt: {
-        en: 'Rescue Bundle video: a diver off duty while the calls and DMs are answered',
-        es: 'Video del Paquete Rescate: un buzo en su día libre mientras se contestan las llamadas',
-      },
-      video: { path: '/videos/dm-call-manta-reel.mp4', type: 'video/mp4', width: 1080, height: 1920 },
-    },
-    lastmod: '2026-11-23',
-    langs: ['en'],
-  },
 ];
 
 /** Other URLs that render one of the pages above; their canonical is the main path. */

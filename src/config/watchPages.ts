@@ -12,14 +12,14 @@
 // of which page, and which offer that page sends a visitor to.
 //
 // Language: a page exists in a language only when the clip exists in that
-// language. Four of the six are English-only recordings, so they have no
+// language. Three of the five are English-only recordings, so they have no
 // /es/ page at all rather than a Spanish page playing English narration —
 // the same rule /es/pest-control already follows by showing no tour. The
-// Spanish hub still lists all six and labels those four.
+// Spanish hub still lists all five and labels those three.
 
 import type { Lang } from '../i18n/lang.ts';
-import { DEMO_VIDEO, DM_RESCUE_AD, REEL_VIDEO, RESCUE_VIDEO, TOUR_VIDEO, type VideoFile } from './videos.ts';
-import { DM_RESCUE_PATH, MISSED_CALL_RESCUE_PATH, RESCUE_BUNDLE_ANCHOR } from './offers.ts';
+import { DEMO_VIDEO, DM_RESCUE_AD, RESCUE_VIDEO, TOUR_VIDEO, type VideoFile } from './videos.ts';
+import { DM_RESCUE_PATH, MISSED_CALL_RESCUE_PATH } from './offers.ts';
 
 export const VIDEOS_HUB_PATH = '/videos';
 
@@ -76,14 +76,6 @@ export const WATCH_PAGES: WatchPage[] = [
     video: { en: TOUR_VIDEO.pest },
     offer: '/pest-control',
     campaign: 'video-pest-control',
-  },
-  {
-    // Both offers at once, so it sends people to the bundle card rather than
-    // to one of the two pages.
-    slug: 'never-miss-a-customer',
-    video: { en: REEL_VIDEO.manta },
-    offer: `${MISSED_CALL_RESCUE_PATH}#${RESCUE_BUNDLE_ANCHOR}`,
-    campaign: 'video-rescue-bundle',
   },
 ];
 

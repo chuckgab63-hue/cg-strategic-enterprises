@@ -5,7 +5,6 @@ import {
   TalkToAlexButton, primaryButtonClass, secondaryButtonClass,
 } from '../components/ServicePage';
 import NarratedVideo from '../components/NarratedVideo';
-import RescueBundleCard from '../components/RescueBundleCard';
 import { bookingUrl } from '../config/booking';
 import { RESCUE_VIDEO, RESCUE_VIDEO_ANCHOR, videoJsonLdText } from '../config/videos';
 import { DM_RESCUE_PATH, MISSED_CALL_RESCUE as OFFER, OFFER_CURRENCY } from '../config/offers';
@@ -162,10 +161,6 @@ export default function MissedCallRescue() {
           {t.dmCrossLink.text} <span aria-hidden="true">&rarr;</span>
         </Link>
       </p>
-
-      {/* Both offers together, directly after this page's own prices (the
-          hero's price row above). */}
-      <RescueBundleCard medium="missed-call-rescue" />
 
       <ServiceSection title={t.who.title}>
         <p className="text-slate-300 text-lg leading-relaxed max-w-3xl">{t.who.body}</p>

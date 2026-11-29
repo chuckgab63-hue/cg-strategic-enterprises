@@ -20,14 +20,13 @@ const LANGS = ['en', 'es'] as const;
 const MAX_TITLE = 65;
 
 describe('video watch pages', () => {
-  it('covers the six clips, each at its own URL', () => {
+  it('covers the five clips, each at its own URL', () => {
     expect(WATCH_PAGES.map(p => p.slug)).toEqual([
       'missed-call-rescue-demo',
       'dm-rescue-demo',
       'meal-prep-ordering-tour',
       'lawn-care-site-tour',
       'pest-control-site-tour',
-      'never-miss-a-customer',
     ]);
     expect(new Set(WATCH_PAGES.map(p => p.slug)).size).toBe(WATCH_PAGES.length);
   });
@@ -138,8 +137,8 @@ describe('video watch pages', () => {
         expect(/<video:duration>(\d+)<\/video:duration>/.test(block), loc).toBe(true);
       }
     }
-    // Six English watch pages plus the two with a Spanish recording.
-    expect(withVideo).toBe(8);
+    // Five English watch pages plus the two with a Spanish recording.
+    expect(withVideo).toBe(7);
     expect(xml).toContain('xmlns:video="http://www.google.com/schemas/sitemap-video/1.1"');
   });
 
