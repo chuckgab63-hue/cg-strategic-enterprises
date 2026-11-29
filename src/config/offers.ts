@@ -119,10 +119,12 @@ export type DmInclusionKey =
  * DM_RESCUE_APP_URL, connects their own Instagram and writes their own
  * replies. This is what the page leads with.
  *
- * **Done-for-you** (`doneForYouSetupPrice`, `doneForYouMonthlyPrice`,
- * `liveInBusinessDays`): we build it with them. Unchanged, and still what the
- * Rescue Bundle below is made of, because the bundle is two done-for-you
- * installs on one invoice.
+ * **There is no done-for-you DM Rescue any more.** Retired 2026-11-29: the
+ * product is self-serve, and anyone who wants help books a free call. The two
+ * `doneForYou*` figures below are kept for one reason only — the Rescue
+ * Bundle still derives its "bought separately" comparison from them, and
+ * repricing a second product is a decision rather than a cleanup. Nothing
+ * customer-facing reads them. See docs/pricing-tiers.md in the app repo.
  *
  * `fromMonthlyPrice` is the only figure on this site that is also a figure in
  * Stripe. The app itself never prints a price — it reads STRIPE_PRICE_ID — so
@@ -134,12 +136,13 @@ export const DM_RESCUE = {
   trialDays: 7,
   /** The headline figure: "Plans from $97/mo". Must match the live Stripe price. */
   fromMonthlyPrice: 97,
-  /** Done-for-you: one-time setup fee, in OFFER_CURRENCY. */
+  /**
+   * NOT AN OFFER. The retired done-for-you setup fee, kept only as the Rescue
+   * Bundle's comparison input. Do not put this on a page.
+   */
   doneForYouSetupPrice: 397,
-  /** Done-for-you: then this much a month, month to month, cancel anytime. */
+  /** NOT AN OFFER. See above: the Rescue Bundle's comparison input only. */
   doneForYouMonthlyPrice: 129,
-  /** Done-for-you: usually live within this many business days of the kickoff call. */
-  liveInBusinessDays: 3,
   inclusions: [
     'autoReply',
     'keywords',
@@ -176,7 +179,16 @@ export function dmRescueSignupUrl(placement: string, medium = 'offer', source = 
  * The page is pre-rendered in full, so the element exists before any
  * JavaScript runs and the browser scrolls to it on arrival.
  */
-export const DM_RESCUE_DONE_FOR_YOU_ANCHOR = 'done-for-you';
+/**
+ * The "want a hand?" card on /dm-rescue.
+ *
+ * The string stays `done-for-you` although the card no longer is: getcgstrategic.com
+ * links to `/dm-rescue#done-for-you`, and changing it would turn an inbound
+ * link into a page that loads at the top with no explanation. The card at
+ * that anchor now offers a free call, which is a reasonable place for someone
+ * following that link to land.
+ */
+export const DM_RESCUE_HELP_ANCHOR = 'done-for-you';
 
 export const RESCUE_BUNDLE_PATH = '/missed-call-rescue';
 

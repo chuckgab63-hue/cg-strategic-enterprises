@@ -51,11 +51,7 @@ export const DM_RESCUE_MEDIUM = 'offer';
 export const DM_RESCUE_SOURCE = 'site';
 
 const fromMonthlyEn = offerMoney(OFFER.fromMonthlyPrice, 'en');
-const setupEn = offerMoney(OFFER.doneForYouSetupPrice, 'en');
-const dfyMonthlyEn = offerMoney(OFFER.doneForYouMonthlyPrice, 'en');
 const fromMonthlyEs = offerMoney(OFFER.fromMonthlyPrice, 'es');
-const setupEs = offerMoney(OFFER.doneForYouSetupPrice, 'es');
-const dfyMonthlyEs = offerMoney(OFFER.doneForYouMonthlyPrice, 'es');
 
 interface Included {
   title: string;
@@ -179,12 +175,13 @@ const en = {
   },
 
   /** The upsell, under the self-serve prices: the install we used to lead with. */
-  doneForYou: {
-    eyebrow: 'Rather not do it yourself?',
-    title: 'Done-for-you setup',
-    body: `We connect the accounts, write the replies with you, set your keywords and tune them as the messages come in. Usually live within ${OFFER.liveInBusinessDays} business days of the kickoff call.`,
-    price: `${setupEn} one-time setup, then ${dfyMonthlyEn}/mo`,
-    term: 'Month to month. Cancel anytime.',
+  // Was a paid install. Now the offer of a call, which costs nothing and is
+  // the same booking link the rest of the site uses.
+  help: {
+    eyebrow: 'Rather not do it alone?',
+    title: 'Set it up with us, free',
+    body: 'Book a 30-minute call and we will do it together: connect your Instagram, pick your trade, edit the replies until they sound like you, and send a test message to your own phone before you go live.',
+    term: 'No charge, and nothing to cancel.',
   },
 
   faqTitle: 'Frequently asked questions',
@@ -243,7 +240,6 @@ const en = {
     category: 'Automated Instagram and Facebook Page message replies',
     audience: 'Local service businesses',
     planOffer: `Plans from ${fromMonthlyEn} a month, with a ${OFFER.trialDays}-day free trial`,
-    setupOffer: `${setupEn} one-time done-for-you setup`,
   },
 };
 
@@ -345,12 +341,11 @@ const es: typeof en = {
     term: 'Mes a mes. Cancele cuando quiera desde su propia página de facturación.',
   },
 
-  doneForYou: {
-    eyebrow: '¿Prefiere no hacerlo usted mismo?',
-    title: 'Instalación hecha por nosotros',
-    body: `Conectamos las cuentas, escribimos las respuestas con usted, definimos sus palabras clave y las ajustamos a medida que llegan los mensajes. Normalmente queda funcionando en ${OFFER.liveInBusinessDays} días hábiles después de la llamada inicial.`,
-    price: `${setupEs} de instalación por única vez y después ${dfyMonthlyEs} al mes`,
-    term: 'Mes a mes. Cancele cuando quiera.',
+  help: {
+    eyebrow: '¿Prefiere no hacerlo solo?',
+    title: 'Lo configuramos juntos, gratis',
+    body: 'Agende una llamada de 30 minutos y lo hacemos juntos: conectamos su Instagram, elegimos su oficio, editamos las respuestas hasta que suenen como usted, y enviamos un mensaje de prueba a su propio teléfono antes de salir en vivo.',
+    term: 'Sin costo y sin nada que cancelar.',
   },
 
   faqTitle: 'Preguntas frecuentes',
@@ -408,7 +403,6 @@ const es: typeof en = {
     category: 'Respuestas automáticas a mensajes de Instagram y de páginas de Facebook',
     audience: 'Negocios locales de servicios',
     planOffer: `Planes desde ${fromMonthlyEs} al mes, con ${OFFER.trialDays} días de prueba gratis`,
-    setupOffer: `${setupEs} de instalación por única vez hecha por nosotros`,
   },
 };
 

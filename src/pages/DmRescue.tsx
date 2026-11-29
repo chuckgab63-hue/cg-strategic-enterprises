@@ -7,7 +7,7 @@ import {
 import RescueBundleCard from '../components/RescueBundleCard';
 import NarratedVideo from '../components/NarratedVideo';
 import { bookingUrl } from '../config/booking';
-import { DM_RESCUE as OFFER, OFFER_CURRENCY, RESCUE_BUNDLE_ANCHOR, DM_RESCUE_DONE_FOR_YOU_ANCHOR, dmRescueSignupUrl } from '../config/offers';
+import { DM_RESCUE as OFFER, OFFER_CURRENCY, RESCUE_BUNDLE_ANCHOR, DM_RESCUE_HELP_ANCHOR, dmRescueSignupUrl } from '../config/offers';
 import { DM_RESCUE_FEATURED_AD, videoJsonLdText } from '../config/videos';
 import rescueBundle from '../i18n/rescueBundle';
 import { INSTAGRAM_DM_URL } from '../config/social';
@@ -74,15 +74,6 @@ function productJsonLd(lang: Lang, t: typeof dmRescue.en): string {
           priceCurrency: OFFER_CURRENCY,
           referenceQuantity: { '@type': 'QuantitativeValue', value: 1, unitCode: 'MON' },
         },
-      },
-      {
-        '@type': 'Offer',
-        name: t.schema.setupOffer,
-        price: OFFER.doneForYouSetupPrice,
-        priceCurrency: OFFER_CURRENCY,
-        availability: 'https://schema.org/InStock',
-        url,
-        seller: { '@id': ORGANIZATION_ID },
       },
     ],
   }).replace(/</g, '\\u003c');
@@ -321,9 +312,8 @@ export default function DmRescue() {
 
       <ServiceSection title={t.pricing.title}>
         {/* Two tiles rather than three: the trial and the plan. There is no
-            setup fee on the self-serve plan, so there is no setup tile, and
-            "usually live in N business days" belongs to the done-for-you block
-            below rather than here -- self-serve is live when the owner says so. */}
+            setup fee and no second product, so there is nothing else to show
+            here -- self-serve is live when the owner says so. */}
         <PriceTiles
           tiles={[
             { label: t.pricing.trial },
@@ -339,17 +329,15 @@ export default function DmRescue() {
         </p>
         <div className="mt-6">{ctas('pricing')}</div>
 
-        {/* The upsell. This is the install the page used to lead with, now a
-            card under the self-serve prices: same six inclusions, we do the
-            work. It books the existing intro call rather than inventing a
-            second contact route. */}
-        <div id={DM_RESCUE_DONE_FOR_YOU_ANCHOR} className="mt-10 scroll-mt-24 rounded-3xl border border-slate-800 bg-slate-900/50 p-6 md:p-8">
-          <p className="text-xs font-bold uppercase tracking-widest text-brand-orange">{t.doneForYou.eyebrow}</p>
-          <h3 className="mt-2 text-xl md:text-2xl font-black text-white tracking-tight">{t.doneForYou.title}</h3>
-          <p className="mt-3 text-slate-300 leading-relaxed max-w-3xl">{t.doneForYou.body}</p>
-          <p className="mt-4 text-lg font-bold text-white">{t.doneForYou.price}</p>
-          <p className="text-sm text-slate-400">{t.doneForYou.term}</p>
-          <div className="mt-5">{bookButton('done-for-you', primaryButtonClass)}</div>
+        {/* Where the paid install used to be. Same anchor, because
+            getcgstrategic.com links to it; no price, because there is nothing
+            to charge for. It books the same intro call as everything else. */}
+        <div id={DM_RESCUE_HELP_ANCHOR} className="mt-10 scroll-mt-24 rounded-3xl border border-slate-800 bg-slate-900/50 p-6 md:p-8">
+          <p className="text-xs font-bold uppercase tracking-widest text-brand-orange">{t.help.eyebrow}</p>
+          <h3 className="mt-2 text-xl md:text-2xl font-black text-white tracking-tight">{t.help.title}</h3>
+          <p className="mt-3 text-slate-300 leading-relaxed max-w-3xl">{t.help.body}</p>
+          <p className="mt-4 text-sm text-slate-400">{t.help.term}</p>
+          <div className="mt-5">{bookButton('setup-help', primaryButtonClass)}</div>
         </div>
       </ServiceSection>
 
