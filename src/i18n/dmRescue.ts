@@ -73,6 +73,17 @@ const en = {
    * than claiming there is no card.
    */
   ctaTrialNote: `Your card is not charged until day ${OFFER.trialDays + 1}. Cancel before then and you pay nothing.`,
+
+  /*
+    The founding-member banner. `{n}` is filled from the app's database at
+    render time -- see src/components/FoundingSpots.tsx -- and the whole block
+    disappears once all 25 are gone, rather than reading "0 spots left".
+  */
+  founding: {
+    one: '1 founding spot left at $97/mo, locked for life',
+    many: '{n} founding spots left at $97/mo, locked for life',
+    note: 'The first 25 people to pay keep that price for as long as their subscription stays active. Your spot is claimed on your first payment, not when the trial starts.',
+  },
   ctaDemo: `Try it now: DM us ${DEMO_KEYWORD}`,
   ctaBook: 'Book a 30-minute intro call',
   // The booking page is one free half hour whatever the button says
@@ -255,6 +266,12 @@ const es: typeof en = {
   // the same reason: the app has no Spanish yet, so a Spanish page should say
   // where the button lands before someone clicks it.
   ctaTrialNote: `No le cobramos la tarjeta hasta el día ${OFFER.trialDays + 1}. Cancele antes de esa fecha y no paga nada. (Página en inglés.)`,
+
+  founding: {
+    one: 'Único lugar de miembro fundador disponible: $97/mes, con el precio fijo de por vida',
+    many: 'Quedan {n} lugares de miembro fundador a $97/mes, con el precio fijo de por vida',
+    note: 'Las primeras 25 personas que paguen conservan ese precio mientras su suscripción siga activa. Su lugar se aparta con su primer pago, no al empezar la prueba.',
+  },
   ctaDemo: `Pruébelo ahora: escríbanos ${DEMO_KEYWORD}`,
   ctaBook: 'Agende una llamada de 30 minutos',
   // The "(Página en inglés.)" stays: the cal.com booking page has no Spanish.

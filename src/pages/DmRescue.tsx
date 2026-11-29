@@ -13,6 +13,7 @@ import { ORGANIZATION_ID, SITE_URL } from '../config/site';
 import { breadcrumbJsonLdText } from '../i18n/breadcrumbs';
 import { localizePath, type Lang } from '../i18n/lang';
 import { useLang, useLocalePath, useT } from '../i18n/useLang';
+import { FoundingSpots } from '../components/FoundingSpots';
 import dmRescue, { DM_RESCUE_CAMPAIGN, DM_RESCUE_MEDIUM, DM_RESCUE_PATH, DM_RESCUE_SOURCE } from '../i18n/dmRescue';
 
 // /dm-rescue and /es/dm-rescue: the DM Rescue offer.
@@ -219,6 +220,9 @@ export default function DmRescue() {
       </nav>
 
       <ServiceHero eyebrow={t.eyebrow} title={t.title} intro={t.intro}>
+        {/* Above the buttons rather than below: it is a reason to click them,
+            and it is the only thing on this page that can run out. */}
+        <FoundingSpots className="mb-5 max-w-xl" />
         {ctas('hero')}
       </ServiceHero>
 
