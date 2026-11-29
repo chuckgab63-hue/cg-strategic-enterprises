@@ -31,8 +31,7 @@ type BilingualSlug = 'missed-call-rescue-demo' | 'meal-prep-ordering-tour';
 type EnglishOnlySlug =
   | 'dm-rescue-demo'
   | 'lawn-care-site-tour'
-  | 'pest-control-site-tour'
-  | 'never-miss-a-customer';
+  | 'pest-control-site-tour';
 
 const en = {
   hub: {
@@ -99,21 +98,6 @@ const en = {
       intro: 'A narrated tour of a pest control site we built and the office system behind it. A page per service, a photo pest analyzer, an AI voice assistant answering after hours, a ZIP code checker, and licensing and training tracked for every technician.',
       cta: 'See the pest control packages',
       transcript: TRANSCRIPTS.pestEn,
-    },
-    'never-miss-a-customer': {
-      heading: 'Never miss a customer, even on your day off',
-      intro: 'The owner is forty feet underwater. Back on the boat the phone is ringing and the messages are stacking up. This is Missed-Call Rescue and DM Rescue running together: the call answered, the DMs replied to, and a text so you can stay where you are.',
-      cta: 'See the Rescue Bundle',
-      transcript: [
-        "You're 40 ft down.",
-        'Not thinking about work.',
-        'Meanwhile, on the boat...',
-        "Who's answering?",
-        'The call? Answered.',
-        'The DMs? Replied in seconds.',
-        'And you get a text, so you can relax.',
-        'Never miss a customer. Even on your day off. Missed-Call Rescue + DM Rescue. $697 setup + $199/mo. DM us DEMO, @cgstrategic.dev',
-      ],
     },
   } as Record<BilingualSlug | EnglishOnlySlug, WatchCopy>,
 };

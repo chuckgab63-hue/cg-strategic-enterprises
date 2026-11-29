@@ -44,6 +44,26 @@
       "source": "/es/case-study",
       "destination": "/es/meal-prep-ordering",
       "statusCode": 301
+    },
+    {
+      "source": "/videos/never-miss-a-customer",
+      "destination": "/missed-call-rescue",
+      "statusCode": 301
+    },
+    {
+      "source": "/es/videos/never-miss-a-customer",
+      "destination": "/es/missed-call-rescue",
+      "statusCode": 301
+    },
+    {
+      "source": "/rescue-bundle",
+      "destination": "/missed-call-rescue",
+      "statusCode": 301
+    },
+    {
+      "source": "/es/rescue-bundle",
+      "destination": "/es/missed-call-rescue",
+      "statusCode": 301
     }
   ],
   "rewrites": [
@@ -70,10 +90,6 @@
     {
       "source": "/videos/pest-control-site-tour",
       "destination": "/videos/pest-control-site-tour/index.html"
-    },
-    {
-      "source": "/videos/never-miss-a-customer",
-      "destination": "/videos/never-miss-a-customer/index.html"
     },
     {
       "source": "/es/videos",

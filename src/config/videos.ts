@@ -17,8 +17,6 @@
 
 import type { Lang } from '../i18n/lang.ts';
 
-/** The reels' first commit, which is the commit that adds them. */
-const UPLOADED_TODAY = '2026-11-23T08:30:00-05:00';
 import { BUSINESS_NAME, ORGANIZATION_ID, SITE_URL } from './site.ts';
 
 export type VideoFile = {
@@ -168,41 +166,6 @@ export const RESCUE_VIDEO: Record<Lang, VideoFile> = {
     description: 'Una presentación de 87 segundos de Missed-Call Rescue, una recepcionista con IA para negocios locales de servicios, con narración en español. Cuando el dueño no puede contestar, la IA contesta con el nombre del negocio, en inglés o en español, pregunta qué necesita la persona, dónde está, para cuándo y el mejor número para devolver la llamada, le envía el cliente potencial al dueño por mensaje de texto y registra cada llamada en un solo lugar. El negocio conserva su número, la instalación se hace con el dueño y queda funcionando en 14 días, por $497 de instalación y $149 al mes, con cancelación cuando quiera. Termina con el número donde contesta Alex, la recepcionista con IA de CG Strategic.',
   },
 };
-
-/**
- * The vertical clips, made for Instagram and reused on their own watch pages.
- * They differ from every row above in three ways that matter to the markup:
- * they are 1080x1920 rather than 16:9, they are short enough to be measured in
- * seconds rather than minutes, and they carry no captions file — their words
- * are burnt into the picture, so the watch page prints them as a transcript
- * instead of shipping a .vtt with invented timings.
- *
- * `captions` is empty, and the player omits the track element rather than
- * pointing at a file that is not there.
- *
- * dm-call-manta-reel.mp4 is the already-compressed cut of that reel
- * (dm-call-manta-reel-ad.mp4 in the Runway folder, 6.7 MB against 12.8 MB for
- * the master, same 24s and same 1080x1920).
- *
- * The DM Rescue reel that used to sit here is gone: its burnt-in text quoted
- * a paid install that no longer exists -- DM Rescue is self-serve only.
- * DM_RESCUE_AD below replaces it, on the same watch page.
- */
-export const REEL_VIDEO = {
-  manta: {
-    mp4: '/videos/dm-call-manta-reel.mp4',
-    poster: '/videos/dm-call-manta-reel-poster.jpg',
-    captions: '',
-    captionsLabel: '',
-    lang: 'en',
-    width: 1080,
-    height: 1920,
-    seconds: 25, // 24.34s in the file
-    uploadDate: UPLOADED_TODAY,
-    name: `Never miss a customer, even on your day off — ${BUSINESS_NAME}`,
-    description: 'A 25-second look at Missed-Call Rescue and DM Rescue working together. The owner is forty feet underwater on a dive; back on the boat the phone is ringing and the messages are arriving. The call is answered, the DMs are replied to in seconds, and a text arrives so the owner can stay where they are. $697 to set up and $199 a month for both.',
-  },
-} as const satisfies Record<string, VideoFile>;
 
 /**
  * The DM Rescue ad: the vertical cut, 1080x1920, narrated with the words burnt

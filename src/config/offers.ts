@@ -101,8 +101,8 @@ export const DM_RESCUE_APP_URL = 'https://app.cgstrategic.dev';
  * is a Record over them, so an item added here fails the build until both
  * languages describe it.
  *
- * These are the features, not the plan. Both ways of buying DM Rescue — the
- * self-serve app and the done-for-you install — deliver all six.
+ * These are the features, not the plan. There is one way to buy DM Rescue —
+ * the self-serve app — and it delivers all six.
  */
 export type DmInclusionKey =
   | 'autoReply'
@@ -113,18 +113,15 @@ export type DmInclusionKey =
   | 'existingAccounts';
 
 /**
- * DM Rescue, which can now be bought two ways.
+ * DM Rescue: self-serve, and nothing else.
  *
- * **Self-serve** (`trialDays`, `fromMonthlyPrice`): the customer signs up at
- * DM_RESCUE_APP_URL, connects their own Instagram and writes their own
- * replies. This is what the page leads with.
+ * The customer signs up at DM_RESCUE_APP_URL, connects their own Instagram
+ * and writes their own replies. Anyone who wants a hand books a free call.
  *
- * **There is no done-for-you DM Rescue any more.** Retired 2026-11-29: the
- * product is self-serve, and anyone who wants help books a free call. The two
- * `doneForYou*` figures below are kept for one reason only — the Rescue
- * Bundle still derives its "bought separately" comparison from them, and
- * repricing a second product is a decision rather than a cleanup. Nothing
- * customer-facing reads them. See docs/pricing-tiers.md in the app repo.
+ * The done-for-you install was retired on 2026-11-29, and the Rescue Bundle —
+ * the last thing that still derived a figure from it — later the same day. So
+ * its $397 and $129 are gone from this file rather than kept as the inputs to
+ * a comparison nothing makes any more.
  *
  * `fromMonthlyPrice` is the only figure on this site that is also a figure in
  * Stripe. The app itself never prints a price — it reads STRIPE_PRICE_ID — so
@@ -136,13 +133,6 @@ export const DM_RESCUE = {
   trialDays: 7,
   /** The headline figure: "Plans from $97/mo". Must match the live Stripe price. */
   fromMonthlyPrice: 97,
-  /**
-   * NOT AN OFFER. The retired done-for-you setup fee, kept only as the Rescue
-   * Bundle's comparison input. Do not put this on a page.
-   */
-  doneForYouSetupPrice: 397,
-  /** NOT AN OFFER. See above: the Rescue Bundle's comparison input only. */
-  doneForYouMonthlyPrice: 129,
   inclusions: [
     'autoReply',
     'keywords',
@@ -189,40 +179,3 @@ export function dmRescueSignupUrl(placement: string, medium = 'offer', source = 
  * following that link to land.
  */
 export const DM_RESCUE_HELP_ANCHOR = 'done-for-you';
-
-export const RESCUE_BUNDLE_PATH = '/missed-call-rescue';
-
-/** The anchor the bundle card carries, on whichever offer page shows it. */
-export const RESCUE_BUNDLE_ANCHOR = 'rescue-bundle';
-
-/**
- * Missed-Call Rescue and DM Rescue bought together: the phone and the inbox
- * on one invoice. Both done-for-you — the bundle is not a self-serve plan, so
- * it compares against the done-for-you figures above and is unaffected by the
- * self-serve price.
- *
- * The two prices are a decision, so they are typed. Everything the card
- * compares them against is arithmetic, so it is derived here and nowhere
- * else — change either offer's price above and the struck-through totals and
- * both savings follow, in both languages, on every page that shows them.
- * That is the whole reason this block exists rather than four more numbers in
- * the copy files.
- */
-const SEPARATE_SETUP = MISSED_CALL_RESCUE.setupPrice + DM_RESCUE.doneForYouSetupPrice;
-const SEPARATE_MONTHLY = MISSED_CALL_RESCUE.monthlyPrice + DM_RESCUE.doneForYouMonthlyPrice;
-
-export const RESCUE_BUNDLE = {
-  /** One-time setup fee for both, in OFFER_CURRENCY. */
-  setupPrice: 697,
-  /** Then this much a month for both, month to month, cancel anytime. */
-  monthlyPrice: 199,
-  /** The same two offers bought apart. Derived: never type this. */
-  separateSetupPrice: SEPARATE_SETUP,
-  separateMonthlyPrice: SEPARATE_MONTHLY,
-  /** What the bundle takes off each figure. Derived, so it cannot drift. */
-  setupSaving: SEPARATE_SETUP - 697,
-  monthlySaving: SEPARATE_MONTHLY - 199,
-} as const;
-
-/** utm_campaign on every booking link from the bundle card. */
-export const RESCUE_BUNDLE_CAMPAIGN = 'rescue-bundle';

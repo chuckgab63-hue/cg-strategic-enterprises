@@ -7,7 +7,7 @@ import videoPages from '../i18n/videoPages';
 
 // /videos and /es/videos: the hub.
 //
-// Both languages list all six clips. Four of them are English recordings with
+// Both languages list all five clips. Three of them are English recordings with
 // no Spanish watch page, so on the Spanish hub those cards link to the English
 // page and say so — better than hiding half the library from Spanish visitors,
 // and better than a Spanish page playing English narration.

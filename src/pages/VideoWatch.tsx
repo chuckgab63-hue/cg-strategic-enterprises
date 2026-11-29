@@ -31,7 +31,7 @@ export default function VideoWatch() {
   const page = watchPageFor(slug);
   const file = page && watchVideo(page, lang);
 
-  // Four of the six clips are English recordings with no Spanish version, so
+  // Three of the five clips are English recordings with no Spanish version, so
   // their /es/ URL is not a page. Rather than show Spanish copy wrapped around
   // an English video, it is the site's own not-found page — which is what the
   // sitemap, the hreflang tags and the pre-render already say (SiteRoute.langs).

@@ -21,7 +21,7 @@ const LANGS = ['en', 'es'] as const;
 
 describe('DM Rescue offer', () => {
   it('is whole dollars, month to month, both ways of buying it', () => {
-    for (const amount of [OFFER.fromMonthlyPrice, OFFER.doneForYouSetupPrice, OFFER.doneForYouMonthlyPrice]) {
+    for (const amount of [OFFER.fromMonthlyPrice]) {
       expect(Number.isInteger(amount)).toBe(true);
       expect(amount).toBeGreaterThan(0);
     }
@@ -32,22 +32,21 @@ describe('DM Rescue offer', () => {
     expect(OFFER.fromMonthlyPrice).toBe(97);
     expect(OFFER.trialDays).toBe(7);
     /*
-      The retired done-for-you figures. They are not an offer any more — no
-      page reads them — and they survive only as the Rescue Bundle's
-      comparison inputs. Pinned so that removing them, which is the right end
-      state, fails here and sends somebody to reprice the bundle on purpose
-      rather than by accident.
+      And the retired figures are gone, not merely unused. The Rescue Bundle
+      was the last thing deriving a comparison from the $397 install, and it
+      was retired on 2026-11-29, so there is no price left in this config
+      that a visitor cannot actually buy. The casts are the real assertion:
+      DM_RESCUE has no such keys, so putting either one back fails the
+      typecheck here rather than quietly reappearing on a page.
     */
-    expect(OFFER.doneForYouSetupPrice).toBe(397);
-    expect(OFFER.doneForYouMonthlyPrice).toBe(129);
+    expect((OFFER as { doneForYouSetupPrice?: number }).doneForYouSetupPrice).toBeUndefined();
+    expect((OFFER as { doneForYouMonthlyPrice?: number }).doneForYouMonthlyPrice).toBeUndefined();
   });
 
   it('prints the same figures in both languages', () => {
     expect(OFFER_CURRENCY).toBe('USD');
     for (const lang of LANGS) {
       expect(offerMoney(OFFER.fromMonthlyPrice, lang)).toBe('$97');
-      expect(offerMoney(OFFER.doneForYouSetupPrice, lang)).toBe('$397');
-      expect(offerMoney(OFFER.doneForYouMonthlyPrice, lang)).toBe('$129');
     }
   });
 
@@ -93,7 +92,7 @@ describe('DM Rescue offer', () => {
       expect(route?.meta[lang].description, lang).toContain(offerMoney(OFFER.fromMonthlyPrice, lang));
       // And it no longer quotes the done-for-you figures, which are not what
       // the page leads with any more.
-      expect(route?.meta[lang].description, lang).not.toContain(offerMoney(OFFER.doneForYouSetupPrice, lang));
+      expect(route?.meta[lang].description, lang).not.toContain('$397');
     }
     expect(route?.meta.en.title).toBe('DM Rescue: Instant Instagram & Facebook Replies | CG Strategic');
     expect(route?.og?.image).toBe('/og/dm-rescue.jpg');
@@ -169,8 +168,8 @@ describe('DM Rescue page copy', () => {
       // The self-serve prices never mention a setup fee, because there is not
       // one: "no setup fee" is a claim the plan has to keep.
       expect(JSON.stringify(t.pricing), lang).not.toContain('397');
-      // The bundle price is not stated here any more: it comes from
-      // RESCUE_BUNDLE, through the card (src/config/rescueBundle.test.ts).
+      // And no bundle price: the Rescue Bundle is retired, so 697 and 199 are
+      // not figures anywhere on this site any more.
       expect(JSON.stringify(t.pricing), lang).not.toContain('697');
       // The headline and the tagline are the offer's own words, unchanged.
       expect(t.intro.length, lang).toBeGreaterThan(100);
@@ -230,8 +229,8 @@ describe('the rest of the site points at it', () => {
       const card = home[lang].services.cards[paths.indexOf(DM_RESCUE_PATH)];
       expect(card.body, lang).toContain(offerMoney(OFFER.fromMonthlyPrice, lang));
       expect(card.body, lang).toContain(String(OFFER.trialDays));
-      // Not the done-for-you figures: the card sells the trial.
-      expect(card.body, lang).not.toContain(offerMoney(OFFER.doneForYouSetupPrice, lang));
+      // Not the retired install's figure: the card sells the trial.
+      expect(card.body, lang).not.toContain('$397');
       // The starter offer keeps the grid's one badge (src/config/offers.test.ts).
       expect(card.badge, lang).toBeUndefined();
       expect(card.icon, lang).toBe('dm');
