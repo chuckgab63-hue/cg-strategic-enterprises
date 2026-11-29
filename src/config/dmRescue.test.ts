@@ -94,7 +94,7 @@ describe('DM Rescue offer', () => {
       // the page leads with any more.
       expect(route?.meta[lang].description, lang).not.toContain('$397');
     }
-    expect(route?.meta.en.title).toBe('DM Rescue: Instant Instagram & Facebook Replies | CG Strategic');
+    expect(route?.meta.en.title).toBe('DM Rescue: Instant Instagram DM Replies | CG Strategic');
     expect(route?.og?.image).toBe('/og/dm-rescue.jpg');
   });
 
@@ -107,11 +107,12 @@ describe('DM Rescue offer', () => {
     for (const lang of LANGS) {
       expect(route.meta[lang].title.length, `${lang}: ${route.meta[lang].title}`).toBeLessThanOrEqual(65);
     }
-    // And the shortening kept the words that matter: the offer's name and,
-    // in English, both platforms.
+    // And the shortening kept the words that matter: the offer's name, the
+    // platform, and -- since 2026-11-29, when the Facebook Page claim was
+    // retired -- no second platform. See instagramOnly.test.ts.
     expect(route.meta.en.title).toContain('DM Rescue');
     expect(route.meta.en.title).toContain('Instagram');
-    expect(route.meta.en.title).toContain('Facebook');
+    expect(route.meta.en.title).not.toContain('Facebook');
     expect(route.meta.es.title).toContain('Rescate de Mensajes');
     expect(route.meta.es.title).toContain('Instagram');
   });
