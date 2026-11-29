@@ -102,6 +102,74 @@ const ALLOWED_IN_COPY = [
   'CG Strategic en Facebook',
 ];
 
+/**
+ * Comments are not all answered -- only the ones carrying a keyword.
+ *
+ * Comment-to-DM fires when a comment contains one of the account's keywords.
+ * A comment that says "how much?" and nothing else gets no reply, so "every
+ * Instagram DM and comment" was two claims in a trench coat: true of the DMs,
+ * false of the comments. Corrected on 2026-11-29.
+ *
+ * These patterns are deliberately generous, because the rule below rescues
+ * every honest phrasing: a line may claim comments are answered as long as it
+ * says on the same line WHICH comments. That is the entire distinction, so a
+ * line that cannot be bothered to name the keyword has not earned the claim.
+ */
+const COMMENT_CLAIMS: Array<{ pattern: RegExp; why: string }> = [
+  { pattern: /every\s+comment/i, why: 'claims every comment is answered' },
+  { pattern: /all\s+(?:your\s+|the\s+)?comments/i, why: 'claims every comment is answered' },
+  {
+    pattern: /\bDMs?\s+and\s+(?:\w+\s+){0,2}comments?\b/i,
+    why: 'puts comments on the same footing as DMs',
+  },
+  {
+    pattern: /\bcomments?\s+and\s+(?:\w+\s+){0,2}DMs?\b/i,
+    why: 'puts comments on the same footing as DMs',
+  },
+  {
+    pattern: /todos\s+(?:los\s+|sus\s+)?comentarios?\b/i,
+    why: 'claims every comment is answered (ES)',
+  },
+  { pattern: /cada\s+comentario/i, why: 'claims every comment is answered (ES)' },
+  {
+    pattern: /\sy\s+(?:a\s+)?(?:los\s+|sus\s+)?comentarios?\b/i,
+    why: 'puts comments on the same footing as DMs (ES)',
+  },
+];
+
+/** What makes a claim about comments true: saying which comments. */
+const QUALIFIERS = [/keyword/i, /palabras?\s+clave/i];
+const qualified = (line: string) => QUALIFIERS.some((q) => q.test(line));
+
+/**
+ * Only lines about Instagram are DM Rescue claims.
+ *
+ * "comentarios" is also the word for the written feedback in the meal-prep
+ * customer surveys, and "comments" appears in the website-audit copy, neither
+ * of which is a claim about anything Meta hosts. Every one of the twenty
+ * strings corrected here named Instagram or DMs on the same line, so this is
+ * the cheap discriminator rather than a file list that would go stale.
+ */
+const aboutInstagram = (line: string) =>
+  /instagram|\bDMs?\b|mensajes?\s+directos?/i.test(line);
+
+/**
+ * The copy as it actually read before 2026-11-29, as a fixture.
+ *
+ * A scan that fails on nothing is indistinguishable from a scan that is
+ * broken, and these patterns are the kind that quietly stop matching when
+ * somebody tidies a `\s+` into a space. Each of these shipped.
+ */
+const WAS_SHIPPED = [
+  "tagline: 'Every Instagram DM and comment gets an answer in seconds'",
+  "description: 'Auto-reply to every Instagram DM and comment in seconds'",
+  "intro: 'instant replies to Instagram DMs and comments'",
+  "category: 'Automated Instagram DM and comment replies'",
+  "tagline: 'Cada mensaje directo y comentario de Instagram recibe respuesta'",
+  "intro: 'respuestas al instante a los mensajes directos y comentarios de Instagram'",
+  "category: 'Respuestas automaticas a mensajes directos y comentarios de Instagram'",
+];
+
 const isCopy = (path: string) => path.includes('/i18n/') || path.startsWith('./');
 
 describe('DM Rescue is sold as Instagram-only', () => {
@@ -137,13 +205,32 @@ describe('DM Rescue is sold as Instagram-only', () => {
     }
   });
 
+  const claimed = (line: string) =>
+    aboutInstagram(line) && !qualified(line) && COMMENT_CLAIMS.some((c) => c.pattern.test(line));
+
+  for (const { pattern, why } of COMMENT_CLAIMS) {
+    it(`qualifies /${pattern.source}/ with a keyword, or it ${why}`, () => {
+      const found = lines()
+        .filter(([, line]) => aboutInstagram(line) && !qualified(line) && pattern.test(line))
+        .map(([path, line]) => `${path}: ${line.trim().slice(0, 140)}`);
+      expect(found, found.join('\n')).toEqual([]);
+    });
+  }
+
+  it('would have caught the copy as it shipped before the fix', () => {
+    const missed = WAS_SHIPPED.filter((line) => !claimed(line));
+    expect(missed, missed.join('\n')).toEqual([]);
+  });
+
   it('says what the product does answer instead', () => {
     const all = lines()
       .map(([, line]) => line)
       .join('\n');
-    // If this fails, the copy has stopped saying comments are answered at all
-    // -- and they are, through the comment-to-DM reply.
-    expect(all).toContain('Instagram DM and comment');
-    expect(all).toContain('mensaje directo y comentario de Instagram');
+    // If this fails, the copy has stopped saying what is answered -- every new
+    // DM, and the comments that carry a keyword.
+    expect(all).toContain('every new Instagram DM');
+    expect(all).toContain('comments with your keyword');
+    expect(all).toContain('cada mensaje directo');
+    expect(all).toContain('comentarios con su palabra clave');
   });
 });
