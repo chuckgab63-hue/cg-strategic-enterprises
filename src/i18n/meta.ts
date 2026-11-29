@@ -588,7 +588,7 @@ export const SITE_ROUTES: SiteRoute[] = [
     meta: {
       en: {
         title: `Instagram Auto-Reply Demo: DM Rescue | ${SHORT_NAME}`,
-        description: 'A 27-second ad for DM Rescue: a customer asks for a quote, the reply goes out in seconds with your prices and a booking link, and you get a text with the lead.',
+        description: 'A 32-second ad for DM Rescue: a customer asks for a quote, the reply goes out in seconds with your prices and a booking link, and you get a text with the lead.',
       },
       es: {
         title: `Demo de respuestas automáticas: DM Rescue | ${SHORT_NAME}`,

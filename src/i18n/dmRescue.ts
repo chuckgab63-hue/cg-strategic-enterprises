@@ -113,7 +113,7 @@ const en = {
    * /es/dm-rescue shows no video section.
    */
   featuredVideo: {
-    title: 'See it in 27 seconds',
+    title: 'See it in 32 seconds',
   },
 
   problem: {

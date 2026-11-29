@@ -72,6 +72,13 @@ const en = {
       cta: 'See the DM Rescue offer',
       // The words as they appear and are spoken, in order. The lines in
       // quotation marks are the message thread and the alert on the screen.
+      //
+      // Corrected 2026-11-29 against the 31.5s cut. The last line used to read
+      // "$97/mo after the 7-day free trial", which the voiceover never said —
+      // it was the offer written into the transcript rather than the words on
+      // the recording. Only the spelling is normalised: the narration says
+      // "97 dollars a month" and "cgstrategic dot dev slash dm-rescue", which
+      // are the same words a reader expects to see written as $97 and a URL.
       transcript: [
         'Missed a DM? You just missed a customer.',
         "You're on a roof, under a sink, behind the chair… and your phone won't stop.",
@@ -79,7 +86,8 @@ const en = {
         'On the phone: "Hi! How much for a quote?" — "Hey, thanks for reaching out! Here\'s our pricing and a link to book." Price. Book. Menu.',
         'Then it texts you every new lead — "New DM lead: someone asked for a quote, just now" — so you just book the job.',
         'Set it up yourself in 10 minutes. Try free for 7 days.',
-        'DM Rescue, by CG Strategic. Try free for 7 days: cgstrategic.dev/dm-rescue. $97/mo after the 7-day free trial.',
+        'DM Rescue. Stop missing customers.',
+        'Plans from $97 a month. Try it free at cgstrategic.dev/dm-rescue.',
       ],
     },
     'meal-prep-ordering-tour': {

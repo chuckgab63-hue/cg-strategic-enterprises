@@ -209,9 +209,15 @@ export const REEL_VIDEO = {
  * into the picture. It is the subject of /videos/dm-rescue-demo and it plays in
  * the featured slot on /dm-rescue, so both read this one row.
  *
+ * **The metadata below describes the 31.5s cut; the file in public/videos is
+ * still the 26.27s one.** The new cut stays unposted until Meta approval and
+ * the Pro tier ship, so this row must not reach production ahead of the file —
+ * the page would claim a duration it does not have and print words the served
+ * audio does not say. Swap the file and this row in one change.
+ *
  * The file shipped here is the web cut, 5.3 MB against 27 MB for the master in
  * the Runway folder ("DM Rescue ad - final - vertical 9x16 (2026-11-28).mp4"),
- * two-pass x264 at 1600k with faststart, same 26.27s and same 1080x1920. There
+ * two-pass x264 at 1600k with faststart, 1080x1920. There
  * is no .webm: no other clip on the site has one, and a second encode of every
  * video to save a few hundred KB on browsers that all take H.264 is not a trade
  * worth making.
@@ -229,10 +235,10 @@ export const DM_RESCUE_AD: VideoFile = {
   lang: 'en',
   width: 1080,
   height: 1920,
-  seconds: 27, // 26.27s in the file
+  seconds: 32, // 31.5s in the new cut; the file served today is 26.27s
   uploadDate: '2026-11-28T18:00:00-05:00',
   name: `DM Rescue: instant Instagram and Facebook replies, 7 days free — ${BUSINESS_NAME}`,
-  description: 'A 27-second ad for DM Rescue, narrated, with the words on screen. Miss a DM and you just missed a customer: a roofer, an HVAC technician, a barber, a food truck cook and a landscaper are all mid-job while the phone keeps buzzing. A customer asks "How much for a quote?" and DM Rescue answers in seconds with a warm welcome, the prices, a booking link and buttons for price, booking and the menu. The owner is texted every new lead and books the job. Set it up yourself in 10 minutes, try it free for 7 days, then $97 a month.',
+  description: 'A 32-second ad for DM Rescue, narrated, with the words on screen. Miss a DM and you just missed a customer: a roofer, an HVAC technician, a barber, a food truck cook and a landscaper are all mid-job while the phone keeps buzzing. A customer asks "How much for a quote?" and DM Rescue answers in seconds with a warm welcome, the prices, a booking link and buttons for price, booking and the menu. The owner is texted every new lead and books the job. Set it up yourself in 10 minutes and try it free for 7 days; plans from $97 a month.',
 };
 
 /**
