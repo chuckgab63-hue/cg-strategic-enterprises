@@ -28,13 +28,30 @@ const absolute = (path: string) => SITE_URL + path;
 export const ANALYTICS_OPTOUT_PATH = '/analytics-optout';
 /** Its older address, kept working. */
 export const IGNORE_ME_PATH = '/ignore-me';
+/**
+ * Unlisted partner program page (src/pages/Partners.tsx).
+ *
+ * Out of SITE_ROUTES on purpose, so it is not in the nav, the sitemap or the
+ * pre-render — but it is a page we send people to, so it needs a real title
+ * rather than the 404's. It becomes a listed route when the terms in the app's
+ * docs/partner-program.md are signed off (src/config/partnerProgram.ts).
+ */
+export const PARTNERS_PATH = '/partners';
+
+/** Unlisted pages, with the title each should show. */
+const UNLISTED: Record<string, string> = {
+  [ANALYTICS_OPTOUT_PATH]: 'Analytics opt-out',
+  [IGNORE_ME_PATH]: 'Analytics opt-out',
+  [PARTNERS_PATH]: 'Partner program',
+};
 
 export function headFor(pathname: string): HeadData {
   const lang = langFromPath(pathname);
-  // Unlisted owner page: a real title, but noindex and no canonical.
+  // Unlisted page: a real title, but noindex and no canonical.
   const bare = pathname.replace(/\/+$/, '');
-  if (bare === ANALYTICS_OPTOUT_PATH || bare === IGNORE_ME_PATH) {
-    return { lang: 'en', htmlLang: 'en', title: 'Analytics opt-out', description: '', alternates: [], noindex: true };
+  const unlisted = UNLISTED[bare];
+  if (unlisted) {
+    return { lang: 'en', htmlLang: 'en', title: unlisted, description: '', alternates: [], noindex: true };
   }
   const route = findRoute(stripLang(pathname));
   // A route can exist in English only (a clip with no Spanish recording). Its

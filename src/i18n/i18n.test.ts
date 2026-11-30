@@ -103,6 +103,21 @@ describe('page meta', () => {
     expect(xml).toContain('<loc>https://www.cgstrategic.dev/automations</loc>\n    <lastmod>2026-10-29</lastmod>');
   });
 
+  it('keeps /partners out of search and the sitemap, with a real title', () => {
+    /*
+      Unlisted until the terms are signed off: no nav entry, no sitemap row,
+      no pre-render, noindex. But it is a page we send people to, so it must
+      not inherit the 404's title.
+    */
+    for (const path of ['/partners', '/partners/']) {
+      const head = headFor(path);
+      expect(head.noindex).toBe(true);
+      expect(head.canonical).toBeUndefined();
+      expect(head.title).toBe('Partner program');
+    }
+    expect(sitemapXml()).not.toContain('/partners');
+  });
+
   it('keeps /analytics-optout and /ignore-me out of search and the sitemap', () => {
     for (const path of ['/analytics-optout', '/ignore-me', '/analytics-optout/']) {
       const head = headFor(path);

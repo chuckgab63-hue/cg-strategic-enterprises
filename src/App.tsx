@@ -1,7 +1,7 @@
 import type React from 'react';
 import { Suspense, lazy, useEffect } from 'react';
 import { Analytics } from '@vercel/analytics/react';
-import { Routes, Route } from 'react-router-dom';
+import { Routes, Route, useLocation } from 'react-router-dom';
 
 // Global Components
 import GlobalHeader from './components/GlobalHeader';
@@ -11,6 +11,7 @@ import ScrollToTop from './components/ScrollToTop';
 import SeoHead from './i18n/SeoHead';
 import SpanishPrompt from './components/SpanishPrompt';
 import { analyticsBeforeSend, listenForAlexCalls } from './lib/analytics';
+import { captureReferral } from './lib/referral';
 import { PAGE_FILES } from './pageFiles';
 
 // Each page is its own chunk, so a visitor only downloads the page they're on.
@@ -24,11 +25,22 @@ function page(file: string) {
 }
 const NotFound = page('NotFound');
 const IgnoreMe = page('IgnoreMe');
+const Partners = page('Partners');
 
 // The router lives outside App: BrowserRouter in the browser (src/main.tsx),
 // StaticRouter when the build pre-renders each page (src/entry-server.tsx).
 export default function App() {
   useEffect(listenForAlexCalls, []);
+
+  /*
+    Remember `?ref=` and the campaign tags for 90 days, so a partner's referral
+    survives the hop from this site to app.cgstrategic.dev. Only the cookie
+    happens here; the links themselves are built with `useAppLink` where they
+    are rendered, because React owns an `href` and reconciles a DOM rewrite
+    away. See src/lib/referral.ts.
+  */
+  const { search } = useLocation();
+  useEffect(captureReferral, [search]);
 
   return (
     <>
@@ -59,6 +71,15 @@ export default function App() {
               {/* Unlisted owner tool: not in SITE_ROUTES, so no sitemap, no prerender, noindex. */}
               <Route path="/analytics-optout" element={<IgnoreMe />} />
               <Route path="/ignore-me" element={<IgnoreMe />} />
+              {/*
+                Partners, deliberately unlisted. Not in PAGE_FILES or
+                SITE_ROUTES, so there is no nav entry, no sitemap row, no
+                pre-render and no indexing — the page is reachable by URL and
+                nowhere else until the terms in the app's
+                docs/partner-program.md are signed off. English only, like the
+                other unlisted pages.
+              */}
+              <Route path="/partners" element={<Partners />} />
             </Routes>
           </Suspense>
         </main>

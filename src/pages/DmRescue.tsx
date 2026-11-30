@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import WatchDemoLink from '../components/WatchDemoLink';
 import {
   PriceTiles, ServiceClosing, ServiceFaq, ServiceHero, ServicePage, ServiceSection, StepList,
@@ -13,6 +13,7 @@ import { ORGANIZATION_ID, SITE_URL } from '../config/site';
 import { breadcrumbJsonLdText } from '../i18n/breadcrumbs';
 import { localizePath, type Lang } from '../i18n/lang';
 import { useLang, useLocalePath, useT } from '../i18n/useLang';
+import { useCarriedParams, withCarried } from '../lib/referral';
 import { FoundingSpots } from '../components/FoundingSpots';
 import dmRescue, { DM_RESCUE_CAMPAIGN, DM_RESCUE_MEDIUM, DM_RESCUE_PATH, DM_RESCUE_SOURCE } from '../i18n/dmRescue';
 
@@ -130,6 +131,20 @@ function ChatMock({ t }: { t: typeof dmRescue.en.demo.mock }) {
 export default function DmRescue() {
   const t = useT(dmRescue);
   const lang = useLang();
+
+  /*
+    A partner's `?ref=` carried onto the trial button, so a referral survives
+    the hop to app.cgstrategic.dev — the app cannot read a cookie this site
+    set unless the parameters are also on the URL it is handed.
+
+    Empty on the first render and filled after hydration, which is what keeps
+    the pre-rendered HTML free of any one visitor's code. The structured data
+    below deliberately keeps the plain signup URL for the same reason: it is
+    baked into a file served to everybody.
+  */
+  const { search } = useLocation();
+  const carried = useCarriedParams(search);
+  const signupBase = typeof location === 'undefined' ? SITE_URL : location.href;
   const lp = useLocalePath();
 
   /** The ad for this language, or undefined where there is no cut in it. */
@@ -158,7 +173,11 @@ export default function DmRescue() {
   const trialButton = (placement: string) => (
     <span className="inline-flex flex-col items-start gap-1">
       <a
-        href={dmRescueSignupUrl(placement, DM_RESCUE_MEDIUM, DM_RESCUE_SOURCE)}
+        href={withCarried(
+          dmRescueSignupUrl(placement, DM_RESCUE_MEDIUM, DM_RESCUE_SOURCE),
+          signupBase,
+          carried
+        )}
         target="_blank"
         rel="noopener"
         data-start-trial={placement}
