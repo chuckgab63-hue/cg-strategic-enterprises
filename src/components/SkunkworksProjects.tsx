@@ -70,6 +70,24 @@ export default function SkunkworksProjects({ onPilot }: Props) {
         </p>
       </div>
 
+      {/* The Rescue suite: the family the five self-serve 'Rescue' concepts
+          below belong to. Sits above the legend so a visitor reads what ties
+          them together before meeting them one card at a time.
+
+          WHEN DM RESCUE LAUNCHES (the dm-rescue-self-serve branch): link it
+          from here. Add `linkLabel` to `rescueSuite` in both languages in
+          src/i18n/skunkworksProjects.ts, import DM_RESCUE_PATH from
+          ../config/offers, and render
+            <Link to={lp(DM_RESCUE_PATH)} className="text-xs font-bold text-slate-300 underline underline-offset-4 hover:text-brand-orange transition-colors">{t.rescueSuite.linkLabel}</Link>
+          after the paragraphs. Until then it is named but not linked, and not
+          called available. */}
+      <div className="mb-8 max-w-3xl bg-slate-900/50 border border-slate-800 rounded-2xl p-6 flex flex-col gap-3">
+        <h3 className="text-white font-bold text-xl">{t.rescueSuite.heading}</h3>
+        {t.rescueSuite.body.map(para => (
+          <p key={para} className="text-slate-400 text-sm leading-relaxed">{para}</p>
+        ))}
+      </div>
+
       {/* Legend */}
       <dl className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4 mb-6">
         {STATUS_ORDER.map(status => (

@@ -29,6 +29,23 @@ export const SKUNKWORKS_PROJECTS: SkunkworksProject[] = [
   // claims a client is running their business on it in production today, and
   // that is a different sentence — move it the day that is true, not before.
   { slug: 'missed-call-rescue', status: 'ready', link: { to: MISSED_CALL_RESCUE_PATH } },
+  // The Rescue suite: the self-serve tools, kept together and in this order so
+  // they read as one family rather than five unrelated ideas. They all share
+  // the same parts (one login, one dashboard, one bill), and every one of them
+  // is a 'concept' until it is built -- including the two that have a
+  // done-for-you sibling on this page that is further along.
+  //
+  // 'missed-call-rescue-self-serve' and 'ai-receptionist-self-serve' are NOT
+  // the same product as 'missed-call-rescue' (ready) and
+  // 'bilingual-voice-agent' (ready) above and below: those are the versions we
+  // build and switch on, these are the ones an owner sets up alone. Do not
+  // merge a pair or move a status across: the copy in both languages says
+  // which is which, and the done-for-you card is the only one with a link.
+  { slug: 'review-rescue', status: 'concept' },
+  { slug: 'lead-rescue', status: 'concept' },
+  { slug: 'missed-call-rescue-self-serve', status: 'concept' },
+  { slug: 'ai-receptionist-self-serve', status: 'concept' },
+  { slug: 'gbp-autopilot', status: 'concept' },
   { slug: 'field-tech-voice-notes', status: 'concept' },
   { slug: 'ai-for-software-without-an-api', status: 'concept' },
   { slug: 'ask-your-business-anything', status: 'concept' },

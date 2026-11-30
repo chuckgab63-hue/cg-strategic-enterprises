@@ -13,6 +13,16 @@ import type { ProjectStatus } from '../config/skunkworksProjects';
  */
 type OwnStatus = Extract<ProjectStatus, 'concept' | 'prototype'>;
 
+/**
+ * The "Rescue suite" note that sits above the cards: the group the five
+ * self-serve 'Rescue' concepts belong to. Paragraphs, so the component does
+ * not have to know how many there are.
+ */
+interface SuiteCopy {
+  heading: string;
+  body: string[];
+}
+
 interface ProjectCopy {
   title: string;
   hook: string;
@@ -35,6 +45,24 @@ const en = {
   builtOnLabel: (title: string) => `${title} is built on`,
   pilotCta: 'Want to pilot this?',
   pilotAria: (title: string) => `Want to pilot ${title}?`,
+  // Sits above the cards and names the family the five self-serve 'Rescue'
+  // concepts belong to. DM Rescue is deliberately not linked here and is not
+  // called available: its public pages are on a held branch until launch.
+  // The sentence says "a self-serve DM Rescue" on purpose. /dm-rescue on main
+  // is the done-for-you offer and is already for sale (it is in the footer),
+  // so calling DM Rescue itself "launching soon" would contradict that page.
+  // What is launching is the self-serve one.
+  // WHEN DM RESCUE LAUNCHES: this is the spot. Add `linkLabel` to this object
+  // in both languages and render a <Link to={lp(DM_RESCUE_PATH)}> after the
+  // body in src/components/SkunkworksProjects.tsx, where the same marker is.
+  // Nothing else on this page needs to change.
+  rescueSuite: {
+    heading: 'The Rescue suite',
+    body: [
+      'Small self-serve tools for service businesses. Each one catches a kind of lead that slips through: the call nobody answered, the message nobody saw, the form that got buried in an inbox, the review a customer meant to leave.',
+      'They share one login, one dashboard and one bill. Switch on the one you need now, and add another when you need it. The first of them, a self-serve DM Rescue for Instagram, is launching soon.',
+    ],
+  } as SuiteCopy,
   projects: {
     'missed-call-rescue': {
       title: 'Missed-Call Rescue',
@@ -44,6 +72,47 @@ const en = {
       builtOn: ['Retell AI', 'Twilio', 'Make.com'],
       note: 'Texting depends on carrier (A2P) approval.',
       linkLabel: 'See the Missed-Call Rescue offer',
+    },
+    // The Rescue suite. Each one is a concept: no card here may say it is
+    // available, and the two with a done-for-you sibling have to say which is
+    // which in so many words.
+    'review-rescue': {
+      title: 'Review Rescue',
+      hook: 'Ask for the review while the job is still fresh.',
+      description:
+        'When a job is marked done, the customer gets a text with a direct link to your Google review page. You can see who has been asked and who has not, so nobody gets asked twice.',
+      builtOn: ['Twilio', 'Supabase', 'Stripe'],
+      note: 'Every customer gets the same ask. Google does not allow sending only the happy ones to the review page.',
+    },
+    'lead-rescue': {
+      title: 'Lead Rescue',
+      hook: 'The form on your site answers before the lead cools off.',
+      description:
+        'Someone fills in a form on your website and a text goes straight back to them, while you get an alert with their details. Setting it up is one address pasted into the form tool you already use, so the form itself does not change.',
+      builtOn: ['Webhooks', 'Twilio', 'Supabase'],
+      note: 'Pairs with the websites we build, and works on a site someone else built.',
+    },
+    'missed-call-rescue-self-serve': {
+      title: 'Missed-Call Rescue, self-serve',
+      hook: 'The same callback, set up by you in an afternoon.',
+      description:
+        'Sign up, pick a number, forward your missed calls to it, and every caller you miss gets a text back. Missed-Call Rescue is the version we build and switch on for you; this is the one you set up yourself.',
+      builtOn: ['Twilio', 'Supabase', 'Stripe'],
+      note: 'Signing up includes registering your business to send texts. The phone carriers check that before your first message goes out.',
+    },
+    'ai-receptionist-self-serve': {
+      title: 'AI receptionist, self-serve',
+      hook: 'Answer a questionnaire; it answers your phone.',
+      description:
+        'You fill in a questionnaire about your hours, your services and what to say, and an AI receptionist answers calls from it. Leads land in the same dashboard as the rest of the suite. The Bilingual Voice Agent is the version we build with you; this is the one you set up yourself.',
+      builtOn: ['Retell AI', 'Twilio', 'Supabase'],
+    },
+    'gbp-autopilot': {
+      title: 'Google Business Profile Autopilot',
+      hook: 'Your Google listing, kept busy, with your approval.',
+      description:
+        'Drafts the posts, the replies to reviews and the answers to questions people ask on your Google Business Profile. Nothing goes out until you approve it, from your phone or from the dashboard.',
+      builtOn: ['Google Business Profile API', 'LLMs', 'Supabase'],
     },
     'field-tech-voice-notes': {
       title: 'Field Tech Voice Notes',
@@ -135,6 +204,15 @@ const es: typeof en = {
   builtOnLabel: title => `Tecnologías de ${title}`,
   pilotCta: '¿Quiere probarlo como piloto?',
   pilotAria: title => `¿Quiere probar ${title} como piloto?`,
+  // El mismo marcador que en inglés: cuando salga DM Rescue, agregue aquí
+  // `linkLabel` y el enlace en el componente. Hasta entonces, sin enlace.
+  rescueSuite: {
+    heading: 'La familia Rescue',
+    body: [
+      'Herramientas pequeñas de autoservicio para negocios de servicios. Cada una atrapa un tipo de cliente que se escapa: la llamada que nadie contestó, el mensaje que nadie vio, el formulario que quedó enterrado en el correo, la reseña que el cliente pensaba dejar.',
+      'Comparten un solo acceso, un solo panel y una sola factura. Active la que necesita ahora y agregue otra cuando le haga falta. La primera, un DM Rescue de autoservicio para Instagram, está por salir.',
+    ],
+  },
   projects: {
     'missed-call-rescue': {
       title: 'Rescate de llamadas perdidas',
@@ -144,6 +222,46 @@ const es: typeof en = {
       builtOn: ['Retell AI', 'Twilio', 'Make.com'],
       note: 'El envío de mensajes de texto depende de la aprobación de los operadores (A2P).',
       linkLabel: 'Vea la oferta de Missed-Call Rescue',
+    },
+    // La familia Rescue. Todas son concepto, y las dos que tienen una hermana
+    // que armamos nosotros tienen que decir con claridad cuál es cuál.
+    'review-rescue': {
+      title: 'Rescate de reseñas',
+      hook: 'Pida la reseña cuando el trabajo todavía está fresco.',
+      description:
+        'Cuando se marca un trabajo como terminado, el cliente recibe un mensaje de texto con un enlace directo a su página de reseñas de Google. Usted ve a quién ya se le pidió y a quién no, así que a nadie se le pide dos veces.',
+      builtOn: ['Twilio', 'Supabase', 'Stripe'],
+      note: 'Todos los clientes reciben la misma invitación. Google no permite mandar a dejar una reseña solo a los que quedaron contentos.',
+    },
+    'lead-rescue': {
+      title: 'Rescate de clientes potenciales',
+      hook: 'El formulario de su sitio contesta antes de que se enfríe el interés.',
+      description:
+        'Alguien llena un formulario en su sitio web y de inmediato le sale un mensaje de texto a esa persona, mientras usted recibe un aviso con sus datos. Para instalarlo se pega una sola dirección en la herramienta de formularios que ya usa, así que el formulario no cambia.',
+      builtOn: ['Webhooks', 'Twilio', 'Supabase'],
+      note: 'Combina con los sitios web que construimos, y también funciona en un sitio que hizo otra persona.',
+    },
+    'missed-call-rescue-self-serve': {
+      title: 'Rescate de llamadas perdidas, autoservicio',
+      hook: 'La misma devolución de llamada, instalada por usted en una tarde.',
+      description:
+        'Se registra, elige un número, desvía sus llamadas perdidas a ese número, y cada persona a la que no le contestó recibe un mensaje de texto. Rescate de llamadas perdidas es la versión que armamos y activamos nosotros; esta la configura usted.',
+      builtOn: ['Twilio', 'Supabase', 'Stripe'],
+      note: 'Al registrarse se inscribe su negocio para poder enviar mensajes de texto. Los operadores telefónicos lo revisan antes de que salga el primer mensaje.',
+    },
+    'ai-receptionist-self-serve': {
+      title: 'Recepcionista con IA, autoservicio',
+      hook: 'Conteste un cuestionario y ella contesta su teléfono.',
+      description:
+        'Usted llena un cuestionario sobre sus horarios, sus servicios y qué debe decir, y una recepcionista con IA contesta las llamadas con esa información. Los clientes potenciales llegan al mismo panel que el resto de la familia. El Agente de voz bilingüe es la versión que armamos junto con usted; esta la configura usted mismo.',
+      builtOn: ['Retell AI', 'Twilio', 'Supabase'],
+    },
+    'gbp-autopilot': {
+      title: 'Perfil de Google en piloto automático',
+      hook: 'Su ficha de Google, siempre activa, con su aprobación.',
+      description:
+        'Prepara las publicaciones, las respuestas a las reseñas y las respuestas a las preguntas que la gente hace en su Perfil de Negocio de Google. Nada se publica hasta que usted lo aprueba, desde su celular o desde el panel.',
+      builtOn: ['API de Google Business Profile', 'LLMs', 'Supabase'],
     },
     'field-tech-voice-notes': {
       title: 'Notas de voz para técnicos de campo',

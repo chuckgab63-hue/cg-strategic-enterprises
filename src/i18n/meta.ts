@@ -155,16 +155,18 @@ export const SITE_ROUTES: SiteRoute[] = [
     meta: {
       en: {
         title: `Skunkworks: AI Automation Experiments for Local Businesses | ${NAME}`,
-        description: 'AI automation experiments for local businesses: missed-call callbacks, voice notes for field techs, photo-to-quote intake and bilingual voice agents.',
+        description: 'AI automation experiments for local businesses: the self-serve Rescue tools for calls, web forms and reviews, voice notes for field techs and photo-to-quote intake.',
       },
       es: {
         title: `Skunkworks: experimentos de automatización con IA para negocios locales | ${NAME}`,
-        description: 'Experimentos de automatización con IA para negocios locales: devolución de llamadas perdidas, notas de voz, cotizaciones por foto y agentes bilingües.',
+        description: 'Experimentos de automatización con IA para negocios locales: las herramientas Rescue de autoservicio, notas de voz, cotizaciones por foto y agentes bilingües.',
       },
     },
     // 2026-11-20: the Missed-Call Rescue card's link now names the offer page,
     // and its badge moved from Prototype to Ready.
-    lastmod: '2026-11-20',
+    // 2026-11-30: the five Rescue-suite concepts joined the cards, and the
+    // description names them instead of the two projects it used to list.
+    lastmod: '2026-11-30',
   },
   {
     path: '/cinematic',
