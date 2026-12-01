@@ -1,37 +1,69 @@
-// /missed-call-rescue and /es/missed-call-rescue: the Missed-Call Rescue
-// starter offer. Plain TypeScript with no React, so the FAQ and its JSON-LD
-// can also be written into the pre-rendered HTML (src/i18n/prerender.ts).
+// /missed-call-rescue and /es/missed-call-rescue: the Missed-Call Rescue app.
+// Plain TypeScript with no React, so the FAQ and its JSON-LD can also be
+// written into the pre-rendered HTML (src/i18n/prerender.ts).
 //
-// Every price, timeline and inclusion comes from src/config/offers.ts; nothing
-// here states a figure of its own, so changing the price changes both
-// languages, the homepage card and the Offer JSON-LD at once. `included` is a
-// Record over the inclusion keys, so an inclusion added to the config fails the
-// build until both languages describe it.
+// REWRITTEN 2026-12-01. This page used to sell a done-for-you AI receptionist
+// at $497 setup plus $149 a month, live in 14 days. All of that is retired.
+// Missed-Call Rescue is now a self-serve app in development, and the two
+// changes that matter most are not about the price:
 //
-// Honesty rules for this page: no results, no testimonials, no call volumes and
-// no "studies show" figures — the proof is the pest control build we can point
-// at. Text-back is the one inclusion with a date we do not control (carrier
-// A2P 10DLC registration), so it says so beside the item and again in the FAQ
-// rather than in fine print.
+//   1. IT IS TEXT, NOT VOICE. It never places a call and never answers one
+//      out loud. A call the owner misses triggers a text back to the caller
+//      from the business's own number, an alert to the owner, and a thread in
+//      the dashboard. Nothing in here may say "receptionist", "answers the
+//      call", "asks the caller" or anything else that implies a voice.
+//   2. THE AI RECEPTIONIST IS A DIFFERENT PRODUCT. That is Alex, on its own
+//      page and its own number. This page does not mention Alex, does not
+//      show the (904) number as a thing to try, and does not borrow its demo.
+//      The old page did all three, which is how a text-back app ended up
+//      described as a receptionist in the first place.
+//
+// Two rules it shares with /dm-rescue until the apps open:
+//
+//   * No price. Not in the copy, not in the JSON-LD, not in a meta
+//      description. The model is one sentence, in src/i18n/rescueModel.ts.
+//   * One way to reach us: the launch form below, tagged with
+//      MISSED_CALL_RESCUE_WAITLIST_SOURCE. No calendar link, no phone number.
+//
+// Honesty rules for this page: no results, no testimonials, no call volumes
+// and no "studies show" figures. Carrier texting registration (A2P 10DLC) is
+// the one promise with a date nobody here controls, and on a text-only app it
+// gates the whole product rather than one feature — so it says so on the item,
+// again in the FAQ, and never as a single number or a date.
+//
+// `included.items` is a Record over the inclusion keys in
+// src/config/offers.ts, so an inclusion added there fails the build until both
+// languages describe it.
 //
 // Spanish: NEEDS NATIVE REVIEW (docs/SPANISH_REVIEW.md). The product name
 // "Missed-Call Rescue" stays in English, as it already does on /es/contact and
 // the Spanish missed-call calculator.
 
-import { MISSED_CALL_RESCUE as OFFER, offerMoney } from '../config/offers.ts';
+import { MISSED_CALL_RESCUE as OFFER } from '../config/offers.ts';
 import type { InclusionKey } from '../config/offers.ts';
-import { PHONE_DISPLAY } from '../config/site.ts';
+import type { ContactFormCopy } from '../components/ContactForm';
 import type { FaqItem } from './faq.ts';
+import { RESCUE_MODEL } from './rescueModel.ts';
 
 export { MISSED_CALL_RESCUE_PATH } from '../config/offers.ts';
 
-/** utm_campaign on every booking link from this page (src/config/booking.ts). */
+/**
+ * What the launch-notification form tags its submissions with, so the leads
+ * sheet shows a waitlist signup for what it is rather than another page
+ * enquiry. The DM Rescue page has the matching one.
+ */
+export const MISSED_CALL_RESCUE_WAITLIST_SOURCE = 'missed-call-rescue-waitlist';
+
+/**
+ * The booking-link tags for this product (src/config/booking.ts).
+ *
+ * Nothing on the page uses them: the calendar was the done-for-you offer's
+ * call to action and there is no done-for-you offer. They stay because they
+ * are this product's identity in the analytics, and because the leads sheet
+ * still has rows carrying them.
+ */
 export const MISSED_CALL_RESCUE_CAMPAIGN = 'missedcallrescue';
 
-const setupEn = offerMoney(OFFER.setupPrice, 'en');
-const monthlyEn = offerMoney(OFFER.monthlyPrice, 'en');
-const setupEs = offerMoney(OFFER.setupPrice, 'es');
-const monthlyEs = offerMoney(OFFER.monthlyPrice, 'es');
 const [weeksFrom, weeksTo] = OFFER.textBackApprovalWeeks;
 
 interface Included {
@@ -40,97 +72,119 @@ interface Included {
 }
 
 const en = {
-  eyebrow: 'Starter offer',
-  title: 'Never lose another job to voicemail',
-  intro: `An AI receptionist answers the calls you miss and the ones that come in after hours, 24/7, in English or Spanish. ${setupEn} one-time setup and ${monthlyEn} a month, month to month — and it is live in ${OFFER.liveInDays} days from your kickoff call.`,
-  priceBadge: `Starter · ${setupEn} setup`,
-  priceSetup: `${setupEn} one-time setup`,
-  priceMonthly: `${monthlyEn}/month`,
-  priceTerm: 'Month to month. Cancel anytime.',
-  priceLive: `Live in ${OFFER.liveInDays} days`,
+  eyebrow: 'In development',
+  title: 'Every missed call texts them back.',
+  intro: `A call you cannot pick up does not end at voicemail. The caller gets a text straight back from your number, you get an alert, and the whole conversation waits for you in one place. Missed-Call Rescue is becoming a self-serve app: you sign up, forward your line to it, write your own messages, and the first ${OFFER.trialDays} days are free. In development.`,
 
-  // 30 and not 15: the one event type on the calendar is a free half hour, and
-  // a button that promises a shorter call than the booking page will offer is
-  // the kind of small lie a visitor notices in the first click. If the cal.com
-  // event is ever shortened, this is the string to move with it.
-  ctaBook: 'Book a 30-minute call',
-  ctaBookNote: 'Free, and we rarely need the whole half hour.',
-  ctaAlex: 'Hear it answer a call',
-  ctaCall: 'Call us',
-  tryNote: `Try it now: Alex, our own AI receptionist, answers ${PHONE_DISPLAY}.`,
+  /** The page's one call to action until the app opens. */
+  ctaNotify: 'Get notified at launch',
+
+  problem: {
+    title: 'What this fixes',
+    cards: [
+      'The call that came in while you were under a sink',
+      'The 7pm caller who rang the next company on Google instead',
+      'The voicemail you heard three hours later, from a number that had already booked someone else.',
+    ],
+  },
 
   who: {
     title: "Who it's for",
-    body: 'Pest control, lawn care and landscaping, meal prep, and other local service businesses that miss calls while on a job or after hours — where the caller simply rings the next company on Google.',
+    body: 'Pest control, lawn care and landscaping, cleaning, meal prep, and other local service businesses that miss calls while on a job or after hours — where the caller simply rings the next company on Google.',
   },
 
   how: {
     title: 'How it works',
     steps: [
-      { title: 'Kickoff call', body: 'We go through your services, your hours, what callers usually ask and where you want the messages to land.' },
-      { title: 'We set up and test with you', body: 'We build your receptionist, set up forwarding on your existing number and call it together until it answers the way you would.' },
-      { title: `Live in ${OFFER.liveInDays} days`, body: `${OFFER.liveInDays} days from the kickoff call it is answering your missed and after-hours calls, and you start getting summaries.` },
+      { title: 'You sign up and forward your line', body: 'You keep your own number. You point its missed and after-hours calls at the app yourself, with the forwarding codes your carrier already gives you.' },
+      { title: 'You write your messages in a few minutes', body: 'Your words: what the caller gets back, where it sends them, and what the alert to you says. No questionnaire, and no call with us before you start.' },
+      { title: 'You get a text the moment a call is missed', body: 'The text to the caller has already gone out by then. You pick the conversation up whenever you are out of the truck.' },
     ],
   },
 
   included: {
-    title: "What's included",
-    intro: `Everything below is part of the ${monthlyEn} a month. No per-call charge, and no setup fee beyond the ${setupEn}.`,
+    title: 'What the app does',
+    intro: 'Everything below runs on your own business number, from the moment you switch it on.',
     items: {
-      answers: {
-        title: 'An AI receptionist on your missed and after-hours calls',
-        body: 'It answers the calls you cannot get to, day or night, 24/7, in English or Spanish, and it tells the caller it is an AI assistant.',
-      },
-      captures: {
-        title: 'The details you need to call them back',
-        body: "The caller's name, what they need, their address or area, and the best number to reach them on.",
+      textBack: {
+        title: 'An instant text back to the caller',
+        body: "The moment a call goes unanswered, the caller gets a text from your number — your words, with your name on it, so they have you in their phone instead of a voicemail they will not leave.",
       },
       alerts: {
-        title: 'An email summary and a text alert, right away',
-        body: 'Every call sends the owner an email summary of what was said and a text alert, so a lead is on your phone before you are back in the truck.',
+        title: 'An alert to you, right away',
+        body: 'Every missed call sends you an alert with the number and the time, so the lead is on your phone before you are back in the truck.',
       },
-      weeklyReport: {
-        title: 'A weekly missed-call report',
-        body: 'How many calls it answered that week and how many leads it captured, in one email.',
+      inbox: {
+        title: 'Every thread in one dashboard',
+        body: 'The text that went out, anything the caller sent back, and what you replied — one conversation per caller, all of them in one list rather than scattered across phones.',
+      },
+      yourWords: {
+        title: 'Your messages, written by you',
+        body: 'You write what goes out and you change it whenever you want. Different messages for business hours and after hours, and a link if you want to send one.',
       },
       forwarding: {
-        title: 'Call forwarding set up on your own number',
-        body: 'You keep your number. We set up the forwarding on it, so nothing on your truck, your cards or your Google profile has to change.',
+        title: 'Works on the number you already have',
+        body: 'You keep your number. Forwarding sends on only the calls you do not answer, so your trucks, your cards, your website and your Google profile never change.',
       },
-      textBack: {
-        title: 'Automatic text-back to callers',
-        body: 'A text to the caller the moment the call ends, so they have your name in their phone. No extra charge.',
+      textOnly: {
+        title: 'Text only, and it never calls anyone',
+        body: 'This app does not place calls and does not answer them out loud. Nobody gets a robot on the line — they get a text from your business. The AI receptionist that does answer calls is a different product of ours.',
       },
     } as Record<InclusionKey, Included>,
-    // Shown beside the text-back item, not in fine print: it is the one thing
-    // here with a date nobody at CG Strategic controls.
-    a2pNote: `Text-back switches on as soon as your business's carrier texting registration (A2P 10DLC) is approved. That usually takes ${weeksFrom}–${weeksTo} weeks and it is not in our control. The call answering goes live either way.`,
-    finePrint: 'Phone usage is included up to a fair-use limit. Heavy call volume is billed at cost, and we confirm the limit with you before kickoff.',
-    upgrade: `Outgrow it and it rolls into the full Pest Control, Lawn Care or Meal Prep package — and the ${setupEn} setup fee is credited if you upgrade within ${OFFER.upgradeCreditDays} days.`,
+    // Shown beside the text-back item, not in fine print. On a text-only app
+    // this gates the whole product, not one feature of it, so it has to be
+    // impossible to miss and it has to stay a range.
+    a2pNote: `Texting from a business number needs that business's own carrier texting registration (A2P 10DLC) before the first message can go out. That usually takes ${weeksFrom}–${weeksTo} weeks and it is the carriers' queue, not ours. Signing up will include filing it.`,
+    finePrint: 'Message volume will be included up to a fair-use limit. Heavy volume will be billed at cost, and the limit will be on the plan page before you sign up.',
   },
 
-  // The hero clip (src/config/videos.ts, RESCUE_VIDEO). The length in the
-  // caption is the row's own `seconds`.
-  video: {
-    label: 'Missed-Call Rescue intro: how an AI receptionist answers the calls you miss',
-    caption: '72-second intro: one missed call, from the ring to the lead in your texts.',
+  // How it will be sold: one sentence, shared with /dm-rescue and the Rescue
+  // suite note on /skunkworks, and carrying no figure.
+  pricing: {
+    title: 'In development',
+    trial: `${OFFER.trialDays}-day free trial`,
+    selfServe: 'You set it up yourself',
+    textBack: 'Text back, not a voice bot',
+    note: RESCUE_MODEL.en,
   },
 
-  // One line under the hero pointing at the other offer. Not a section: the
+  // The launch-notification form: the page's one way to reach us. No phone
+  // number here — the (904) line reaches Alex, which is not this app.
+  notify: {
+    title: 'Get notified at launch',
+    body: 'Leave your name and email and we will send one message the day Missed-Call Rescue opens. Nothing to buy today.',
+    /**
+     * The message box is required on this form as it is everywhere else, so
+     * it arrives pre-filled: a launch signup should be name, email, send.
+     */
+    initialMessage: 'Tell me when Missed-Call Rescue opens.',
+    form: {
+      firstNamePlaceholder: 'First name',
+      lastNamePlaceholder: 'Last name',
+      emailPlaceholder: 'Email address',
+      messagePlaceholder: 'How many calls do you reckon you miss in a week?',
+      submitLabel: 'Get notified at launch',
+      submittingLabel: 'Adding you…',
+      successTitle: "You're on the list",
+      successMessage: 'We will email you the day Missed-Call Rescue opens.',
+    } as ContactFormCopy,
+  },
+
+  // One line pointing at the other app in the suite. Not a section: the
   // visitor came here for the phone, and this is a note, not a pitch.
   dmCrossLink: {
-    text: 'Get leads from Instagram too? Pair it with DM Rescue',
+    text: 'Get leads from Instagram too? DM Rescue is the same idea for your DMs',
   },
 
   calculator: {
     title: 'See what missed calls cost you',
-    body: 'Put in your own calls per week, how many you miss and what a customer is worth. The estimate is yours, from your numbers.',
+    body: 'Put in your own calls per week, how many you miss and what a customer is worth. The estimate is yours, from your numbers, and the calculator works today whether or not the app is open.',
     link: 'Open the missed-call cost calculator',
   },
 
   proof: {
-    title: 'The same work, already built',
-    body: 'We built the website and the office system behind One Source Total Pest Control, a Jacksonville pest control company, with a bilingual AI assistant on the phones. The narrated tour walks through the site a customer lands on and the admin area the office works in.',
+    title: 'We are not new at this',
+    body: 'The app is in development; the company behind it is not. We built the website and the office system behind One Source Total Pest Control, a Jacksonville pest control company, and the narrated tour walks through the site a customer lands on and the admin area the office works in. We build those end to end, and nothing about the Rescue apps changes that.',
     // English links to the tour section; /es/pest-control has no tour (the
     // narration is English only), so the Spanish half points at the page
     // itself instead of an anchor that is not there.
@@ -142,38 +196,38 @@ const en = {
     {
       id: 'keep-my-number',
       question: 'Do I keep my number?',
-      answer: 'Yes. Your number stays yours and stays where it is. We set up call forwarding on it, so your trucks, cards, website and Google profile keep the number they already show.',
+      answer: 'Yes. Your number stays yours and stays where it is. You set up forwarding on it, so your trucks, cards, website and Google profile keep the number they already show.',
     },
     {
       id: 'i-answer-myself',
       question: 'What if I answer the call myself?',
-      answer: 'Then the AI never picks up. Forwarding only sends a call on when you do not answer it, or when you are closed, so your own answered calls work exactly as they do today.',
+      answer: 'Then nothing goes out. Forwarding only sends a call on when you do not answer it, or when you are closed, so your own answered calls work exactly as they do today.',
+    },
+    {
+      id: 'does-it-answer-calls',
+      question: 'Does it answer the phone?',
+      answer: 'No. It is text only — it never places a call and never picks one up, so nobody gets a robot on the line. The missed call triggers a text from your number instead. We do build an AI receptionist that answers calls out loud; that is a different product.',
+    },
+    {
+      id: 'text-back-start',
+      question: 'When can it start sending texts?',
+      answer: `As soon as your carrier texting registration (A2P 10DLC) is approved. That is a carrier queue, not something we control, and it usually takes ${weeksFrom}–${weeksTo} weeks. Signing up will include filing it, and we will say where yours stands while you wait.`,
     },
     {
       id: 'spanish',
       question: 'Does it work in Spanish?',
-      answer: 'Yes. It answers each caller in English or Spanish, in the language they use, and the summary you get is in English.',
+      answer: 'Yes. You write the messages, so you can write them in English, in Spanish, or both — and the dashboard reads in either language.',
     },
     {
-      id: 'text-back-start',
-      question: 'When does text-back start?',
-      answer: `As soon as your carrier texting registration (A2P 10DLC) is approved. That is a carrier queue, not something we control, and it usually takes ${weeksFrom}–${weeksTo} weeks. We file it with you at kickoff and switch text-back on the day it clears, at no extra charge. The call answering does not wait for it.`,
-    },
-    {
-      id: 'cancel',
-      question: 'Can I cancel?',
-      answer: `Yes. It is month to month — cancel anytime and the ${monthlyEn} stops at the end of that month. We hand the forwarding back so your calls ring the way they did before.`,
-    },
-    {
-      id: 'after-14-days',
-      question: `What happens after the ${OFFER.liveInDays} days?`,
-      answer: `It keeps answering, for ${monthlyEn} a month. We watch it, adjust the answers as your business changes, and send the weekly report. If you want the full website and office system later, the ${setupEn} setup fee is credited against it within ${OFFER.upgradeCreditDays} days.`,
+      id: 'when-can-i-get-it',
+      question: 'When can I get it?',
+      answer: `It is in development, so there is no date to give you and no price yet. ${RESCUE_MODEL.en} Leave your email below and you will hear the day it opens, before anyone else does.`,
     },
   ] as FaqItem[],
 
   closing: {
-    title: 'Start with the calls you are already missing',
-    body: `A short call, then ${OFFER.liveInDays} days. If it is not a fit, we will say so on the call.`,
+    title: 'Be first in line',
+    body: `There is nothing to buy today. Leave your email and we will tell you the day it opens, with the first ${OFFER.trialDays} days free.`,
   },
 
   breadcrumbs: {
@@ -182,99 +236,116 @@ const en = {
     here: 'Missed-Call Rescue',
   },
 
-  // Structured data only; never shown on the page.
+  // Structured data only; never shown on the page. No `offers` key, in either
+  // language: there is no price, and an Offer with no price is worse than no
+  // Offer at all.
   schema: {
     name: 'Missed-Call Rescue',
-    serviceType: 'AI answering service for missed and after-hours calls',
+    serviceType: 'Automatic text-back for missed and after-hours calls',
     audience: 'Local service businesses',
-    setupOffer: `${setupEn} one-time setup`,
-    monthlyOffer: `${monthlyEn} a month, month to month`,
   },
 };
 
 const es: typeof en = {
-  eyebrow: 'Oferta inicial',
-  title: 'Que ningún otro trabajo se le vaya al buzón de voz',
-  intro: `Una recepcionista con IA contesta las llamadas que usted no alcanza y las que llegan fuera del horario, las 24 horas, en inglés o en español. ${setupEs} de instalación por única vez y ${monthlyEs} al mes, mes a mes, y empieza a funcionar en ${OFFER.liveInDays} días desde su llamada inicial.`,
-  priceBadge: `Inicial · ${setupEs} de instalación`,
-  priceSetup: `${setupEs} de instalación por única vez`,
-  priceMonthly: `${monthlyEs} al mes`,
-  priceTerm: 'Mes a mes. Cancele cuando quiera.',
-  priceLive: `Funcionando en ${OFFER.liveInDays} días`,
+  eyebrow: 'En desarrollo',
+  title: 'Cada llamada perdida recibe un mensaje de texto.',
+  intro: `Una llamada que usted no alcanza a contestar ya no termina en el buzón de voz. La persona recibe de inmediato un mensaje de texto desde su número, usted recibe un aviso, y la conversación completa lo espera en un solo lugar. Missed-Call Rescue está convirtiéndose en una aplicación de autoservicio: usted se registra, desvía su línea, escribe sus propios mensajes y los primeros ${OFFER.trialDays} días son gratis. En desarrollo.`,
 
-  ctaBook: 'Agende una llamada de 30 minutos',
-  // The "(Página en inglés.)" stays: the cal.com booking page has no Spanish.
-  ctaBookNote: 'Gratis, y casi nunca usamos la media hora completa. (Página en inglés.)',
-  ctaAlex: 'Escuche cómo contesta una llamada',
-  ctaCall: 'Llámenos',
-  tryNote: `Pruébelo ahora: Alex, nuestra propia recepcionista con IA, contesta el ${PHONE_DISPLAY}.`,
+  ctaNotify: 'Avíseme cuando salga',
+
+  problem: {
+    title: 'Qué resuelve',
+    cards: [
+      'La llamada que entró mientras usted estaba debajo de un lavabo',
+      'La persona que llamó a las 7 de la tarde y marcó a la siguiente empresa de Google',
+      'El mensaje de voz que escuchó tres horas después, de un número que ya había contratado a otro.',
+    ],
+  },
 
   who: {
     title: 'Para quién es',
-    body: 'Control de plagas, jardinería y paisajismo, comidas preparadas y otros negocios locales de servicios que pierden llamadas mientras están en un trabajo o fuera del horario de atención, cuando quien llama simplemente marca a la siguiente empresa que aparece en Google.',
+    body: 'Control de plagas, jardinería y paisajismo, limpieza, comidas preparadas y otros negocios locales de servicios que pierden llamadas mientras están en un trabajo o fuera del horario de atención, cuando quien llama simplemente marca a la siguiente empresa que aparece en Google.',
   },
 
   how: {
     title: 'Cómo funciona',
     steps: [
-      { title: 'Llamada inicial', body: 'Repasamos sus servicios, sus horarios, lo que suelen preguntar las personas que llaman y a dónde quiere que lleguen los mensajes.' },
-      { title: 'Lo configuramos y lo probamos con usted', body: 'Creamos su recepcionista, configuramos el desvío de llamadas en su número actual y la llamamos juntos hasta que conteste como lo haría usted.' },
-      { title: `Funcionando en ${OFFER.liveInDays} días`, body: `A los ${OFFER.liveInDays} días de la llamada inicial ya está contestando sus llamadas perdidas y las de fuera del horario, y usted empieza a recibir los resúmenes.` },
+      { title: 'Usted se registra y desvía su línea', body: 'Usted conserva su número. Usted mismo manda al sistema las llamadas que no contesta y las de fuera de horario, con los códigos de desvío que su operador ya le da.' },
+      { title: 'Usted escribe sus mensajes en unos minutos', body: 'Con sus palabras: qué recibe la persona que llamó, a dónde se le manda y qué dice el aviso que le llega a usted. Sin cuestionarios y sin ninguna llamada con nosotros antes de empezar.' },
+      { title: 'Usted recibe un aviso en cuanto se pierde una llamada', body: 'A esa altura el mensaje a la persona ya salió. Usted retoma la conversación cuando pueda bajarse de la camioneta.' },
     ],
   },
 
   included: {
-    title: 'Qué incluye',
-    intro: `Todo lo de abajo va incluido en los ${monthlyEs} al mes. Sin cargo por llamada y sin ningún costo de instalación además de los ${setupEs}.`,
+    title: 'Qué hace la aplicación',
+    intro: 'Todo lo de abajo funciona con el número de su negocio, desde el momento en que usted lo activa.',
     items: {
-      answers: {
-        title: 'Una recepcionista con IA en sus llamadas perdidas y fuera de horario',
-        body: 'Contesta las llamadas que usted no alcanza, de día o de noche, las 24 horas, en inglés o en español, y le dice a quien llama que es un asistente de IA.',
-      },
-      captures: {
-        title: 'Los datos que necesita para devolver la llamada',
-        body: 'El nombre de la persona, qué necesita, su dirección o zona y el mejor número para llamarla.',
+      textBack: {
+        title: 'Un mensaje de texto inmediato a quien llamó',
+        body: 'En el momento en que una llamada se queda sin contestar, la persona recibe un mensaje de texto desde su número, con sus palabras y con su nombre, para que lo tenga en el celular en lugar de un buzón de voz donde no va a dejar nada.',
       },
       alerts: {
-        title: 'Un resumen por correo y un mensaje de texto, de inmediato',
-        body: 'Cada llamada le envía al dueño un resumen por correo electrónico de lo que se dijo y una alerta por mensaje de texto, para que el cliente potencial esté en su celular antes de que usted vuelva a la camioneta.',
+        title: 'Un aviso para usted, de inmediato',
+        body: 'Cada llamada perdida le manda un aviso con el número y la hora, para que el cliente potencial esté en su celular antes de que usted vuelva a la camioneta.',
       },
-      weeklyReport: {
-        title: 'Un informe semanal de llamadas perdidas',
-        body: 'Cuántas llamadas contestó esa semana y cuántos clientes potenciales captó, en un solo correo.',
+      inbox: {
+        title: 'Todas las conversaciones en un solo panel',
+        body: 'El mensaje que salió, lo que contestó la persona y lo que respondió usted: una conversación por cada quien llamó, todas en una lista en lugar de repartidas entre varios celulares.',
+      },
+      yourWords: {
+        title: 'Sus mensajes, escritos por usted',
+        body: 'Usted escribe lo que sale y lo cambia cuando quiera. Mensajes distintos para el horario de atención y para fuera de horario, y un enlace si quiere mandar uno.',
       },
       forwarding: {
-        title: 'Desvío de llamadas configurado en su propio número',
-        body: 'Usted conserva su número. Nosotros configuramos el desvío en él, así que no hay que cambiar nada en su camioneta, sus tarjetas ni su perfil de Google.',
+        title: 'Funciona con el número que ya tiene',
+        body: 'Usted conserva su número. El desvío solo pasa las llamadas que usted no contesta, así que sus camionetas, sus tarjetas, su sitio web y su perfil de Google no cambian nunca.',
       },
-      textBack: {
-        title: 'Mensaje de texto automático a quien llamó',
-        body: 'Un mensaje de texto a la persona en cuanto termina la llamada, para que tenga su nombre en el celular. Sin cargo adicional.',
+      textOnly: {
+        title: 'Solo mensajes de texto: nunca llama a nadie',
+        body: 'Esta aplicación no hace llamadas ni las contesta en voz. A nadie le va a contestar un robot en la línea: a la persona le llega un mensaje de texto de su negocio. La recepcionista con IA que sí contesta llamadas es otro producto nuestro.',
       },
     },
-    a2pNote: `El mensaje automático se activa en cuanto se apruebe el registro de mensajería con los operadores (A2P 10DLC) de su negocio. Eso suele tardar de ${weeksFrom} a ${weeksTo} semanas y no está en nuestras manos. La atención de llamadas funciona desde el primer día de cualquier manera.`,
-    finePrint: 'El uso telefónico va incluido hasta un límite de uso razonable. Un volumen alto de llamadas se cobra al costo, y confirmamos el límite con usted antes de empezar.',
-    upgrade: `Cuando le quede chico, se integra al paquete completo de Control de plagas, Jardinería o Comidas preparadas, y los ${setupEs} de instalación se le acreditan si hace el cambio dentro de ${OFFER.upgradeCreditDays} días.`,
+    a2pNote: `Para enviar mensajes de texto desde el número de un negocio hace falta primero el registro de mensajería con los operadores (A2P 10DLC) de ese negocio. Eso suele tardar de ${weeksFrom} a ${weeksTo} semanas y es una fila de los operadores, no algo que controlemos. El registro va incluido cuando usted se dé de alta.`,
+    finePrint: 'El volumen de mensajes irá incluido hasta un límite de uso razonable. Un volumen alto se cobrará al costo, y el límite estará en la página del plan antes de que usted se registre.',
   },
 
-  video: {
-    label: 'Presentación de Missed-Call Rescue: cómo una recepcionista con IA contesta las llamadas que usted no alcanza',
-    caption: 'Presentación de 87 segundos: una llamada perdida, desde que suena hasta el cliente potencial en sus mensajes.',
+  pricing: {
+    title: 'En desarrollo',
+    trial: `${OFFER.trialDays} días de prueba gratis`,
+    selfServe: 'Usted lo activa por su cuenta',
+    textBack: 'Mensajes de texto, no un robot de voz',
+    note: RESCUE_MODEL.es,
+  },
+
+  notify: {
+    title: 'Avíseme cuando salga',
+    body: 'Déjenos su nombre y su correo y le mandamos un solo mensaje el día que salga Missed-Call Rescue. Hoy no hay nada que comprar.',
+    initialMessage: 'Avísenme cuando salga Missed-Call Rescue.',
+    form: {
+      firstNamePlaceholder: 'Nombre',
+      lastNamePlaceholder: 'Apellido',
+      emailPlaceholder: 'Correo electrónico',
+      messagePlaceholder: '¿Cuántas llamadas calcula que pierde en una semana?',
+      submitLabel: 'Avíseme cuando salga',
+      submittingLabel: 'Agregándolo…',
+      successTitle: 'Ya está en la lista',
+      successMessage: 'Le escribimos el día que salga Missed-Call Rescue.',
+    },
   },
 
   dmCrossLink: {
-    text: '¿También le llegan clientes por Instagram? Combínelo con Rescate de Mensajes',
+    text: '¿También le llegan clientes por Instagram? Rescate de Mensajes es lo mismo para sus mensajes directos',
   },
 
   calculator: {
     title: 'Vea cuánto le cuestan las llamadas perdidas',
-    body: 'Ingrese sus propias llamadas por semana, cuántas no contesta y cuánto vale un cliente. La estimación es suya, hecha con sus números.',
+    body: 'Ingrese sus propias llamadas por semana, cuántas no contesta y cuánto vale un cliente. La estimación es suya, hecha con sus números, y la calculadora funciona hoy, haya salido la aplicación o no.',
     link: 'Abrir la calculadora del costo de las llamadas perdidas',
   },
 
   proof: {
-    title: 'El mismo trabajo, ya construido',
-    body: 'Construimos el sitio web y el sistema de oficina de One Source Total Pest Control, una empresa de control de plagas de Jacksonville, con un asistente de IA bilingüe en el teléfono.',
+    title: 'No es lo primero que hacemos',
+    body: 'La aplicación está en desarrollo; la empresa que la hace, no. Construimos el sitio web y el sistema de oficina de One Source Total Pest Control, una empresa de control de plagas de Jacksonville. Ese trabajo lo hacemos nosotros de principio a fin y nada de esto lo cambia.',
     link: { label: 'Vea la página de control de plagas', path: '/pest-control' },
   },
 
@@ -283,38 +354,38 @@ const es: typeof en = {
     {
       id: 'keep-my-number',
       question: '¿Conservo mi número?',
-      answer: 'Sí. Su número sigue siendo suyo y se queda donde está. Configuramos el desvío de llamadas en él, así que sus camionetas, tarjetas, sitio web y perfil de Google mantienen el número que ya muestran.',
+      answer: 'Sí. Su número sigue siendo suyo y se queda donde está. Usted configura el desvío en él, así que sus camionetas, tarjetas, sitio web y perfil de Google mantienen el número que ya muestran.',
     },
     {
       id: 'i-answer-myself',
       question: '¿Y si yo contesto la llamada?',
-      answer: 'Entonces la IA no contesta. El desvío solo pasa la llamada cuando usted no la contesta o cuando está cerrado, así que las llamadas que usted sí atiende funcionan igual que hoy.',
+      answer: 'Entonces no sale nada. El desvío solo pasa la llamada cuando usted no la contesta o cuando está cerrado, así que las llamadas que usted sí atiende funcionan igual que hoy.',
+    },
+    {
+      id: 'does-it-answer-calls',
+      question: '¿Contesta el teléfono?',
+      answer: 'No. Es solo mensajes de texto: nunca hace una llamada ni contesta una, así que a nadie le contesta un robot en la línea. La llamada perdida dispara un mensaje de texto desde su número. Sí construimos una recepcionista con IA que contesta llamadas en voz, pero ese es otro producto.',
+    },
+    {
+      id: 'text-back-start',
+      question: '¿Cuándo puede empezar a enviar mensajes?',
+      answer: `En cuanto se apruebe su registro de mensajería con los operadores (A2P 10DLC). Esa es una fila de los operadores, no algo que controlemos, y suele tardar de ${weeksFrom} a ${weeksTo} semanas. El registro va incluido cuando usted se dé de alta, y le decimos en qué paso va el suyo mientras espera.`,
     },
     {
       id: 'spanish',
       question: '¿Funciona en español?',
-      answer: 'Sí. Contesta a cada persona en inglés o en español, en el idioma que use, y el resumen que usted recibe llega en inglés.',
+      answer: 'Sí. Usted escribe los mensajes, así que puede escribirlos en inglés, en español o en los dos, y el panel se lee en cualquiera de los dos idiomas.',
     },
     {
-      id: 'text-back-start',
-      question: '¿Cuándo empiezan los mensajes de texto automáticos?',
-      answer: `En cuanto se apruebe el registro de mensajería con los operadores (A2P 10DLC). Esa es una fila de los operadores, no algo que controlemos, y suele tardar de ${weeksFrom} a ${weeksTo} semanas. Lo presentamos con usted al empezar y activamos el mensaje automático el día que se apruebe, sin cargo adicional. La atención de llamadas no espera eso.`,
-    },
-    {
-      id: 'cancel',
-      question: '¿Puedo cancelar?',
-      answer: `Sí. Es mes a mes: cancele cuando quiera y los ${monthlyEs} se detienen al terminar ese mes. Devolvemos el desvío a como estaba, así que sus llamadas vuelven a sonar como antes.`,
-    },
-    {
-      id: 'after-14-days',
-      question: `¿Qué pasa después de los ${OFFER.liveInDays} días?`,
-      answer: `Sigue contestando, por ${monthlyEs} al mes. Lo supervisamos, ajustamos las respuestas a medida que su negocio cambia y le enviamos el informe semanal. Si más adelante quiere el sitio web y el sistema de oficina completos, los ${setupEs} de instalación se le acreditan dentro de ${OFFER.upgradeCreditDays} días.`,
+      id: 'when-can-i-get-it',
+      question: '¿Cuándo lo puedo tener?',
+      answer: `Está en desarrollo, así que no hay una fecha que darle ni un precio todavía. ${RESCUE_MODEL.es} Déjenos su correo abajo y será de los primeros en saberlo el día que salga.`,
     },
   ],
 
   closing: {
-    title: 'Empiece por las llamadas que ya está perdiendo',
-    body: `Una llamada corta y luego ${OFFER.liveInDays} días. Si no es lo que le conviene, se lo decimos en la llamada.`,
+    title: 'Sea de los primeros',
+    body: `Hoy no hay nada que comprar. Déjenos su correo y le decimos el día que salga, con los primeros ${OFFER.trialDays} días gratis.`,
   },
 
   breadcrumbs: {
@@ -325,10 +396,8 @@ const es: typeof en = {
 
   schema: {
     name: 'Missed-Call Rescue',
-    serviceType: 'Atención telefónica con IA para llamadas perdidas y fuera de horario',
+    serviceType: 'Mensaje de texto automático para llamadas perdidas y fuera de horario',
     audience: 'Negocios locales de servicios',
-    setupOffer: `${setupEs} de instalación por única vez`,
-    monthlyOffer: `${monthlyEs} al mes, mes a mes`,
   },
 };
 

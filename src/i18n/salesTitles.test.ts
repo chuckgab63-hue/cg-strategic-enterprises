@@ -24,8 +24,13 @@ const MAX = 65;
 
 const SALES_PAGES: { path: string; keep: Record<(typeof LANGS)[number], string[]> }[] = [
   {
+    // "AI Receptionist" came out of this title on 2026-12-01 and must not go
+    // back: the product is text-back and never answers a call out loud. The
+    // phrase belongs to /answering-service, which is in this list below and
+    // still keeps it. What this title has to hold on to instead is the product
+    // name and the thing it actually does.
     path: '/missed-call-rescue',
-    keep: { en: ['Missed-Call Rescue', 'AI Receptionist'], es: ['Missed-Call Rescue', 'recepcionista'] },
+    keep: { en: ['Missed-Call Rescue', 'Text Back'], es: ['Missed-Call Rescue', 'mensaje'] },
   },
   {
     path: '/search-ai-visibility',

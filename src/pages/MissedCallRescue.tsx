@@ -1,36 +1,48 @@
 import { Link } from 'react-router-dom';
-import WatchDemoLink from '../components/WatchDemoLink';
+import ContactForm from '../components/ContactForm';
 import {
   PriceTiles, ServiceClosing, ServiceFaq, ServiceHero, ServicePage, ServiceSection, StepList,
-  TalkToAlexButton, primaryButtonClass, secondaryButtonClass,
+  primaryButtonClass, secondaryButtonClass,
 } from '../components/ServicePage';
-import NarratedVideo from '../components/NarratedVideo';
-import { bookingUrl } from '../config/booking';
-import { RESCUE_VIDEO, RESCUE_VIDEO_ANCHOR, videoJsonLdText } from '../config/videos';
-import { DM_RESCUE_PATH, MISSED_CALL_RESCUE as OFFER, OFFER_CURRENCY } from '../config/offers';
-import { ORGANIZATION_ID, PHONE_DISPLAY, PHONE_HREF, SITE_URL } from '../config/site';
+import { DM_RESCUE_PATH, MISSED_CALL_RESCUE as OFFER } from '../config/offers';
+import { ORGANIZATION_ID, SITE_URL } from '../config/site';
 import { breadcrumbJsonLdText } from '../i18n/breadcrumbs';
 import { localizePath, type Lang } from '../i18n/lang';
 import { useLang, useLocalePath, useT } from '../i18n/useLang';
-import missedCallRescue, { MISSED_CALL_RESCUE_CAMPAIGN, MISSED_CALL_RESCUE_PATH } from '../i18n/missedCallRescue';
+import missedCallRescue, {
+  MISSED_CALL_RESCUE_PATH, MISSED_CALL_RESCUE_WAITLIST_SOURCE,
+} from '../i18n/missedCallRescue';
 
-// /missed-call-rescue and /es/missed-call-rescue: the fixed-price starter offer.
+// /missed-call-rescue and /es/missed-call-rescue: the Missed-Call Rescue app.
 //
-// The offer is data (src/config/offers.ts: price, timeline, what is included),
-// the words are src/i18n/missedCallRescue.ts, and this file is the layout and
-// the structured data — the same split as /pest-control. The page reuses the
-// service-page building blocks rather than styling its own: ServiceHero,
-// StepList, ServiceFaq and ServiceClosing all come from
-// src/components/ServicePage.tsx.
+// The product is data (src/config/offers.ts: the trial length, the carrier
+// wait, the ordered list of what it does), the words are
+// src/i18n/missedCallRescue.ts, and this file is the layout and the structured
+// data — the same split as /dm-rescue, which this page now mirrors closely
+// because the two products are the same kind of thing again.
+//
+// REWRITTEN 2026-12-01, when the done-for-you offer was retired. Four things
+// follow here, and all four are deliberate:
+//
+//   * No Offer nodes in the JSON-LD. There is no price to put in them, and an
+//     Offer with no price is worse than no Offer at all.
+//   * One way to reach us: the launch form below, tagged with
+//     MISSED_CALL_RESCUE_WAITLIST_SOURCE. No calendar link, and no phone
+//     button — the (904) number reaches Alex, our AI receptionist, which is
+//     not this app. The site header still shows it as the company line.
+//   * No player. The hero clip narrates the retired $497 offer and calls the
+//     product an AI receptionist, so the page shows the clip's own poster
+//     frame as a still instead. See the note at the still itself.
+//   * No "watch the demo" link, for the same reason: the watch page that clip
+//     was the subject of came off the site with it.
+
+/** The id on the launch-notification section, so the buttons can reach it. */
+const NOTIFY_ANCHOR = 'get-notified';
 
 /**
- * Service with the two prices as Offers, in the page's own language. This is
- * the one service page on the site that can state a price, because this one is
- * fixed: the industry packages are quoted after an audit, so they carry an
- * offer catalog with no figures. The monthly Offer gets a
- * UnitPriceSpecification so the $149 reads as "per month" rather than as a
- * second one-time charge, and the provider is the Organization node
- * vite.config.ts puts in every page's head, by @id rather than described again.
+ * Service, in the page's own language, and with no Offer: this page states no
+ * price. The provider is the Organization node vite.config.ts puts in every
+ * page's head, by @id rather than described again.
  */
 function serviceJsonLd(lang: Lang, t: typeof missedCallRescue.en): string {
   const url = SITE_URL + localizePath(MISSED_CALL_RESCUE_PATH, lang);
@@ -47,29 +59,43 @@ function serviceJsonLd(lang: Lang, t: typeof missedCallRescue.en): string {
       { '@type': 'State', name: 'Georgia' },
     ],
     audience: { '@type': 'BusinessAudience', name: t.schema.audience },
-    offers: [
-      {
-        '@type': 'Offer',
-        name: t.schema.setupOffer,
-        price: OFFER.setupPrice,
-        priceCurrency: OFFER_CURRENCY,
-        url,
-      },
-      {
-        '@type': 'Offer',
-        name: t.schema.monthlyOffer,
-        price: OFFER.monthlyPrice,
-        priceCurrency: OFFER_CURRENCY,
-        url,
-        priceSpecification: {
-          '@type': 'UnitPriceSpecification',
-          price: OFFER.monthlyPrice,
-          priceCurrency: OFFER_CURRENCY,
-          referenceQuantity: { '@type': 'QuantitativeValue', value: 1, unitCode: 'MON' },
-        },
-      },
-    ],
   }).replace(/</g, '\\u003c');
+}
+
+/**
+ * The poster frame of the old hero clip, shown as a plain picture.
+ *
+ * INTERIM. The clip itself (RESCUE_VIDEO in src/config/videos.ts) cannot play
+ * here: its narration and its end card state the retired $497 setup and $149 a
+ * month, and it describes the product as an AI receptionist answering calls
+ * out loud, which this app never does. So the page shows frame one and no
+ * player: no <video>, no captions track, no VideoObject, and nothing in the
+ * video sitemap. A REPLACEMENT CLIP IS COMING from the session that owns the
+ * media; when it lands, put NarratedVideo back in the hero, re-add the
+ * VideoObject script and restore the watch page (src/config/watchPages.ts).
+ *
+ * Each language gets its own poster, never the other's: the Spanish page must
+ * not show an English frame any more than it would play English narration.
+ */
+const POSTER: Record<Lang, string> = {
+  en: '/videos/missed-call-rescue-hero-poster.webp',
+  es: '/videos/missed-call-rescue-hero-es-poster.webp',
+};
+
+function PosterStill({ lang, alt }: { lang: Lang; alt: string }) {
+  return (
+    <figure className="rounded-3xl overflow-hidden border border-slate-800 bg-slate-950">
+      <img
+        src={POSTER[lang]}
+        alt={alt}
+        width={1280}
+        height={720}
+        loading="lazy"
+        decoding="async"
+        className="w-full h-auto block"
+      />
+    </figure>
+  );
 }
 
 export default function MissedCallRescue() {
@@ -82,36 +108,15 @@ export default function MissedCallRescue() {
     { name: t.breadcrumbs.here, path: MISSED_CALL_RESCUE_PATH },
   ];
 
-  // The booking link, with this offer's own utm_campaign on top of the page and
-  // placement tags every booking link carries. The note under it says what the
-  // calendar actually offers (one free 30-minute slot), and on Spanish pages it
-  // also says the Cal.com page is in English.
-  const bookButton = (placement: string, className = primaryButtonClass) => (
-    <span className="inline-flex flex-col items-start gap-1">
-      <a
-        href={bookingUrl('missed-call-rescue', placement, 'website', MISSED_CALL_RESCUE_CAMPAIGN)}
-        target="_blank"
-        rel="noopener"
-        data-book-call={placement}
-        className={className}
-      >
-        {t.ctaBook}
-      </a>
-      <small className="text-[11px] leading-4 text-slate-400 max-w-[18rem]">{t.ctaBookNote}</small>
-    </span>
-  );
-
-  const ctas = (placement: string) => (
-    <>
-      <div className="flex flex-wrap items-start gap-3">
-        {bookButton(placement)}
-        <TalkToAlexButton label={t.ctaAlex} className={secondaryButtonClass} />
-        {/* The number is appended to the visible label rather than replacing
-            it, so voice control can say "Call us" and reach this link. */}
-        <a href={PHONE_HREF} aria-label={`${t.ctaCall}: ${PHONE_DISPLAY}`} className={secondaryButtonClass}>{t.ctaCall}</a>
-      </div>
-      <p className="text-slate-400 text-sm leading-relaxed mt-4">{t.tryNote}</p>
-    </>
+  /**
+   * The launch-notification button: an in-page link down to the form. While
+   * the app is in development this is the only way to reach us from this page,
+   * so it is the same button in both placements.
+   */
+  const notifyButton = (className = primaryButtonClass) => (
+    <a href={`#${NOTIFY_ANCHOR}`} className={className}>
+      {t.ctaNotify}
+    </a>
   );
 
   return (
@@ -129,38 +134,42 @@ export default function MissedCallRescue() {
         </ol>
       </nav>
 
-      {/* The intro clip is the hero's second column, as on /meal-prep-ordering:
-          each language's page plays the clip narrated in its own language. */}
       <ServiceHero
         eyebrow={t.eyebrow}
         title={t.title}
         intro={t.intro}
-        media={<NarratedVideo video={RESCUE_VIDEO[lang]} anchor={RESCUE_VIDEO_ANCHOR} label={t.video.label} caption={t.video.caption} />}
+        media={<PosterStill lang={lang} alt={t.proof.title} />}
       >
-        {/* The price, the term and the timeline as their own row above the
-            buttons: it is a fixed-price offer, so the figures are the offer. */}
+        {/* What is true today, where the two prices used to be: the trial, who
+            does the setup, and the one thing people most often get wrong about
+            this product. No figure in any of them. */}
         <PriceTiles
           tiles={[
-            { label: t.priceSetup },
-            { label: t.priceMonthly, detail: t.priceTerm },
-            { label: t.priceLive },
+            { label: t.pricing.trial },
+            { label: t.pricing.selfServe },
+            { label: t.pricing.textBack },
           ]}
         />
-        <div className="mt-6">{ctas('hero')}</div>
+        <div className="mt-6">{notifyButton()}</div>
       </ServiceHero>
 
-      {/* Each page claims the one clip it plays. */}
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: videoJsonLdText(RESCUE_VIDEO[lang]) }} />
-
-      <WatchDemoLink slug="missed-call-rescue-demo" />
-
-      {/* One line to the other fixed-price offer: this page answers the phone,
-          that one answers the DMs, and plenty of these businesses need both. */}
+      {/* One line to the other app in the suite: this one watches the phone,
+          that one watches the DMs, and plenty of these businesses need both. */}
       <p className="mt-10">
         <Link to={lp(DM_RESCUE_PATH)} className="text-brand-orange font-bold underline underline-offset-4 hover:text-white transition-colors">
           {t.dmCrossLink.text} <span aria-hidden="true">&rarr;</span>
         </Link>
       </p>
+
+      <ServiceSection title={t.problem.title}>
+        <ul className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          {t.problem.cards.map(card => (
+            <li key={card} className="bg-slate-900/50 border border-slate-800 rounded-2xl p-6 text-slate-200 text-lg leading-relaxed">
+              {card}
+            </li>
+          ))}
+        </ul>
+      </ServiceSection>
 
       <ServiceSection title={t.who.title}>
         <p className="text-slate-300 text-lg leading-relaxed max-w-3xl">{t.who.body}</p>
@@ -172,8 +181,8 @@ export default function MissedCallRescue() {
 
       <ServiceSection title={t.included.title}>
         <p className="text-slate-300 text-lg leading-relaxed max-w-3xl">{t.included.intro}</p>
-        {/* The order is the config's order, and the one inclusion that waits on
-            a carrier (text-back) carries its note inside its own card rather
+        {/* The order is the config's order, and the one item that waits on a
+            carrier (text-back) carries its note inside its own card rather
             than in fine print at the bottom of the page. */}
         <ul className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
           {OFFER.inclusions.map(inclusion => {
@@ -198,8 +207,23 @@ export default function MissedCallRescue() {
             );
           })}
         </ul>
-        <p className="text-slate-300 leading-relaxed max-w-3xl mt-6">{t.included.upgrade}</p>
-        <p className="text-slate-500 text-sm leading-relaxed max-w-3xl mt-3">{t.included.finePrint}</p>
+        <p className="text-slate-500 text-sm leading-relaxed max-w-3xl mt-6">{t.included.finePrint}</p>
+      </ServiceSection>
+
+      <ServiceFaq title={t.faqTitle} items={t.faq} path={MISSED_CALL_RESCUE_PATH} />
+
+      {/* How it will be sold, with no figure in it: the one sentence from
+          src/i18n/rescueModel.ts, which /dm-rescue and /skunkworks also say. */}
+      <ServiceSection title={t.pricing.title}>
+        <PriceTiles
+          tiles={[
+            { label: t.pricing.trial },
+            { label: t.pricing.selfServe },
+            { label: t.pricing.textBack },
+          ]}
+        />
+        <p className="text-slate-300 leading-relaxed mt-6 max-w-2xl">{t.pricing.note}</p>
+        <div className="mt-6">{notifyButton()}</div>
       </ServiceSection>
 
       <ServiceSection title={t.calculator.title}>
@@ -221,14 +245,30 @@ export default function MissedCallRescue() {
         </div>
       </ServiceSection>
 
-      <ServiceFaq title={t.faqTitle} items={t.faq} path={MISSED_CALL_RESCUE_PATH} />
+      {/* The launch form: the page's one way to reach us while the app is in
+          development. Tagged missed-call-rescue-waitlist so the leads sheet
+          shows a launch signup for what it is. */}
+      <section
+        id={NOTIFY_ANCHOR}
+        aria-labelledby={`${NOTIFY_ANCHOR}-title`}
+        className="mt-16 md:mt-20 bg-slate-900/50 border border-brand-orange/40 rounded-3xl p-6 md:p-10"
+      >
+        <h2 id={`${NOTIFY_ANCHOR}-title`} className="text-2xl md:text-3xl font-black text-white tracking-tight">
+          {t.notify.title}
+        </h2>
+        <p className="text-slate-300 leading-relaxed mt-3 max-w-2xl">{t.notify.body}</p>
+        <div className="mt-8 max-w-xl">
+          <ContactForm
+            source={MISSED_CALL_RESCUE_WAITLIST_SOURCE}
+            copy={t.notify.form}
+            initialMessage={t.notify.initialMessage}
+          />
+        </div>
+      </section>
 
       <ServiceClosing title={t.closing.title} body={t.closing.body}>
         <div className="flex flex-wrap items-start gap-3">
-          {bookButton('closing')}
-          <a href={PHONE_HREF} aria-label={`${t.ctaCall}: ${PHONE_DISPLAY}`} className={secondaryButtonClass}>
-            {PHONE_DISPLAY}
-          </a>
+          {notifyButton()}
         </div>
       </ServiceClosing>
     </ServicePage>

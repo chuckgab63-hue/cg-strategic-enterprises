@@ -7,8 +7,11 @@
 // to find it.
 //
 // `pages` is keyed by the slugs in src/config/watchPages.ts. Every slug needs
-// English; only the two with Spanish recordings need Spanish, and the type
+// English; only the one with a Spanish recording needs Spanish, and the type
 // below says so.
+//
+// 'missed-call-rescue-demo' was removed on 2026-12-01 with the done-for-you
+// offer its clip narrates. See the note in src/config/watchPages.ts.
 //
 // Spanish: NEEDS NATIVE REVIEW (docs/SPANISH_REVIEW.md).
 
@@ -26,7 +29,7 @@ interface WatchCopy {
 }
 
 /** Slugs with a Spanish recording, and so a Spanish page. */
-type BilingualSlug = 'missed-call-rescue-demo' | 'meal-prep-ordering-tour';
+type BilingualSlug = 'meal-prep-ordering-tour';
 /** Slugs that are English recordings only. */
 type EnglishOnlySlug =
   | 'lawn-care-site-tour'
@@ -36,7 +39,7 @@ const en = {
   hub: {
     eyebrow: 'Demo videos',
     heading: 'Watch what we build',
-    intro: 'Every demo and tour in one place: an AI receptionist taking a call, and full walkthroughs of the websites and admin areas behind two live local businesses.',
+    intro: 'Every demo and tour in one place: online ordering for meal prep from both sides, and full walkthroughs of the websites and admin areas behind two live local businesses.',
     /** Shown under each card. `%s` is the length in seconds. */
     length: (seconds: number) => `${seconds} seconds`,
     watch: 'Watch',
@@ -56,12 +59,6 @@ const en = {
   watchVideo: (seconds: number) => `Watch the ${seconds}-second video`,
 
   pages: {
-    'missed-call-rescue-demo': {
-      heading: 'Missed-Call Rescue: an AI receptionist answering a missed call',
-      intro: 'Watch one missed call from the ring to the lead in your texts. The AI receptionist answers with your business name in English or Spanish, asks what the caller needs and when, then texts you the details while you are still on the job.',
-      cta: 'See the Missed-Call Rescue offer',
-      transcript: TRANSCRIPTS.missedCallRescueEn,
-    },
     'meal-prep-ordering-tour': {
       heading: 'Online ordering for meal prep: the full customer and kitchen tour',
       intro: 'A walkthrough of a meal prep ordering system from both sides. The customer side: the weekly menu, macros, the cart, weekly plans and checkout. The kitchen side: every order in one list, prep and shopping lists, printable labels, delivery routes and the numbers for the week.',
@@ -99,7 +96,7 @@ const es: {
   hub: {
     eyebrow: 'Videos de demostración',
     heading: 'Vea lo que construimos',
-    intro: 'Todas las demostraciones y recorridos en un solo lugar: una recepcionista con IA contestando una llamada y recorridos completos por los sitios web y las áreas de administración de dos negocios locales reales.',
+    intro: 'Todas las demostraciones y recorridos en un solo lugar: los pedidos en línea para comidas preparadas desde los dos lados y recorridos completos por los sitios web y las áreas de administración de dos negocios locales reales.',
     length: (seconds: number) => `${seconds} segundos`,
     watch: 'Ver',
     /** The two English-only recordings are labelled on the Spanish hub. */
@@ -116,12 +113,6 @@ const es: {
   watchVideo: (seconds: number) => `Ver el video de ${seconds} segundos`,
 
   pages: {
-    'missed-call-rescue-demo': {
-      heading: 'Missed-Call Rescue: una recepcionista con IA contestando una llamada perdida',
-      intro: 'Vea una llamada perdida desde que suena hasta que el cliente potencial llega a sus mensajes. La recepcionista con IA contesta con el nombre de su negocio, en inglés o en español, pregunta qué necesita la persona y para cuándo, y le envía los datos por mensaje de texto mientras usted sigue en el trabajo.',
-      cta: 'Ver la oferta de Missed-Call Rescue',
-      transcript: TRANSCRIPTS.missedCallRescueEs,
-    },
     'meal-prep-ordering-tour': {
       heading: 'Pedidos en línea para comidas preparadas: el recorrido completo',
       intro: 'Un recorrido por el sistema de pedidos para comidas preparadas desde los dos lados. Del lado del cliente: el menú de la semana, los macros, el carrito, los planes semanales y el pago. Del lado de la cocina: todos los pedidos en una lista, las listas de preparación y compras, las etiquetas, las rutas de entrega y los números de la semana.',

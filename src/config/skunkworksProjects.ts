@@ -8,8 +8,6 @@
 // so a project labelled here reads the same as the matching feature on
 // /pest-control. 'concept' and 'prototype' belong to this page alone.
 
-import { MISSED_CALL_RESCUE_PATH } from './offers.ts';
-
 export type ProjectStatus = 'concept' | 'prototype' | 'ready' | 'in-use';
 
 export interface SkunkworksProject {
@@ -20,30 +18,37 @@ export interface SkunkworksProject {
 }
 
 export const SKUNKWORKS_PROJECTS: SkunkworksProject[] = [
-  // The card's link goes to the offer page rather than the calculator: this is
-  // the one project on this page a visitor can actually buy, and the offer page
-  // links on to the calculator.
-  //
-  // 'ready' and not 'in-use': /missed-call-rescue sells it as built and switched
-  // on within 14 days of a kickoff call, which is what 'ready' says. 'in-use'
-  // claims a client is running their business on it in production today, and
-  // that is a different sentence — move it the day that is true, not before.
-  { slug: 'missed-call-rescue', status: 'ready', link: { to: MISSED_CALL_RESCUE_PATH } },
   // The Rescue suite: the self-serve tools, kept together and in this order so
-  // they read as one family rather than five unrelated ideas. They all share
-  // the same parts (one login, one dashboard, one bill), and every one of them
-  // is a 'concept' until it is built -- including the two that have a
-  // done-for-you sibling on this page that is further along.
+  // they read as one family rather than a handful of unrelated ideas. They all
+  // share the same parts (one login, one dashboard, one bill).
   //
-  // 'missed-call-rescue-self-serve' and 'ai-receptionist-self-serve' are NOT
-  // the same product as 'missed-call-rescue' (ready) and
-  // 'bilingual-voice-agent' (ready) above and below: those are the versions we
-  // build and switch on, these are the ones an owner sets up alone. Do not
-  // merge a pair or move a status across: the copy in both languages says
-  // which is which, and the done-for-you card is the only one with a link.
+  // MERGED 2026-12-01. There used to be two Missed-Call Rescue cards here: a
+  // 'ready' done-for-you one that linked to /missed-call-rescue, and a
+  // 'concept' self-serve one. There is only one Missed-Call Rescue now — the
+  // self-serve app — so there is one card, and the old instruction in this
+  // comment not to merge the pair no longer applies: Chuck retired the
+  // done-for-you product that made them two different things.
+  //
+  // 'prototype' and not 'ready' or 'concept'. 'ready' said it was built and
+  // could be switched on inside 14 days, which was true of the done-for-you
+  // build and is not true of an app still in development. 'concept' would be
+  // the other way wrong — this is further along than an idea being designed,
+  // which is what the status set says a concept is. 'prototype' means working
+  // internally or in a pilot, and that is where it is. Neither of the two new
+  // statuses Chuck's brief would have allowed ('in development', 'launching
+  // soon') was needed, so none was added.
+  //
+  // No link, deliberately: /missed-call-rescue is no longer an offer page a
+  // visitor can buy from, and a card linking to a page that sells nothing
+  // reads as a dead end. The page is still in the nav and the services grid.
+  { slug: 'missed-call-rescue', status: 'prototype' },
   { slug: 'review-rescue', status: 'concept' },
   { slug: 'lead-rescue', status: 'concept' },
-  { slug: 'missed-call-rescue-self-serve', status: 'concept' },
+  // NOT the same product as 'missed-call-rescue' above or
+  // 'bilingual-voice-agent' below. This one is a voice AI that answers the
+  // phone out loud, set up by the owner; 'bilingual-voice-agent' is the
+  // version we build with them. Missed-Call Rescue places no calls and
+  // answers none — do not merge this card into it.
   { slug: 'ai-receptionist-self-serve', status: 'concept' },
   { slug: 'gbp-autopilot', status: 'concept' },
   { slug: 'field-tech-voice-notes', status: 'concept' },

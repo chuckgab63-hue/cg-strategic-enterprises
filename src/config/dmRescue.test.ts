@@ -295,7 +295,11 @@ describe('the rest of the site points at it', () => {
       expect(missedCallRescue[lang].dmCrossLink.text.length, lang).toBeGreaterThan(20);
       expect(common[lang].nav.dmRescue, lang).toBeTruthy();
     }
-    expect(missedCallRescue.en.dmCrossLink.text).toBe('Get leads from Instagram too? Pair it with DM Rescue');
+    // Reworded on 2026-12-01: "Pair it with" implied a bundle you could buy
+    // today, and neither app is for sale. It names the other app and says what
+    // it is for instead.
+    expect(missedCallRescue.en.dmCrossLink.text)
+      .toBe('Get leads from Instagram too? DM Rescue is the same idea for your DMs');
     expect(missedCallRescue.es.dmCrossLink.text).not.toBe(missedCallRescue.en.dmCrossLink.text);
   });
 });

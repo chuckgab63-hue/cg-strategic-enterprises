@@ -12,18 +12,17 @@
 // of which page, and which offer that page sends a visitor to.
 //
 // Language: a page exists in a language only when the clip exists in that
-// language. Two of the four are English-only recordings, so they have no
+// language. Two of the three are English-only recordings, so they have no
 // /es/ page at all rather than a Spanish page playing English narration —
 // the same rule /es/pest-control already follows by showing no tour. The
-// Spanish hub still lists all four and labels those two.
+// Spanish hub still lists all three and labels those two.
 //
 // Two reels were removed on 2026-11-30 (the DM Rescue reel and the Rescue
 // Bundle one): their burnt-in end cards state retired prices. See the note at
 // the top of src/config/videos.ts.
 
 import type { Lang } from '../i18n/lang.ts';
-import { DEMO_VIDEO, RESCUE_VIDEO, TOUR_VIDEO, type VideoFile } from './videos.ts';
-import { MISSED_CALL_RESCUE_PATH } from './offers.ts';
+import { DEMO_VIDEO, TOUR_VIDEO, type VideoFile } from './videos.ts';
 
 export const VIDEOS_HUB_PATH = '/videos';
 
@@ -47,12 +46,16 @@ export interface WatchPage {
 }
 
 export const WATCH_PAGES: WatchPage[] = [
-  {
-    slug: 'missed-call-rescue-demo',
-    video: { en: RESCUE_VIDEO.en, es: RESCUE_VIDEO.es },
-    offer: MISSED_CALL_RESCUE_PATH,
-    campaign: 'video-missed-call-rescue',
-  },
+  // 'missed-call-rescue-demo' came off on 2026-12-01 with the done-for-you
+  // offer: the clip narrates "$497 to set up, $149 a month" and calls the
+  // product an AI receptionist answering calls, neither of which is true any
+  // more. A watch page is a page whose whole subject is one clip, so there was
+  // nothing left to edit around it — the page is gone and /videos/
+  // missed-call-rescue-demo 301s to /missed-call-rescue (vercel.json). The mp4,
+  // its poster and its captions are all still in public/videos: a replacement
+  // clip is coming from the session that owns the media, and when it lands the
+  // row goes back here first, then src/i18n/videoPages.ts, src/i18n/meta.ts
+  // and src/pageFiles.ts.
   {
     slug: 'meal-prep-ordering-tour',
     video: { en: DEMO_VIDEO.en, es: DEMO_VIDEO.es },

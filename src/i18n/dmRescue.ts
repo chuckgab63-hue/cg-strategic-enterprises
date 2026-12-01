@@ -38,6 +38,7 @@ import type { DmInclusionKey } from '../config/offers.ts';
 import { DEMO_KEYWORD, INSTAGRAM_HANDLE } from '../config/social.ts';
 import type { ContactFormCopy } from '../components/ContactForm';
 import type { FaqItem } from './faq.ts';
+import { RESCUE_MODEL } from './rescueModel.ts';
 
 export { DM_RESCUE_PATH } from '../config/offers.ts';
 
@@ -168,7 +169,10 @@ const en = {
     trial: `${OFFER.trialDays}-day free trial`,
     selfServe: 'You set it up yourself',
     instagram: 'Instagram, to start',
-    note: 'We will announce the plan when the app opens. Leave your email below and you will hear it first.',
+    // The shared sentence first, word for word, then this page's own line.
+    // Missed-Call Rescue says the same sentence, and
+    // src/config/rescueModel.test.ts fails if the two ever drift apart.
+    note: `${RESCUE_MODEL.en} Leave your email below and you will hear it first.`,
   },
 
   // The launch-notification form, which is the only way to reach us from this
@@ -218,7 +222,7 @@ const en = {
     {
       id: 'contract',
       question: 'Is there a contract?',
-      answer: `No. The first ${OFFER.trialDays} days are free, and it is month to month after that — cancel anytime.`,
+      answer: `No. The first ${OFFER.trialDays} days are free, and you will be able to cancel whenever you like. ${RESCUE_MODEL.en}`,
     },
   ] as FaqItem[],
 
@@ -327,7 +331,7 @@ const es: typeof en = {
     trial: `${OFFER.trialDays} días de prueba gratis`,
     selfServe: 'Usted lo activa por su cuenta',
     instagram: 'Instagram, para empezar',
-    note: 'Anunciaremos el plan cuando abra la aplicación. Deje su correo aquí abajo y usted se entera primero.',
+    note: `${RESCUE_MODEL.es} Deje su correo aquí abajo y usted se entera primero.`,
   },
 
   notify: {
@@ -371,7 +375,7 @@ const es: typeof en = {
     {
       id: 'contract',
       question: '¿Hay contrato?',
-      answer: `No. Los primeros ${OFFER.trialDays} días son gratis y después es mes a mes: cancele cuando quiera.`,
+      answer: `No. Los primeros ${OFFER.trialDays} días son gratis y usted podrá cancelar cuando quiera. ${RESCUE_MODEL.es}`,
     },
   ],
 

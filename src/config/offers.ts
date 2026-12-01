@@ -1,54 +1,67 @@
-// Fixed-price starter offers. One file for the numbers and the promises, so a
-// price, a timeline or an inclusion changes in exactly one place and the page,
-// the homepage card and the structured data all follow.
+// The two Rescue apps: what they do, and the ordered list of what each one
+// includes. One file for the facts, so the page, the homepage card and the
+// structured data all follow from the same place.
 //
-// Only facts here: prices, the timeline, the term, and the ordered list of what
-// is included. The words a visitor reads live in src/i18n/missedCallRescue.ts,
-// keyed by the inclusion keys below, and `es: typeof en` plus
-// Record<InclusionKey, ...> mean a key added here fails the build until both
-// languages describe it.
+// NO PRICES IN THIS FILE, AND NO PRICE FORMATTER EITHER. Both Rescue products
+// stopped being done-for-you offers on 2026-12-01: there is no setup fee, no
+// monthly figure and no timeline to promise, because neither app is for sale
+// yet. The model is one sentence, written once in src/i18n/rescueModel.ts —
+// on its own or bundled, monthly or annual, priced at launch — and that
+// sentence carries no figure either.
+//
+// The `offerMoney` helper and `OFFER_CURRENCY` that used to live here are gone
+// with the prices. They had no other callers, and leaving a money formatter in
+// the file the Rescue pages import is how a figure finds its way back in.
+// Anything that genuinely needs one later should state its own, next to the
+// price it is allowed to print.
+//
+// The industry builds (Pest Control, Lawn Care and Landscaping, Meal Prep) are
+// untouched by any of this. They are still done-for-you, still quoted after an
+// audit, and they live in src/config/pestPackages.ts, lawnPackages.ts and
+// mealPrepFeatureCatalog.ts.
 //
 // Plain TypeScript with no React, so src/i18n/meta.ts (and through it
-// vite.config.ts) can take the path from here.
-
-import { LOCALE, type Lang } from '../i18n/lang.ts';
+// vite.config.ts) can take the paths from here.
 
 export const MISSED_CALL_RESCUE_PATH = '/missed-call-rescue';
 
 /**
- * What a visitor is told they get, in the order the page lists it.
+ * What Missed-Call Rescue does, in the order the page lists it.
  *
- * `note: 'a2p'` marks the one inclusion that does not switch on with the rest:
- * automatic text-back waits for the business's own carrier texting
- * registration (A2P 10DLC). The page shows that note beside the item rather
- * than in fine print at the bottom, because it is the one promise with a date
- * we do not control.
+ * `note: 'a2p'` marks the one thing that cannot switch on the day an owner
+ * signs up: sending texts from a business number needs that business's own
+ * carrier texting registration (A2P 10DLC) first. On a text-only app that is
+ * not a footnote beside one feature any more — it gates the whole product —
+ * so the page shows the note on the item it belongs to and says it again in
+ * the FAQ.
  */
 export type InclusionKey =
-  | 'answers'
-  | 'captures'
+  | 'textBack'
   | 'alerts'
-  | 'weeklyReport'
+  | 'inbox'
+  | 'yourWords'
   | 'forwarding'
-  | 'textBack';
+  | 'textOnly';
 
 export interface Inclusion {
   key: InclusionKey;
   note?: 'a2p';
 }
 
+/**
+ * Missed-Call Rescue: a self-serve text-back app, in development.
+ *
+ * It is NOT an AI receptionist, and the copy must never call it one. It never
+ * places a call and never answers one out loud: a call the owner does not pick
+ * up triggers a text to the caller from the business's own number, an alert to
+ * the owner, and a thread in the dashboard. The AI receptionist is Alex, a
+ * different product on a different page — conflating the two was the single
+ * biggest thing wrong with this page before 2026-12-01, when it sold a $497
+ * done-for-you voice build that is now retired.
+ */
 export const MISSED_CALL_RESCUE = {
-  /** One-time setup fee, in OFFER_CURRENCY. */
-  setupPrice: 497,
-  /** Then this much a month, month to month, cancel anytime. */
-  monthlyPrice: 149,
-  /** Working days are not promised: this is calendar days from the kickoff call. */
-  liveInDays: 14,
-  /**
-   * The setup fee is credited against a full Pest Control / Lawn Care / Meal
-   * Prep package if they upgrade within this many days.
-   */
-  upgradeCreditDays: 90,
+  /** Free trial length, in days. The same trial as DM Rescue: one suite. */
+  trialDays: 7,
   /**
    * How long carrier texting registration (A2P 10DLC) usually takes, in weeks.
    * A range because it is the carriers' queue, not ours — never state it as a
@@ -56,36 +69,20 @@ export const MISSED_CALL_RESCUE = {
    */
   textBackApprovalWeeks: [1, 3] as const,
   inclusions: [
-    { key: 'answers' },
-    { key: 'captures' },
-    { key: 'alerts' },
-    { key: 'weeklyReport' },
-    { key: 'forwarding' },
     { key: 'textBack', note: 'a2p' },
+    { key: 'alerts' },
+    { key: 'inbox' },
+    { key: 'yourWords' },
+    { key: 'forwarding' },
+    { key: 'textOnly' },
   ] as Inclusion[],
 } as const;
-
-export const OFFER_CURRENCY = 'USD';
-
-/**
- * A price for display, in the page's language: "$497". Whole dollars, narrow
- * symbol, so both languages read the same figure the Offer JSON-LD carries.
- */
-export function offerMoney(amount: number, lang: Lang): string {
-  return new Intl.NumberFormat(LOCALE[lang], {
-    style: 'currency',
-    currency: OFFER_CURRENCY,
-    currencyDisplay: 'narrowSymbol',
-    maximumFractionDigits: 0,
-    minimumFractionDigits: 0,
-  }).format(amount);
-}
 
 export const DM_RESCUE_PATH = '/dm-rescue';
 
 /**
  * What DM Rescue includes, in the order the page lists it. Same shape as the
- * missed-call offer above: the keys are the contract, and src/i18n/dmRescue.ts
+ * missed-call app above: the keys are the contract, and src/i18n/dmRescue.ts
  * is a Record over them, so an item added here fails the build until both
  * languages describe it.
  *

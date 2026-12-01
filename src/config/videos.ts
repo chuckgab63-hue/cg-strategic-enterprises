@@ -3,9 +3,8 @@
 // and its structured data can never disagree about which file plays, how long
 // it runs, or what it shows.
 //
-// Four clips, six rows. The Missed-Call Rescue intro exists in both languages
-// (RESCUE_VIDEO below), and so does the meal-prep demo:
-// each is narrated in its own language, so they are separate recordings of
+// Three clips, four rows. The meal-prep demo exists in both languages: each
+// is narrated in its own language, so they are separate recordings of
 // different lengths -- the Spanish one runs 14 seconds longer, because Spanish
 // says the same thing in more syllables. Keyed by language below, which is what
 // keeps a page's player, its captions track and its VideoObject's duration all
@@ -116,60 +115,20 @@ export const TOUR_VIDEO: Record<'pest' | 'lawn', VideoFile> = {
   },
 };
 
-/**
- * The Missed-Call Rescue intro, in the hero of /missed-call-rescue and
- * /es/missed-call-rescue -- the same placement and the same per-language split
- * as the meal-prep demo. It is not a tour of a client build: it follows one
- * call from the ring on a job to the lead texted to the owner, then the price
- * and the number that reaches Alex. The call, question, text and log screens in
- * it are labelled "Example" on screen, because the business and callers are
- * made up. Visuals made with Runway (three animated stills), narration is
- * Runway text-to-speech; sources in the Runway folder,
- * missed-call-rescue-video-assets.zip.
- *
- * The Spanish recording runs 15 seconds longer, for the same reason the
- * meal-prep one does.
- */
-export const RESCUE_VIDEO: Record<Lang, VideoFile> = {
-  en: {
-    mp4: '/videos/missed-call-rescue-hero.mp4',
-    poster: '/videos/missed-call-rescue-hero-poster.webp',
-    captions: '/videos/missed-call-rescue-hero.en.vtt',
-    captionsLabel: 'English',
-    lang: 'en',
-    width: 1280,
-    height: 720,
-    seconds: 72, // 71.16s in the file
-    uploadDate: '2026-11-20T10:19:59-05:00',
-    name: `Missed-Call Rescue: an AI receptionist for missed calls — ${BUSINESS_NAME}`,
-    description: 'A 72-second introduction to Missed-Call Rescue, an AI receptionist for local service businesses. When the owner cannot pick up, the AI answers with the business name, in English or Spanish, asks what the caller needs, where they are, how soon and the best number to call back, texts the owner the lead, and logs every call in one place. The business keeps its own number, setup is done with the owner and it is live in 14 days, for $497 to set up and $149 a month, cancel anytime. Ends with the number that reaches Alex, CG Strategic\'s own AI receptionist.',
-  },
-  es: {
-    mp4: '/videos/missed-call-rescue-hero-es.mp4',
-    poster: '/videos/missed-call-rescue-hero-es-poster.webp',
-    captions: '/videos/missed-call-rescue-hero-es.es.vtt',
-    captionsLabel: 'Español',
-    lang: 'es',
-    width: 1280,
-    height: 720,
-    seconds: 87, // 86.66s in the file
-    uploadDate: '2026-11-20T10:19:59-05:00',
-    name: `Missed-Call Rescue: recepcionista con IA para llamadas perdidas — ${BUSINESS_NAME}`,
-    description: 'Una presentación de 87 segundos de Missed-Call Rescue, una recepcionista con IA para negocios locales de servicios, con narración en español. Cuando el dueño no puede contestar, la IA contesta con el nombre del negocio, en inglés o en español, pregunta qué necesita la persona, dónde está, para cuándo y el mejor número para devolver la llamada, le envía el cliente potencial al dueño por mensaje de texto y registra cada llamada en un solo lugar. El negocio conserva su número, la instalación se hace con el dueño y queda funcionando en 14 días, por $497 de instalación y $149 al mes, con cancelación cuando quiera. Termina con el número donde contesta Alex, la recepcionista con IA de CG Strategic.',
-  },
-};
+// The Missed-Call Rescue intro clip (RESCUE_VIDEO) and its #rescue-video
+// anchor were removed on 2026-12-01, with the done-for-you offer the clip
+// sells. The narration states "$497 to set up, $149 a month", promises "live
+// in 14 days", calls the product an AI receptionist that "answers for you",
+// and ends by sending the viewer to Alex's phone number. Those are four
+// retired claims in 72 seconds, and a transcript is verbatim from the captions
+// by rule, so none of it could be fixed in copy.
+//
+// Nothing plays it now: /missed-call-rescue shows the clip's own poster frame
+// as a still instead, and /videos/missed-call-rescue-demo is gone. The mp4s,
+// posters and .vtt files all stay in public/videos — a replacement is being
+// cut by the session that owns the media, and when it arrives this export
+// comes back and the page's PosterStill goes away.
 
-// The two vertical reels that used to live here (dm-rescue-reel.mp4 and
-// dm-call-manta-reel.mp4) came off the site on 2026-11-30. Their end cards
-// are burnt-in text, and that text sold the retired offers: "$397 setup +
-// $129/mo" on the DM Rescue reel and "$697 setup + $199/mo" on the pair. A
-// clip whose own frames state a price we no longer charge cannot be fixed by
-// editing copy around it, so both clips, both watch pages and both files are
-// gone rather than relabelled. /videos/dm-rescue-demo and
-// /videos/never-miss-a-customer 301 to the offer pages (vercel.json).
-
-/** The id on the Missed-Call Rescue figure, so #rescue-video reaches the player. */
-export const RESCUE_VIDEO_ANCHOR = 'rescue-video';
 
 /**
  * The id on the meal-prep figure, so #demo-video reaches the player on either

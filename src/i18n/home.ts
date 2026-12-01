@@ -2,7 +2,7 @@
 // The case study card under the services has its own file (caseStudyCard.ts).
 // Spanish: NEEDS NATIVE REVIEW (docs/SPANISH_REVIEW.md).
 
-import { DM_RESCUE, MISSED_CALL_RESCUE as OFFER, offerMoney } from '../config/offers.ts';
+import { DM_RESCUE, MISSED_CALL_RESCUE as OFFER } from '../config/offers.ts';
 import { DEMO_KEYWORD, INSTAGRAM_DM_URL } from '../config/social.ts';
 
 /** Picks the card's icon in Home.tsx. */
@@ -116,19 +116,22 @@ const en = {
     title: 'Services',
     learnMore: 'Learn more',
     cards: [
-      // First in the grid on purpose: it is the one card with a price on it and
-      // the cheapest way in, so it reads before the packages that are quoted.
+      // First in the grid on purpose: the two Rescue apps lead, because they
+      // are the cheapest way in, and they read before the packages that are
+      // quoted after an audit.
+      //
+      // No badge and no price on either card since 2026-12-01: both apps are
+      // self-serve and neither is for sale yet, so there is no figure to put
+      // on a badge. The grid carries no badges at all now, and
+      // src/config/offers.test.ts holds it to that.
       {
         icon: 'voicemail',
         path: '/missed-call-rescue',
         title: 'Missed-Call Rescue',
-        body: `An AI receptionist answers the calls you miss, so the job doesn't go to the next company on Google. Live in ${OFFER.liveInDays} days.`,
-        cta: 'See the offer',
-        badge: `Starter · ${offerMoney(OFFER.setupPrice, 'en')} setup`,
+        body: `Every call you miss texts the caller back from your own number, and you get an alert. A self-serve app with a ${OFFER.trialDays}-day free trial, in development.`,
+        cta: 'See what it does',
       },
-      // Straight after it: DM Rescue, which is between offers. No price in
-      // the body while the plan price is undecided, and no badge either, so
-      // the grid keeps the single badge the starter offer above carries.
+      // Straight after it: DM Rescue, the other app in the suite.
       {
         icon: 'dm',
         path: '/dm-rescue',
@@ -275,13 +278,13 @@ const es: typeof en = {
     // Services grid and case study card: NEW, not yet reviewed by a native speaker.
     cards: [
       // Missed-Call Rescue card: NEW, not yet reviewed by a native speaker.
+      // No badge and no price: see the English card above.
       {
         icon: 'voicemail',
         path: '/missed-call-rescue',
         title: 'Missed-Call Rescue',
-        body: `Una recepcionista con IA contesta las llamadas que usted no alcanza, para que el trabajo no se vaya a la siguiente empresa en Google. Funcionando en ${OFFER.liveInDays} días.`,
-        cta: 'Ver la oferta',
-        badge: `Inicial · ${offerMoney(OFFER.setupPrice, 'es')} de instalación`,
+        body: `Cada llamada que usted no alcanza le manda un mensaje de texto a esa persona desde su propio número, y a usted le llega un aviso. Una aplicación de autoservicio con ${OFFER.trialDays} días de prueba gratis, en desarrollo.`,
+        cta: 'Vea qué hace',
       },
       // DM Rescue card: NEW, not yet reviewed by a native speaker.
       {

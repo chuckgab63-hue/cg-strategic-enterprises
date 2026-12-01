@@ -268,48 +268,45 @@ export const SITE_ROUTES: SiteRoute[] = [
     lastmod: '2026-11-23',
   },
   {
-    // The fixed-price starter offer. Its price, timeline and inclusions are
-    // src/config/offers.ts, which is where the path comes from too. The figures
-    // are written out here rather than imported: this file is in the bundle
-    // every page loads, and src/config/offers.test.ts fails if a number here
-    // ever drifts from the offer config.
+    // The Missed-Call Rescue app. Its path, trial length and the list of what
+    // it does are src/config/offers.ts.
+    //
+    // REWRITTEN 2026-12-01 with the product. There is no price and no timeline
+    // in either description, because the done-for-you offer is retired and the
+    // app is not for sale yet, and neither one says "receptionist": this is
+    // text-back, and the AI receptionist is Alex on /answering-service.
+    // src/config/offers.test.ts holds this entry to all of that.
     path: MISSED_CALL_RESCUE_PATH,
     meta: {
       en: {
-        title: `Missed-Call Rescue: AI Receptionist in 14 Days | ${SHORT_NAME}`,
-        description: 'A starter offer for local service businesses: an AI receptionist answers the calls you miss and your after-hours calls in English or Spanish. $497 setup, $149/month.',
+        title: `Missed-Call Rescue: Instant Text Back | ${SHORT_NAME}`,
+        description: 'Every call you miss texts the caller back from your own number, alerts you, and keeps the thread in one dashboard. A self-serve app with a 7-day free trial, in development.',
       },
       es: {
-        title: `Missed-Call Rescue: recepcionista IA en 14 días | ${SHORT_NAME}`,
-        description: 'Oferta inicial para negocios locales de servicios: una recepcionista con IA contesta sus llamadas perdidas y las de fuera de horario, en inglés o español. $497 de instalación y $149 al mes.',
+        title: `Missed-Call Rescue: mensaje automático | ${SHORT_NAME}`,
+        description: 'Cada llamada que no alcanza le manda un mensaje de texto a esa persona desde su número, le avisa a usted y guarda la conversación en un solo panel. Aplicación de autoservicio con 7 días de prueba gratis, en desarrollo.',
       },
     },
-    // Cut from the 1200x900 card in design/og/missed-call-rescue-src.jpg (a
-    // master, so it lives beside the other design sources rather than in
-    // public/, where it would be served to every visitor for nothing). The
-    // brand lockup at the top and the price block are 654px apart there, so no
-    // 1200x630 window holds both: this one starts below the lockup and keeps
-    // the headline, the three bullets, the price block and the line with the
-    // URL and the phone number, which is where the name goes on the card now.
-    // The alternative was scaling the whole thing down behind side bars, at 14%
-    // smaller text. Same straight-crop choice /lawn-care made.
+    // NO og BLOCK, ON PURPOSE, AND THIS IS TEMPORARY.
     //
-    // One image for both languages: its words are burnt in in English and there
-    // is no Spanish version of the card, so /es gets the English picture and a
-    // Spanish alt that quotes the headline — what /pest-control already does.
-    og: {
-      image: '/og/missed-call-rescue.jpg',
-      width: 1200,
-      height: 630,
-      type: 'website',
-      alt: {
-        en: 'Missed-Call Rescue: "Never lose another job to voicemail", an AI receptionist on the calls you miss, live in 14 days, $497 setup and $149 a month',
-        es: 'Vista previa de Missed-Call Rescue: "Never lose another job to voicemail", una recepcionista con IA en las llamadas que usted no alcanza, $497 de instalación y $149 al mes',
-      },
-    },
-    // Unmoved: a link-preview image is not copy a visitor reads. It happens to
-    // be today's date anyway, the day the page went up.
-    lastmod: '2026-11-23',
+    // public/og/missed-call-rescue.jpg has "$497 setup" and "$149/mo" and the
+    // words "AI receptionist" painted into the picture. Every one of those is
+    // retired, and a card is the one piece of a page that gets reposted on its
+    // own, with no copy around it to correct it — so sharing this page with
+    // that card attached would state the old offer to people who never see the
+    // page. An og:image is also a single URL with no fallback, so there is no
+    // way to show a corrected version to some crawlers and not others.
+    //
+    // Dropping the block means this page has no social card at all for now,
+    // which is worse-looking and honest, rather than better-looking and false.
+    // The JPEG is left in public/ untouched: the session that owns the media is
+    // cutting a replacement, and nothing else on the site references it.
+    //
+    // WHEN THE NEW CARD LANDS: put the block back here — image, width 1200,
+    // height 630, type 'website', and an `alt` per language describing what the
+    // new card actually shows. src/i18n/i18n.test.ts checks the shape of any og
+    // block it finds, so a wrong one fails rather than ships.
+    lastmod: '2026-12-01',
   },
   {
     // The DM Rescue page, between two offers: the done-for-you install is
@@ -552,41 +549,23 @@ export const SITE_ROUTES: SiteRoute[] = [
     path: '/videos',
     meta: {
       en: {
-        title: `Demo Videos: AI Answering, Ordering & Websites | ${SHORT_NAME}`,
-        description: 'Watch the demos: an AI receptionist answering a missed call, and full tours of the websites and admin areas we build.',
+        title: `Demo Videos: Ordering & Website Tours | ${SHORT_NAME}`,
+        description: 'Watch the demos: a full tour of online ordering for meal prep, and narrated walkthroughs of the websites and admin areas we build.',
       },
       es: {
-        title: `Videos: IA, pedidos en línea y sitios web | ${SHORT_NAME}`,
-        description: 'Vea las demostraciones: una recepcionista con IA contestando una llamada perdida y recorridos por los sitios que construimos.',
+        title: `Videos: pedidos en línea y sitios web | ${SHORT_NAME}`,
+        description: 'Vea las demostraciones: un recorrido completo por los pedidos en línea para comidas preparadas y recorridos narrados por los sitios que construimos.',
       },
     },
     lastmod: '2026-11-23',
   },
-  {
-    path: '/videos/missed-call-rescue-demo',
-    meta: {
-      en: {
-        title: `AI Answering Service Demo: Missed-Call Rescue | ${SHORT_NAME}`,
-        description: 'Watch an AI receptionist answer a missed call, take the details and text the lead to the owner. A 72-second demo of Missed-Call Rescue, with captions.',
-      },
-      es: {
-        title: `Demo de recepcionista con IA: Missed-Call Rescue | ${SHORT_NAME}`,
-        description: 'Vea una recepcionista con IA contestar una llamada perdida, tomar los datos y enviarle el cliente potencial por mensaje. Demostración de 87 segundos, con subtítulos.',
-      },
-    },
-    og: {
-      image: '/og/missed-call-rescue.jpg',
-      width: 1200,
-      height: 630,
-      type: 'video.other',
-      alt: {
-        en: 'Missed-Call Rescue demo video: an AI receptionist answering a missed call',
-        es: 'Video de Missed-Call Rescue: una recepcionista con IA contestando una llamada perdida',
-      },
-      video: { path: { en: '/videos/missed-call-rescue-hero.mp4', es: '/videos/missed-call-rescue-hero-es.mp4' }, type: 'video/mp4', width: 1280, height: 720 },
-    },
-    lastmod: '2026-11-23',
-  },
+  // /videos/missed-call-rescue-demo is gone (2026-12-01). The clip it was
+  // about narrates the retired $497 offer and calls the product an AI
+  // receptionist, so it came off the site with the offer; the path 301s to
+  // /missed-call-rescue in vercel.json. A replacement clip is coming from the
+  // session that owns the media — when it lands, this entry comes back, along
+  // with the row in src/config/watchPages.ts and the copy in
+  // src/i18n/videoPages.ts.
   {
     path: '/videos/meal-prep-ordering-tour',
     meta: {

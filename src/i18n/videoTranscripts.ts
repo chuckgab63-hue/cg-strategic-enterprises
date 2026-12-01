@@ -15,32 +15,14 @@
 // rest of that page's copy.
 
 export const TRANSCRIPTS = {
-  /** 10 cues, verbatim from missed-call-rescue-hero.en.vtt */
-  missedCallRescueEn: [
-    "You're on a job. Under a sink, up on a roof, behind a mower. The phone rings, and that customer calls the next company on the list.",
-    "Missed-Call Rescue fixes that. When you can't pick up, an AI receptionist answers for you, day or night.",
-    "It greets callers with your business name, sounds like a friendly front desk, and speaks English or Spanish.",
-    "It asks what you would: what they need, where they are, how soon, and the best number to call back.",
-    "Then it texts you the lead: who called, what they need, and how urgent, while you're still on the job.",
-    "Every call is logged in one place, so nothing slips through the cracks.",
-    "You keep your number. We set it up, test it with you, and it's live in 14 days.",
-    "$497 to set up, $149 a month, cancel anytime.",
-    "Want to hear it? Call (904) 822-8929, and Alex, our own AI receptionist, will answer.",
-    "Missed-Call Rescue, from CG Strategic. Visit cgstrategic.dev.",
-  ],
-  /** 10 cues, verbatim from missed-call-rescue-hero-es.es.vtt */
-  missedCallRescueEs: [
-    "Usted está en un trabajo: debajo de un fregadero, en un techo, detrás de una podadora. Suena el teléfono, y ese cliente llama a la siguiente empresa de la lista.",
-    "Missed-Call Rescue resuelve eso. Cuando usted no puede contestar, una recepcionista con inteligencia artificial contesta por usted, de día o de noche.",
-    "Saluda con el nombre de su negocio, suena como una recepción amable, y habla inglés o español.",
-    "Pregunta lo mismo que usted preguntaría: qué necesitan, dónde están, para cuándo, y el mejor número para devolver la llamada.",
-    "Luego le envía el cliente potencial por mensaje de texto: quién llamó, qué necesita y qué tan urgente es, mientras usted sigue trabajando.",
-    "Cada llamada queda registrada en un solo lugar, para que nada se le escape.",
-    "Usted conserva su número. Nosotros lo instalamos, lo probamos con usted, y queda funcionando en 14 días.",
-    "$497 de instalación, $149 al mes, y puede cancelar cuando quiera.",
-    "¿Quiere escucharlo? Llame al (904) 822-8929, y Alex, nuestra propia recepcionista con IA, le contestará.",
-    "Missed-Call Rescue, de CG Strategic. Visite cgstrategic.dev.",
-  ],
+  // The two Missed-Call Rescue transcripts were removed on 2026-12-01 with
+  // the watch page they fed. Their own words are why: "an AI receptionist
+  // answers for you", "we set it up, test it with you, and it's live in 14
+  // days", "$497 to set up, $149 a month", and a line sending listeners to
+  // Alex's phone number. All four are retired claims about a product that is
+  // now a self-serve, text-only app. Transcripts are verbatim from the .vtt by
+  // rule, so these could not be edited to match — the clip has to be recut,
+  // and that is in hand elsewhere. The .vtt files are still in public/videos.
   /** 13 cues, verbatim from mealprep-demo-hero.en.vtt */
   mealPrepEn: [
     "Running meal prep out of your DMs? Here's what it looks like with a real ordering system.",

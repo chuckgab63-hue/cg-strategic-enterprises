@@ -5,6 +5,7 @@
 // results, client names or dates.
 
 import type { ProjectStatus } from '../config/skunkworksProjects';
+import { RESCUE_MODEL } from './rescueModel.ts';
 
 /**
  * The two statuses this page owns. 'ready' and 'in-use' are shared with
@@ -61,21 +62,24 @@ const en = {
     heading: 'The Rescue suite',
     body: [
       'Small self-serve tools for service businesses. Each one catches a kind of lead that slips through: the call nobody answered, the message nobody saw, the form that got buried in an inbox, the review a customer meant to leave.',
-      'They share one login, one dashboard and one bill. Switch on the one you need now, and add another when you need it. The first of them, a self-serve DM Rescue for Instagram, is launching soon.',
+      'They share one login, one dashboard and one bill. Switch on the one you need now, and add another when you need it. DM Rescue, for Instagram, is launching soon; Missed-Call Rescue, which texts back every call you miss, is in development.',
+      RESCUE_MODEL.en,
     ],
   } as SuiteCopy,
   projects: {
+    // One card since 2026-12-01, where there were two. It describes the
+    // self-serve app and nothing else: no callback, because it never calls
+    // anyone, and no link, because /missed-call-rescue sells nothing now.
     'missed-call-rescue': {
       title: 'Missed-Call Rescue',
-      hook: 'Every missed call gets a callback within seconds.',
+      hook: 'Every missed call texts the caller back within seconds.',
       description:
-        'When a business misses a call, an AI assistant calls or texts the caller back within seconds. It finds out what they need and books them in, before they move on to the next company on the list.',
-      builtOn: ['Retell AI', 'Twilio', 'Make.com'],
-      note: 'Texting depends on carrier (A2P) approval.',
-      linkLabel: 'See the Missed-Call Rescue offer',
+        'Sign up, forward the calls you do not answer, and write what the caller gets. Every missed call sends them a text from your own number, sends you an alert, and keeps the thread in one dashboard. It is text only: it never calls anyone and never picks up the phone.',
+      builtOn: ['Twilio', 'Supabase', 'Stripe'],
+      note: 'Signing up includes registering your business to send texts. The phone carriers check that before your first message goes out.',
     },
-    // The Rescue suite. Each one is a concept: no card here may say it is
-    // available, and the two with a done-for-you sibling have to say which is
+    // The rest of the suite are concepts: no card here may say it is
+    // available, and the one with a done-for-you sibling has to say which is
     // which in so many words.
     'review-rescue': {
       title: 'Review Rescue',
@@ -93,19 +97,11 @@ const en = {
       builtOn: ['Webhooks', 'Twilio', 'Supabase'],
       note: 'Pairs with the websites we build, and works on a site someone else built.',
     },
-    'missed-call-rescue-self-serve': {
-      title: 'Missed-Call Rescue, self-serve',
-      hook: 'The same callback, set up by you in an afternoon.',
-      description:
-        'Sign up, pick a number, forward your missed calls to it, and every caller you miss gets a text back. Missed-Call Rescue is the version we build and switch on for you; this is the one you set up yourself.',
-      builtOn: ['Twilio', 'Supabase', 'Stripe'],
-      note: 'Signing up includes registering your business to send texts. The phone carriers check that before your first message goes out.',
-    },
     'ai-receptionist-self-serve': {
       title: 'AI receptionist, self-serve',
       hook: 'Answer a questionnaire; it answers your phone.',
       description:
-        'You fill in a questionnaire about your hours, your services and what to say, and an AI receptionist answers calls from it. Leads land in the same dashboard as the rest of the suite. The Bilingual Voice Agent is the version we build with you; this is the one you set up yourself.',
+        'You fill in a questionnaire about your hours, your services and what to say, and an AI receptionist answers calls out loud from it, in English or Spanish. Leads land in the same dashboard as the rest of the suite. The Bilingual Voice Agent is the version we build with you; this is the one you set up yourself. Missed-Call Rescue is the text-only one that never picks up the phone.',
       builtOn: ['Retell AI', 'Twilio', 'Supabase'],
     },
     'gbp-autopilot': {
@@ -211,21 +207,22 @@ const es: typeof en = {
     heading: 'La familia Rescue',
     body: [
       'Herramientas pequeñas de autoservicio para negocios de servicios. Cada una atrapa un tipo de cliente que se escapa: la llamada que nadie contestó, el mensaje que nadie vio, el formulario que quedó enterrado en el correo, la reseña que el cliente pensaba dejar.',
-      'Comparten un solo acceso, un solo panel y una sola factura. Active la que necesita ahora y agregue otra cuando le haga falta. La primera, un DM Rescue de autoservicio para Instagram, está por salir.',
+      'Comparten un solo acceso, un solo panel y una sola factura. Active la que necesita ahora y agregue otra cuando le haga falta. Rescate de Mensajes, para Instagram, está por salir; Missed-Call Rescue, que le manda un mensaje de texto a cada persona a la que no alcanzó a contestarle, está en desarrollo.',
+      RESCUE_MODEL.es,
     ],
   },
   projects: {
+    // Una sola tarjeta desde el 2026-12-01, donde antes había dos.
     'missed-call-rescue': {
       title: 'Rescate de llamadas perdidas',
-      hook: 'Cada llamada perdida recibe respuesta en segundos.',
+      hook: 'Cada llamada perdida recibe un mensaje de texto en segundos.',
       description:
-        'Cuando un negocio pierde una llamada, un asistente de IA le devuelve la llamada o le escribe a esa persona en cuestión de segundos. Averigua qué necesita y le agenda la cita, antes de que pase a la siguiente empresa de la lista.',
-      builtOn: ['Retell AI', 'Twilio', 'Make.com'],
-      note: 'El envío de mensajes de texto depende de la aprobación de los operadores (A2P).',
-      linkLabel: 'Vea la oferta de Missed-Call Rescue',
+        'Se registra, desvía las llamadas que no contesta y escribe lo que recibe esa persona. Cada llamada perdida le manda a esa persona un mensaje de texto desde su propio número, a usted le manda un aviso, y la conversación queda guardada en un solo panel. Es solo mensajes de texto: nunca llama a nadie y nunca contesta el teléfono.',
+      builtOn: ['Twilio', 'Supabase', 'Stripe'],
+      note: 'Al registrarse se inscribe su negocio para poder enviar mensajes de texto. Los operadores telefónicos lo revisan antes de que salga el primer mensaje.',
     },
-    // La familia Rescue. Todas son concepto, y las dos que tienen una hermana
-    // que armamos nosotros tienen que decir con claridad cuál es cuál.
+    // El resto de la familia son conceptos, y la que tiene una hermana que
+    // armamos nosotros tiene que decir con claridad cuál es cuál.
     'review-rescue': {
       title: 'Rescate de reseñas',
       hook: 'Pida la reseña cuando el trabajo todavía está fresco.',
@@ -242,19 +239,11 @@ const es: typeof en = {
       builtOn: ['Webhooks', 'Twilio', 'Supabase'],
       note: 'Combina con los sitios web que construimos, y también funciona en un sitio que hizo otra persona.',
     },
-    'missed-call-rescue-self-serve': {
-      title: 'Rescate de llamadas perdidas, autoservicio',
-      hook: 'La misma devolución de llamada, instalada por usted en una tarde.',
-      description:
-        'Se registra, elige un número, desvía sus llamadas perdidas a ese número, y cada persona a la que no le contestó recibe un mensaje de texto. Rescate de llamadas perdidas es la versión que armamos y activamos nosotros; esta la configura usted.',
-      builtOn: ['Twilio', 'Supabase', 'Stripe'],
-      note: 'Al registrarse se inscribe su negocio para poder enviar mensajes de texto. Los operadores telefónicos lo revisan antes de que salga el primer mensaje.',
-    },
     'ai-receptionist-self-serve': {
       title: 'Recepcionista con IA, autoservicio',
       hook: 'Conteste un cuestionario y ella contesta su teléfono.',
       description:
-        'Usted llena un cuestionario sobre sus horarios, sus servicios y qué debe decir, y una recepcionista con IA contesta las llamadas con esa información. Los clientes potenciales llegan al mismo panel que el resto de la familia. El Agente de voz bilingüe es la versión que armamos junto con usted; esta la configura usted mismo.',
+        'Usted llena un cuestionario sobre sus horarios, sus servicios y qué debe decir, y una recepcionista con IA contesta las llamadas en voz con esa información, en inglés o en español. Los clientes potenciales llegan al mismo panel que el resto de la familia. El Agente de voz bilingüe es la versión que armamos junto con usted; esta la configura usted mismo. Rescate de llamadas perdidas es la que solo manda mensajes de texto y nunca contesta el teléfono.',
       builtOn: ['Retell AI', 'Twilio', 'Supabase'],
     },
     'gbp-autopilot': {

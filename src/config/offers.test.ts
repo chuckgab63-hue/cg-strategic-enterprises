@@ -1,70 +1,282 @@
 import { describe, it, expect } from 'vitest';
-import { MISSED_CALL_RESCUE as OFFER, MISSED_CALL_RESCUE_PATH, OFFER_CURRENCY, offerMoney, type InclusionKey } from './offers';
-import missedCallRescue from '../i18n/missedCallRescue';
+import {
+  MISSED_CALL_RESCUE as OFFER, MISSED_CALL_RESCUE_PATH, type InclusionKey,
+} from './offers';
+import missedCallRescue, { MISSED_CALL_RESCUE_WAITLIST_SOURCE } from '../i18n/missedCallRescue';
 import home from '../i18n/home';
-import { findRoute } from '../i18n/meta';
+import { RESCUE_MODEL } from '../i18n/rescueModel';
+import { findRoute, SITE_ROUTES } from '../i18n/meta';
 import { pageFileFor } from '../pageFiles';
+import { watchPageFor } from './watchPages';
 
-// The offer config is the one place the price, the timeline and the list of
-// inclusions live. These tests are about that: that the figures are whole
-// numbers a page can print, that both languages describe every inclusion, and
-// that no page states a price of its own beside them.
+// REWRITTEN 2026-12-01, when Missed-Call Rescue stopped being a done-for-you
+// offer. These tests used to assert the price was $497 and $149 and that both
+// languages printed it. They now assert the opposite: that no figure for this
+// product exists anywhere in the config, the copy, the head or the homepage
+// card, and that nothing calls it an AI receptionist.
+//
+// That inversion is the point. The old tests would have caught a price
+// changing by accident; these catch one coming back. They have to be relaxed
+// deliberately, by whoever lands the real plan, rather than quietly passing
+// the day a figure reappears.
 
 const LANGS = ['en', 'es'] as const;
 
-describe('Missed-Call Rescue offer', () => {
-  it('is a fixed price in whole dollars, month to month', () => {
-    expect(OFFER_CURRENCY).toBe('USD');
-    for (const amount of [OFFER.setupPrice, OFFER.monthlyPrice]) {
-      expect(Number.isInteger(amount)).toBe(true);
-      expect(amount).toBeGreaterThan(0);
+/** Every retired figure, as a bare string, from both Rescue products and the bundle. */
+const RETIRED_FIGURES = ['497', '149', '397', '129', '697', '199', '197'];
+
+/**
+ * Claims that would make this product sound like a voice product.
+ *
+ * "voicemail" is deliberately NOT in here: the whole pitch is that a missed
+ * call does not end at voicemail, so the page has to be able to say the word.
+ * What it may not say is that anything answers, picks up or asks — and the
+ * negated forms ("it never picks up") are allowed, which is why each pattern
+ * needs a subject-ish verb phrase rather than a bare keyword.
+ *
+ * "receptionist" is handled separately, sentence by sentence: the page is
+ * allowed to say that the AI receptionist is a DIFFERENT product of ours, and
+ * should, because that is the confusion this rewrite exists to clear up.
+ */
+const VOICE_WORDS = new RegExp([
+  'answers (?:the|your) (?:call|calls|phone)',
+  'answer (?:the|your) (?:call|calls|phone) for you',
+  'picks up (?:the|your) (?:call|calls|phone) for you',
+  'asks the caller',
+  'contesta (?:la llamada|las llamadas|el tel[eé]fono)',
+  'le pregunta a quien llama',
+].join('|'), 'i');
+
+const RECEPTIONIST = /receptionist|recepcionista/i;
+/** What a sentence naming the receptionist has to also say: that it is not this. */
+const DISCLAIMS = /different product|otro producto|is the text-only one|solo manda mensajes/i;
+
+/** Every sentence in `text` that names a receptionist without disowning it. */
+function receptionistClaims(text: string): string[] {
+  return text
+    .split(/(?<=[.!?])\s+/)
+    .filter(sentence => RECEPTIONIST.test(sentence) && !DISCLAIMS.test(sentence));
+}
+
+/**
+ * The page's statements, with its questions taken out.
+ *
+ * The FAQ asks "Does it answer the phone?" on purpose, because that is what
+ * someone arriving from the old page wants to know, and the answer is "No." A
+ * question is not a claim, so the claim checks below read this rather than the
+ * whole page. Everything else — the intro, the items, the answers — stays in.
+ */
+function claimsOnly(text: string): string {
+  return text
+    .split(/(?<=[.!?])\s+|\n/)
+    .filter(sentence => !sentence.trim().endsWith('?'))
+    .join(' ');
+}
+
+/** All the copy a visitor reads on the page, in one string. */
+function pageText(lang: (typeof LANGS)[number]): string {
+  const t = missedCallRescue[lang];
+  return [
+    t.eyebrow, t.title, t.intro, t.ctaNotify,
+    ...t.problem.cards,
+    t.who.title, t.who.body,
+    t.how.title, ...t.how.steps.flatMap(s => [s.title, s.body]),
+    t.included.title, t.included.intro, t.included.a2pNote, t.included.finePrint,
+    ...Object.values(t.included.items).flatMap(i => [i.title, i.body]),
+    t.pricing.title, t.pricing.trial, t.pricing.selfServe, t.pricing.textBack, t.pricing.note,
+    t.notify.title, t.notify.body, t.notify.initialMessage,
+    ...Object.values(t.notify.form),
+    t.dmCrossLink.text,
+    t.calculator.title, t.calculator.body, t.calculator.link,
+    t.proof.title, t.proof.body, t.proof.link.label,
+    t.faqTitle, ...t.faq.flatMap(f => [f.question, f.answer]),
+    t.closing.title, t.closing.body,
+    t.breadcrumbs.here,
+    t.schema.name, t.schema.serviceType, t.schema.audience,
+  ].join(' \n ');
+}
+
+/** The route's title and description, both languages' worth for one language. */
+function headText(lang: (typeof LANGS)[number]): string {
+  const route = findRoute(MISSED_CALL_RESCUE_PATH);
+  return `${route?.meta[lang].title} ${route?.meta[lang].description}`;
+}
+
+describe('Missed-Call Rescue states no price', () => {
+  it('has no price field left in the config', () => {
+    const offer = OFFER as Record<string, unknown>;
+    for (const field of ['setupPrice', 'monthlyPrice', 'fromMonthlyPrice', 'price', 'liveInDays', 'upgradeCreditDays']) {
+      expect(offer[field], field).toBeUndefined();
     }
-    expect(OFFER.setupPrice).toBe(497);
-    expect(OFFER.monthlyPrice).toBe(149);
-    expect(OFFER.liveInDays).toBe(14);
-    expect(OFFER.upgradeCreditDays).toBe(90);
+    expect(OFFER.trialDays).toBe(7);
   });
 
-  it('gives the carrier texting wait as a range, low end first', () => {
-    const [from, to] = OFFER.textBackApprovalWeeks;
-    expect(from).toBeGreaterThan(0);
-    expect(to).toBeGreaterThan(from);
+  it('exports no money formatter and no currency any more', async () => {
+    // Removed with the prices. A money formatter sitting in the file the
+    // Rescue pages import is how a figure finds its way back in.
+    const mod = await import('./offers') as Record<string, unknown>;
+    expect(mod.offerMoney).toBeUndefined();
+    expect(mod.OFFER_CURRENCY).toBeUndefined();
   });
 
-  it('prints the same figures in both languages', () => {
+  it('prints no dollar sign and none of the retired figures, in either language', () => {
     for (const lang of LANGS) {
-      expect(offerMoney(OFFER.setupPrice, lang)).toBe('$497');
-      expect(offerMoney(OFFER.monthlyPrice, lang)).toBe('$149');
+      const all = `${pageText(lang)} ${headText(lang)}`;
+      expect(all, `${lang} dollar sign`).not.toContain('$');
+      for (const figure of RETIRED_FIGURES) {
+        expect(all, `${lang} ${figure}`).not.toContain(figure);
+      }
     }
   });
 
-  it('lists each inclusion once, with the carrier note on text-back alone', () => {
-    const keys = OFFER.inclusions.map(i => i.key);
-    expect(keys.length).toBe(6);
-    expect(new Set(keys).size).toBe(keys.length);
-    expect(OFFER.inclusions.filter(i => i.note === 'a2p').map(i => i.key)).toEqual(['textBack']);
+  it('describes the model with the one shared sentence, which carries no number', () => {
+    for (const lang of LANGS) {
+      expect(missedCallRescue[lang].pricing.note, lang).toBe(RESCUE_MODEL[lang]);
+      // The trial length is the one number the page may state, and it is not
+      // in this sentence: "7-day free trial" is a tile of its own.
+      expect(RESCUE_MODEL[lang], lang).not.toMatch(/\d/);
+    }
   });
 
-  it('has a route, a page file and a title in both languages', () => {
-    expect(MISSED_CALL_RESCUE_PATH).toBe('/missed-call-rescue');
-    expect(pageFileFor(MISSED_CALL_RESCUE_PATH)).toBe('MissedCallRescue');
-    const route = findRoute(MISSED_CALL_RESCUE_PATH);
-    // Moved on the 23rd when the title was shortened to fit a search result.
-    expect(route?.lastmod).toBe('2026-11-23');
-    for (const lang of LANGS) {
-      // src/i18n/meta.ts writes these figures out rather than importing the
-      // offer config, because that file is in the bundle every page loads. So
-      // this is the check that keeps a price change from leaving a stale
-      // number in a search result — if it fails, meta.ts is the file to fix.
-      expect(route?.meta[lang].description, lang).toContain(offerMoney(OFFER.setupPrice, lang));
-      expect(route?.meta[lang].description, lang).toContain(offerMoney(OFFER.monthlyPrice, lang));
-      expect(route?.meta[lang].title, lang).toContain(String(OFFER.liveInDays));
-      expect(route?.meta[lang].title, lang).toContain('Missed-Call Rescue');
+  it('carries no Offer in the page schema', () => {
+    const schema = missedCallRescue.en.schema as Record<string, unknown>;
+    for (const field of ['setupOffer', 'monthlyOffer', 'offers', 'price']) {
+      expect(schema[field], field).toBeUndefined();
     }
   });
 });
 
-describe('Missed-Call Rescue page copy', () => {
+describe('Missed-Call Rescue is a text-back app, not a receptionist', () => {
+  it('never claims it answers a call or picks up the phone', () => {
+    for (const lang of LANGS) {
+      expect(claimsOnly(pageText(lang)), lang).not.toMatch(VOICE_WORDS);
+      expect(claimsOnly(headText(lang)), `${lang} head`).not.toMatch(VOICE_WORDS);
+    }
+  });
+
+  it('names a receptionist only to say it is a different product', () => {
+    // The AI receptionist is Alex, on /answering-service. Conflating the two
+    // is the mistake this page spent a fortnight making, so the page may use
+    // the word exactly once per sentence that disowns it — and nowhere else.
+    for (const lang of LANGS) {
+      expect(receptionistClaims(pageText(lang)), lang).toEqual([]);
+      expect(receptionistClaims(headText(lang)), `${lang} head`).toEqual([]);
+    }
+  });
+
+  it('says plainly that it is text only and never rings anyone', () => {
+    for (const lang of LANGS) {
+      const item = missedCallRescue[lang].included.items.textOnly;
+      const all = `${item.title} ${item.body}`;
+      expect(all, lang).toMatch(lang === 'en' ? /text only/i : /solo mensajes de texto/i);
+      expect(all, lang).toMatch(lang === 'en' ? /does not place calls/i : /no hace llamadas/i);
+    }
+    // And it is a question in the FAQ, where someone looking for a voice bot
+    // will actually look.
+    for (const lang of LANGS) {
+      const faq = missedCallRescue[lang].faq.find(f => f.id === 'does-it-answer-calls');
+      expect(faq, lang).toBeTruthy();
+      expect(faq!.answer, lang).toMatch(lang === 'en' ? /^No\./ : /^No\./);
+    }
+  });
+
+  it('keeps the title short enough for a search result and names what it does', () => {
+    const route = findRoute(MISSED_CALL_RESCUE_PATH);
+    for (const lang of LANGS) {
+      const title = route!.meta[lang].title;
+      expect(title.length, `${lang} ${title.length} chars`).toBeLessThanOrEqual(65);
+      expect(title, lang).toContain('Missed-Call Rescue');
+    }
+  });
+});
+
+describe('the done-for-you offer is gone from the page', () => {
+  it('promises no timeline and no setup, in either language', () => {
+    for (const lang of LANGS) {
+      const all = `${pageText(lang)} ${headText(lang)}`;
+      expect(all, `${lang} 14 days`).not.toMatch(/14 d(?:ays|ías)/i);
+      expect(all, `${lang} we set it up`).not.toMatch(/we set (?:it|you) up|nosotros lo (?:configuramos|instalamos)/i);
+      expect(all, `${lang} kickoff`).not.toMatch(/kickoff|llamada inicial/i);
+      expect(all, `${lang} setup fee`).not.toMatch(/setup fee|cuota de instalaci[oó]n|de instalaci[oó]n/i);
+    }
+  });
+
+  it('shows no phone number and no booking link', () => {
+    // The (904) line reaches Alex, not this app. The site header still shows
+    // it as the company number, which is a different claim.
+    for (const lang of LANGS) {
+      const all = pageText(lang);
+      expect(all, `${lang} phone`).not.toMatch(/904|\(\d{3}\)/);
+      expect(all, `${lang} booking`).not.toMatch(/cal\.com|book a|agende una llamada/i);
+    }
+  });
+
+  it('describes a setup the customer does themselves', () => {
+    for (const lang of LANGS) {
+      const steps = missedCallRescue[lang].how.steps.map(s => s.title).join(' ');
+      expect(steps, lang).toMatch(lang === 'en' ? /^You /i : /^Usted /i);
+    }
+  });
+
+  it('names no price on the home services grid, and carries no badge at all', () => {
+    for (const lang of LANGS) {
+      const cards = home[lang].services.cards;
+      const [first, second] = cards;
+      expect(first.path, lang).toBe(MISSED_CALL_RESCUE_PATH);
+      expect(second.path, lang).toBe('/dm-rescue');
+      // No badge anywhere in the grid: the badge existed to carry the setup
+      // fee, and there is no fee on any card now.
+      expect(cards.some(card => card.badge), lang).toBe(false);
+      for (const card of cards) {
+        expect(card.body, `${lang} ${card.path}`).not.toContain('$');
+      }
+      expect(first.body, lang).not.toMatch(VOICE_WORDS);
+      expect(receptionistClaims(first.body), lang).toEqual([]);
+    }
+    expect(home.es.services.cards[0].body).not.toBe(home.en.services.cards[0].body);
+  });
+});
+
+describe('the Missed-Call Rescue page itself', () => {
+  it('has a route, a page file and a title in both languages', () => {
+    expect(MISSED_CALL_RESCUE_PATH).toBe('/missed-call-rescue');
+    expect(pageFileFor(MISSED_CALL_RESCUE_PATH)).toBe('MissedCallRescue');
+    // Moved on 2026-12-01, when the product and the whole page changed.
+    expect(findRoute(MISSED_CALL_RESCUE_PATH)?.lastmod).toBe('2026-12-01');
+  });
+
+  it('has no social card while the old one still shows the retired price', () => {
+    // public/og/missed-call-rescue.jpg has "$497 setup", "$149/mo" and "AI
+    // receptionist" painted into it, and a card is the one part of a page that
+    // gets reposted with no copy around it to correct it. So the route carries
+    // no `og` block at all until the replacement lands. See src/i18n/meta.ts.
+    expect(findRoute(MISSED_CALL_RESCUE_PATH)?.og).toBeUndefined();
+    // And nothing else on the site points at that file either.
+    for (const route of SITE_ROUTES) {
+      const image = route.og?.image;
+      const paths = typeof image === 'string' ? [image] : Object.values(image ?? {});
+      for (const path of paths) {
+        expect(path, route.path).not.toContain('missed-call-rescue');
+      }
+    }
+  });
+
+  it('tags the launch form so a waitlist signup reads as one', () => {
+    expect(MISSED_CALL_RESCUE_WAITLIST_SOURCE).toBe('missed-call-rescue-waitlist');
+    for (const lang of LANGS) {
+      expect(missedCallRescue[lang].notify.form.submitLabel, lang).toBeTruthy();
+      expect(missedCallRescue[lang].notify.initialMessage, lang).toContain('Missed-Call Rescue');
+    }
+  });
+
+  it('has no watch page and no route for the retired demo clip', () => {
+    // The clip narrates the $497 offer and calls the product a receptionist,
+    // so the page whose whole subject it was came off with it.
+    expect(watchPageFor('missed-call-rescue-demo')).toBeUndefined();
+    expect(findRoute('/videos/missed-call-rescue-demo')).toBeUndefined();
+    expect(pageFileFor('/videos/missed-call-rescue-demo')).toBeUndefined();
+  });
+
   it('describes every inclusion in both languages, and differently', () => {
     for (const { key } of OFFER.inclusions) {
       for (const lang of LANGS) {
@@ -76,16 +288,20 @@ describe('Missed-Call Rescue page copy', () => {
     }
   });
 
-  it('takes the price and the timeline from the config rather than typing them', () => {
+  it('lists each inclusion once, with the carrier note on text-back alone', () => {
+    const keys = OFFER.inclusions.map(i => i.key);
+    expect(keys.length).toBe(6);
+    expect(new Set(keys).size).toBe(keys.length);
+    expect(OFFER.inclusions.filter(i => i.note === 'a2p').map(i => i.key)).toEqual(['textBack']);
+  });
+
+  it('gives the carrier texting wait as a range, low end first, never a date', () => {
+    const [from, to] = OFFER.textBackApprovalWeeks;
+    expect(from).toBeGreaterThan(0);
+    expect(to).toBeGreaterThan(from);
     for (const lang of LANGS) {
-      const t = missedCallRescue[lang];
-      expect(t.intro, lang).toContain(offerMoney(OFFER.setupPrice, lang));
-      expect(t.intro, lang).toContain(offerMoney(OFFER.monthlyPrice, lang));
-      expect(t.intro, lang).toContain(String(OFFER.liveInDays));
-      expect(t.included.upgrade, lang).toContain(String(OFFER.upgradeCreditDays));
-      // The carrier wait is always the range, never a single number or a date.
-      expect(t.included.a2pNote, lang).toContain(String(OFFER.textBackApprovalWeeks[0]));
-      expect(t.included.a2pNote, lang).toContain(String(OFFER.textBackApprovalWeeks[1]));
+      expect(missedCallRescue[lang].included.a2pNote, lang).toContain(String(from));
+      expect(missedCallRescue[lang].included.a2pNote, lang).toContain(String(to));
     }
   });
 
@@ -96,7 +312,10 @@ describe('Missed-Call Rescue page copy', () => {
   });
 
   it('asks the six agreed questions, under the same ids in both languages', () => {
-    const ids = ['keep-my-number', 'i-answer-myself', 'spanish', 'text-back-start', 'cancel', 'after-14-days'];
+    const ids = [
+      'keep-my-number', 'i-answer-myself', 'does-it-answer-calls',
+      'text-back-start', 'spanish', 'when-can-i-get-it',
+    ];
     for (const lang of LANGS) {
       expect(missedCallRescue[lang].faq.map(f => f.id), lang).toEqual(ids);
       for (const item of missedCallRescue[lang].faq) {
@@ -111,20 +330,5 @@ describe('Missed-Call Rescue page copy', () => {
     // the English copy may point at #tour.
     expect(missedCallRescue.en.proof.link.path).toBe('/pest-control#tour');
     expect(missedCallRescue.es.proof.link.path).toBe('/pest-control');
-  });
-});
-
-describe('the home page card', () => {
-  it('leads the services grid in both languages, with the price on its badge', () => {
-    for (const lang of LANGS) {
-      const [first, ...rest] = home[lang].services.cards;
-      expect(first.path, lang).toBe(MISSED_CALL_RESCUE_PATH);
-      expect(first.badge, lang).toContain(offerMoney(OFFER.setupPrice, lang));
-      expect(first.body, lang).toContain(String(OFFER.liveInDays));
-      expect(first.icon, lang).toBe('voicemail');
-      // The one badge on the grid: the other cards are services we quote.
-      expect(rest.some(card => card.badge), lang).toBe(false);
-    }
-    expect(home.es.services.cards[0].body).not.toBe(home.en.services.cards[0].body);
   });
 });

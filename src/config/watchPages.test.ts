@@ -20,12 +20,14 @@ const LANGS = ['en', 'es'] as const;
 const MAX_TITLE = 65;
 
 describe('video watch pages', () => {
-  // Four, not six: the two vertical reels came off the site on 2026-11-30.
-  // Their end cards are burnt-in text stating the retired $397 install and the
-  // retired $697 bundle, which no copy edit around them could fix.
-  it('covers the four clips, each at its own URL', () => {
+  // Three, not six. The two vertical reels came off the site on 2026-11-30
+  // (burnt-in end cards stating the retired $397 install and the retired $697
+  // bundle), and the Missed-Call Rescue demo on 2026-12-01 (its narration
+  // states "$497 to set up, $149 a month" and calls the product an AI
+  // receptionist). None of the three could be fixed by editing copy around
+  // them, and a transcript is verbatim from the captions by rule.
+  it('covers the three clips, each at its own URL', () => {
     expect(WATCH_PAGES.map(p => p.slug)).toEqual([
-      'missed-call-rescue-demo',
       'meal-prep-ordering-tour',
       'lawn-care-site-tour',
       'pest-control-site-tour',
@@ -99,9 +101,9 @@ describe('video watch pages', () => {
       expect(watchVideo(page, 'en'), page.slug).toBeTruthy();
       if (!page.video.es) expect(watchVideo(page, 'es'), page.slug).toBeUndefined();
     }
-    // Four of the six are English recordings; two have Spanish ones.
+    // Two of the three are English recordings; one has a Spanish one.
     expect(WATCH_PAGES.filter(p => p.video.es).map(p => p.slug))
-      .toEqual(['missed-call-rescue-demo', 'meal-prep-ordering-tour']);
+      .toEqual(['meal-prep-ordering-tour']);
   });
 
   it('has copy, a transcript and a call to action for every page it builds', () => {
@@ -139,8 +141,8 @@ describe('video watch pages', () => {
         expect(/<video:duration>(\d+)<\/video:duration>/.test(block), loc).toBe(true);
       }
     }
-    // Four English watch pages plus the two with a Spanish recording.
-    expect(withVideo).toBe(6);
+    // Three English watch pages plus the one with a Spanish recording.
+    expect(withVideo).toBe(4);
     expect(xml).toContain('xmlns:video="http://www.google.com/schemas/sitemap-video/1.1"');
   });
 
