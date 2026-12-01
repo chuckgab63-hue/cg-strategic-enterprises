@@ -1,9 +1,12 @@
 import { Link } from 'react-router-dom';
 import ContactForm from '../components/ContactForm';
+import NarratedVideo from '../components/NarratedVideo';
+import WatchDemoLink from '../components/WatchDemoLink';
 import {
   PriceTiles, ServiceClosing, ServiceFaq, ServiceHero, ServicePage, ServiceSection, StepList,
   primaryButtonClass, secondaryButtonClass,
 } from '../components/ServicePage';
+import { DM_RESCUE_AD, DM_RESCUE_AD_ES_POSTER, videoJsonLdText } from '../config/videos';
 import { DM_RESCUE as OFFER } from '../config/offers';
 import { INSTAGRAM_DM_URL } from '../config/social';
 import { ORGANIZATION_ID, SITE_URL } from '../config/site';
@@ -30,9 +33,53 @@ import dmRescue, { DM_RESCUE_PATH, DM_RESCUE_WAITLIST_SOURCE } from '../i18n/dmR
 //   * One way to reach us: the launch form below, tagged with
 //     DM_RESCUE_WAITLIST_SOURCE. No calendar link and no signup link — the app
 //     cannot take a signup until Meta approves it.
+//   * The reel plays in English only. Its words are burnt into the frames, so
+//     there is no Spanish cut and no track to swap: /es/dm-rescue shows the
+//     Spanish end card as a still. See ReelOrStill below.
 
 /** The id on the launch-notification section, so the buttons can reach it. */
 const NOTIFY_ANCHOR = 'get-notified';
+
+/** The id on the reel, so #dm-rescue-reel reaches the player. */
+const REEL_ANCHOR = 'dm-rescue-reel';
+
+/**
+ * The reel on an English page, and its Spanish end card as a still on a
+ * Spanish one.
+ *
+ * This is Chuck's rule, and it is not about effort: every word in this clip is
+ * burnt into the picture in English, so a Spanish page cannot be handed the
+ * file with different words under it the way a narrated clip can be handed a
+ * different captions track. Showing it on /es would be showing Spanish readers
+ * a clip they cannot read. The still says the same thing in Spanish, and the
+ * copy beside it carries the rest.
+ *
+ * It is 9:16, so both are capped at the width of the chat mock further down
+ * rather than filling the hero column.
+ */
+function ReelOrStill({ lang, t }: { lang: Lang; t: typeof dmRescue.en.reel }) {
+  if (lang === 'en') {
+    return (
+      <div className="mx-auto w-full max-w-[20rem]">
+        <NarratedVideo video={DM_RESCUE_AD} anchor={REEL_ANCHOR} label={t.label} caption={t.caption} />
+      </div>
+    );
+  }
+  return (
+    <figure id={REEL_ANCHOR} className="m-0 mx-auto w-full max-w-[20rem] scroll-mt-28">
+      <img
+        src={DM_RESCUE_AD_ES_POSTER}
+        alt={t.stillAlt}
+        width={DM_RESCUE_AD.width}
+        height={DM_RESCUE_AD.height}
+        loading="lazy"
+        decoding="async"
+        className="block h-auto w-full rounded-3xl border border-slate-800 bg-brand-ink"
+      />
+      <figcaption className="mt-3 text-sm leading-relaxed text-slate-400">{t.stillCaption}</figcaption>
+    </figure>
+  );
+}
 
 /**
  * Service, in the page's own language, and with no Offer: this page states no
@@ -160,13 +207,18 @@ export default function DmRescue() {
         </ol>
       </nav>
 
-      <ServiceHero eyebrow={t.eyebrow} title={t.title} intro={t.intro}>
+      <ServiceHero eyebrow={t.eyebrow} title={t.title} intro={t.intro} media={<ReelOrStill lang={lang} t={t.reel} />}>
         {ctas()}
       </ServiceHero>
 
-      {/* No "watch the demo" link while this page is in the interim state: the
-          reel it pointed at sells the retired $397 install on screen, so the
-          clip and its watch page came off the site with the offer. */}
+      {/* The English page claims the clip it plays; the Spanish one plays no
+          clip, so it claims none. */}
+      {lang === 'en' && (
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: videoJsonLdText(DM_RESCUE_AD) }} />
+      )}
+
+      {/* The watch page is English only, and on /es this link says so. */}
+      <WatchDemoLink slug="dm-rescue-demo" kind="video" />
 
       {/* The live demo, directly under the hero, in its own framed block: it is
           the one thing on this page a visitor can check for themselves, so it

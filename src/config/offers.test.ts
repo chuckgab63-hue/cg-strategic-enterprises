@@ -5,9 +5,10 @@ import {
 import missedCallRescue, { MISSED_CALL_RESCUE_WAITLIST_SOURCE } from '../i18n/missedCallRescue';
 import home from '../i18n/home';
 import { RESCUE_MODEL } from '../i18n/rescueModel';
-import { findRoute, SITE_ROUTES } from '../i18n/meta';
+import { findRoute } from '../i18n/meta';
 import { pageFileFor } from '../pageFiles';
 import { watchPageFor } from './watchPages';
+import { TRANSCRIPTS } from '../i18n/videoTranscripts';
 
 // REWRITTEN 2026-12-01, when Missed-Call Rescue stopped being a done-for-you
 // offer. These tests used to assert the price was $497 and $149 and that both
@@ -245,19 +246,23 @@ describe('the Missed-Call Rescue page itself', () => {
     expect(findRoute(MISSED_CALL_RESCUE_PATH)?.lastmod).toBe('2026-12-01');
   });
 
-  it('has no social card while the old one still shows the retired price', () => {
-    // public/og/missed-call-rescue.jpg has "$497 setup", "$149/mo" and "AI
-    // receptionist" painted into it, and a card is the one part of a page that
-    // gets reposted with no copy around it to correct it. So the route carries
-    // no `og` block at all until the replacement lands. See src/i18n/meta.ts.
-    expect(findRoute(MISSED_CALL_RESCUE_PATH)?.og).toBeUndefined();
-    // And nothing else on the site points at that file either.
-    for (const route of SITE_ROUTES) {
-      const image = route.og?.image;
-      const paths = typeof image === 'string' ? [image] : Object.values(image ?? {});
-      for (const path of paths) {
-        expect(path, route.path).not.toContain('missed-call-rescue');
-      }
+  it('has a social card per language, and neither is the retired one', () => {
+    // Between 2026-12-01 and the re-cut this route carried no `og` block at
+    // all, because the only card showed "$497 setup", "$149/mo" and "AI
+    // receptionist". Both cards are redrawn now, from
+    // design/og/missed-call-rescue{,-es}.html.
+    const og = findRoute(MISSED_CALL_RESCUE_PATH)?.og;
+    expect(og?.image).toEqual({
+      en: '/og/missed-call-rescue.jpg',
+      es: '/og/missed-call-rescue-es.jpg',
+    });
+    // Nothing can test what is drawn in a JPEG, but the alt is written from
+    // the same card and must describe the same thing the page claims.
+    for (const lang of LANGS) {
+      const alt = og!.alt[lang];
+      expect(alt, lang).not.toMatch(/\$|497|149/);
+      expect(receptionistClaims(alt), lang).toEqual([]);
+      expect(alt, lang).not.toMatch(/14 d(?:ays|ías)/i);
     }
   });
 
@@ -269,12 +274,30 @@ describe('the Missed-Call Rescue page itself', () => {
     }
   });
 
-  it('has no watch page and no route for the retired demo clip', () => {
-    // The clip narrates the $497 offer and calls the product a receptionist,
-    // so the page whose whole subject it was came off with it.
-    expect(watchPageFor('missed-call-rescue-demo')).toBeUndefined();
-    expect(findRoute('/videos/missed-call-rescue-demo')).toBeUndefined();
-    expect(pageFileFor('/videos/missed-call-rescue-demo')).toBeUndefined();
+  it('has a watch page again, on the re-cut clip', () => {
+    const page = watchPageFor('missed-call-rescue-demo');
+    expect(page?.video.en.mp4).toBe('/videos/missed-call-rescue-hero.mp4');
+    expect(page?.video.es?.mp4).toBe('/videos/missed-call-rescue-hero-es.mp4');
+    // It asks for the waitlist rather than a call: there is nothing to book.
+    expect(page?.cta).toBe('notify');
+    expect(findRoute('/videos/missed-call-rescue-demo')).toBeTruthy();
+    expect(pageFileFor('/videos/missed-call-rescue-demo')).toBe('VideoWatch');
+  });
+
+  it('plays a clip whose own words carry no price and no receptionist', () => {
+    // The clip is the one thing on this page that copy edits cannot reach, so
+    // its transcript is checked like copy. These strings are regenerated
+    // verbatim from the .vtt files, so this is really a test of the recording.
+    for (const [lang, cues] of [['en', TRANSCRIPTS.missedCallRescueEn], ['es', TRANSCRIPTS.missedCallRescueEs]] as const) {
+      const all = cues.join(' ');
+      expect(all, `${lang} dollar`).not.toContain('$');
+      for (const figure of RETIRED_FIGURES) expect(all, `${lang} ${figure}`).not.toContain(figure);
+      expect(receptionistClaims(all), lang).toEqual([]);
+      expect(all, `${lang} 14 days`).not.toMatch(/14 d(?:ays|ías)/i);
+      expect(all, `${lang} phone`).not.toMatch(/904/);
+      // And it says the one thing people most often get wrong about it.
+      expect(all, lang).toMatch(lang === 'en' ? /never rings anyone/i : /nunca llama a nadie/i);
+    }
   });
 
   it('describes every inclusion in both languages, and differently', () => {

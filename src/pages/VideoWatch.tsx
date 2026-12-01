@@ -31,7 +31,7 @@ export default function VideoWatch() {
   const page = watchPageFor(slug);
   const file = page && watchVideo(page, lang);
 
-  // Four of the six clips are English recordings with no Spanish version, so
+  // Three of the five clips are English recordings with no Spanish version, so
   // their /es/ URL is not a page. Rather than show Spanish copy wrapped around
   // an English video, it is the site's own not-found page — which is what the
   // sitemap, the hreflang tags and the pre-render already say (SiteRoute.langs).
@@ -82,19 +82,32 @@ export default function VideoWatch() {
       <h1 className="text-3xl md:text-4xl font-black text-white tracking-tight leading-tight mt-10">{copy.heading}</h1>
       <p className="text-slate-300 text-lg leading-relaxed mt-5 max-w-3xl">{copy.intro}</p>
 
+      {/* The second button is the page's ask, and it depends on whether the
+          thing in the clip can be bought. The three done-for-you builds open
+          the calendar; the two Rescue apps send the visitor to the launch form
+          on their own page, because there is no call to book about an app that
+          is not for sale (WatchPage.cta in src/config/watchPages.ts). */}
       <div className="flex flex-wrap items-start gap-3 mt-8">
         <Link to={lp(page.offer)} className={primaryButtonClass}>{copy.cta}</Link>
         <span className="inline-flex flex-col items-start gap-1">
-          <a
-            href={bookingUrl('video', page.slug, 'website', page.campaign)}
-            target="_blank"
-            rel="noopener"
-            data-book-call={page.slug}
-            className={secondaryButtonClass}
-          >
-            {t.bookCta}
-          </a>
-          <small className="text-[11px] leading-4 text-slate-400 max-w-[18rem]">{t.bookNote}</small>
+          {page.cta === 'notify' ? (
+            <Link to={`${lp(page.offer)}#get-notified`} className={secondaryButtonClass}>
+              {t.notifyCta}
+            </Link>
+          ) : (
+            <a
+              href={bookingUrl('video', page.slug, 'website', page.campaign)}
+              target="_blank"
+              rel="noopener"
+              data-book-call={page.slug}
+              className={secondaryButtonClass}
+            >
+              {t.bookCta}
+            </a>
+          )}
+          <small className="text-[11px] leading-4 text-slate-400 max-w-[18rem]">
+            {page.cta === 'notify' ? t.notifyNote : t.bookNote}
+          </small>
         </span>
       </div>
 

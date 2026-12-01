@@ -79,13 +79,11 @@ const en = {
   /** The page's one call to action until the app opens. */
   ctaNotify: 'Get notified at launch',
 
-  // Alt text for the still in the hero. It describes the picture, which is a
-  // frame from the clip that cannot play here: a phone ringing on a truck
-  // dashboard at dusk, with the product name and the line under it. Both
-  // languages have their own frame, with their own words burnt in, so the alt
-  // quotes the words each one actually shows.
-  poster: {
-    alt: 'A phone ringing in a dashboard mount in a work truck at sunset, captioned "Missed-Call Rescue — every missed call, texted back"',
+  // The hero clip (RESCUE_VIDEO in src/config/videos.ts). The length in the
+  // caption is the row's own `seconds`, so it cannot drift from the file.
+  video: {
+    label: 'Missed-Call Rescue intro: how a missed call gets an instant text back',
+    caption: '46-second intro: one missed call, from the ring to the text in their hand.',
   },
 
   problem: {
@@ -262,8 +260,9 @@ const es: typeof en = {
 
   ctaNotify: 'Avíseme cuando salga',
 
-  poster: {
-    alt: 'Un teléfono sonando en un soporte en el tablero de una camioneta de trabajo al atardecer, con el texto "Missed-Call Rescue — cada llamada perdida, contestada por texto"',
+  video: {
+    label: 'Presentación de Missed-Call Rescue: cómo una llamada perdida recibe un mensaje de texto al instante',
+    caption: 'Presentación de 63 segundos: una llamada perdida, desde que suena hasta el mensaje en su celular.',
   },
 
   problem: {

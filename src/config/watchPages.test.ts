@@ -20,14 +20,16 @@ const LANGS = ['en', 'es'] as const;
 const MAX_TITLE = 65;
 
 describe('video watch pages', () => {
-  // Three, not six. The two vertical reels came off the site on 2026-11-30
-  // (burnt-in end cards stating the retired $397 install and the retired $697
-  // bundle), and the Missed-Call Rescue demo on 2026-12-01 (its narration
-  // states "$497 to set up, $149 a month" and calls the product an AI
-  // receptionist). None of the three could be fixed by editing copy around
-  // them, and a transcript is verbatim from the captions by rule.
-  it('covers the three clips, each at its own URL', () => {
+  // Five. The two Rescue clips came back on 2026-12-01, re-cut: the old ones
+  // stated retired prices in the picture and in the narration, so both had to
+  // be remade rather than relabelled. The two 2026-11-30 reels are still gone
+  // for good -- DM Rescue's replacement is a different clip under a different
+  // name, and the Rescue Bundle one has no replacement because there is no
+  // bundle.
+  it('covers the five clips, each at its own URL', () => {
     expect(WATCH_PAGES.map(p => p.slug)).toEqual([
+      'missed-call-rescue-demo',
+      'dm-rescue-demo',
       'meal-prep-ordering-tour',
       'lawn-care-site-tour',
       'pest-control-site-tour',
@@ -101,9 +103,11 @@ describe('video watch pages', () => {
       expect(watchVideo(page, 'en'), page.slug).toBeTruthy();
       if (!page.video.es) expect(watchVideo(page, 'es'), page.slug).toBeUndefined();
     }
-    // Two of the three are English recordings; one has a Spanish one.
+    // Three of the five are English recordings; two have Spanish ones. The DM
+    // Rescue reel is English-only for a harder reason than the two tours: its
+    // words are burnt into the frames, so there is no track to swap.
     expect(WATCH_PAGES.filter(p => p.video.es).map(p => p.slug))
-      .toEqual(['meal-prep-ordering-tour']);
+      .toEqual(['missed-call-rescue-demo', 'meal-prep-ordering-tour']);
   });
 
   it('has copy, a transcript and a call to action for every page it builds', () => {
@@ -141,9 +145,26 @@ describe('video watch pages', () => {
         expect(/<video:duration>(\d+)<\/video:duration>/.test(block), loc).toBe(true);
       }
     }
-    // Three English watch pages plus the one with a Spanish recording.
-    expect(withVideo).toBe(4);
+    // Five English watch pages plus the two with a Spanish recording.
+    expect(withVideo).toBe(7);
     expect(xml).toContain('xmlns:video="http://www.google.com/schemas/sitemap-video/1.1"');
+  });
+
+  it('asks for the waitlist, not a call, on the two Rescue clips', () => {
+    // Neither app is for sale, so there is nothing to book a call about. The
+    // three done-for-you builds keep the calendar.
+    const cta = Object.fromEntries(WATCH_PAGES.map(p => [p.slug, p.cta ?? 'book']));
+    expect(cta).toEqual({
+      'missed-call-rescue-demo': 'notify',
+      'dm-rescue-demo': 'notify',
+      'meal-prep-ordering-tour': 'book',
+      'lawn-care-site-tour': 'book',
+      'pest-control-site-tour': 'book',
+    });
+    // The form those two point at is on the page they send people to.
+    for (const page of WATCH_PAGES.filter(p => p.cta === 'notify')) {
+      expect(['/missed-call-rescue', '/dm-rescue'], page.slug).toContain(page.offer);
+    }
   });
 
   it('points og:video at the file this language actually plays', () => {

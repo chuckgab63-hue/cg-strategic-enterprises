@@ -15,14 +15,24 @@
 // rest of that page's copy.
 
 export const TRANSCRIPTS = {
-  // The two Missed-Call Rescue transcripts were removed on 2026-12-01 with
-  // the watch page they fed. Their own words are why: "an AI receptionist
-  // answers for you", "we set it up, test it with you, and it's live in 14
-  // days", "$497 to set up, $149 a month", and a line sending listeners to
-  // Alex's phone number. All four are retired claims about a product that is
-  // now a self-serve, text-only app. Transcripts are verbatim from the .vtt by
-  // rule, so these could not be edited to match — the clip has to be recut,
-  // and that is in hand elsewhere. The .vtt files are still in public/videos.
+  /** 6 cues, verbatim from missed-call-rescue-hero.en.vtt */
+  missedCallRescueEn: [
+    "You're on a job. Under a sink, up on a roof, behind a mower. The phone rings, and that customer calls the next company on the list.",
+    "Missed-Call Rescue fixes that. When you can't pick up, the caller gets an instant text back from your business, in your own words.",
+    "Then it texts you the lead: who called, what they need, and how urgent, while you're still on the job.",
+    "Every call is logged in one place, so nothing slips through the cracks.",
+    "You forward your line, write your replies, and you're live in minutes. It never rings anyone. It's text, start to finish.",
+    "Missed-Call Rescue, from CG Strategic. In development, coming soon.",
+  ],
+  /** 6 cues, verbatim from missed-call-rescue-hero-es.es.vtt */
+  missedCallRescueEs: [
+    "Usted está en un trabajo: debajo de un fregadero, en un techo, detrás de una podadora. Suena el teléfono, y ese cliente llama a la siguiente empresa de la lista.",
+    "Missed-Call Rescue resuelve eso. Cuando usted no puede contestar, quien llamó recibe al instante un mensaje de texto de su negocio, con sus propias palabras.",
+    "Luego le envía el cliente potencial por mensaje de texto: quién llamó, qué necesita y qué tan urgente es, mientras usted sigue trabajando.",
+    "Cada llamada queda registrada en un solo lugar, para que nada se le escape.",
+    "Usted desvía su línea, escribe sus respuestas y queda funcionando en minutos. Nunca llama a nadie: todo es por mensaje de texto.",
+    "Missed-Call Rescue, de CG Strategic. En desarrollo, muy pronto.",
+  ],
   /** 13 cues, verbatim from mealprep-demo-hero.en.vtt */
   mealPrepEn: [
     "Running meal prep out of your DMs? Here's what it looks like with a real ordering system.",

@@ -1,9 +1,11 @@
 import { useAfterPageLoad } from '../lib/deferred';
 import type { VideoFile } from '../config/videos';
 
-// The player for every narrated clip on the site: the meal-prep demo in the
-// hero of /meal-prep-ordering (English and Spanish), and the site-and-admin
-// tours on /pest-control and /lawn-care. Which file, which captions track and
+// The player for every clip on the site: the meal-prep demo and the
+// Missed-Call Rescue intro in their heroes (English and Spanish each), the
+// site-and-admin tours on /pest-control and /lawn-care, and the DM Rescue reel
+// on /dm-rescue -- which is the one that is 9:16 and the one with no captions
+// track, because its words are burnt into the picture. Which file, which captions track and
 // which track label all come from the one row in src/config/videos.ts that the
 // caller hands over, so a page can never end up playing one language under
 // another's captions.
@@ -71,9 +73,13 @@ export default function NarratedVideo({
           slate-800 hairline, over the dark surface. overflow-hidden is what
           makes the video's own corners follow the border's. */}
       <div className="overflow-hidden rounded-3xl border border-slate-800 bg-slate-900/60 shadow-[0_8px_30px_rgba(2,6,23,0.6)]">
-        {/* aspect-video plus the file's own width and height: the box is 16:9
-            from the first paint, before the poster or a single frame arrives,
-            so nothing shifts under it (CLS stayed 0 in every run). */}
+        {/* The aspect box plus the file's own width and height: the shape is
+            right from the first paint, before the poster or a single frame
+            arrives, so nothing shifts under it (CLS stayed 0 in every run).
+            Which box comes from the row itself rather than a prop, so a clip
+            cannot be put in the wrong one -- the DM Rescue reel is 9:16 and
+            every other clip on the site is 16:9. Both class names are written
+            out in full because Tailwind reads this file as text. */}
         <video
           controls
           playsInline
@@ -82,13 +88,16 @@ export default function NarratedVideo({
           width={video.width}
           height={video.height}
           aria-label={label}
-          className="block aspect-video h-auto w-full bg-brand-ink"
+          className={`block h-auto w-full bg-brand-ink ${video.height > video.width ? 'aspect-[9/16]' : 'aspect-video'}`}
         >
           {/* Sources before tracks: the parser expects them in that order. */}
           <source src={video.mp4} type="video/mp4" />
           {/* srclang is the clip's own narration language: there is no second
-              track to choose between. */}
-          <track kind="captions" srcLang={video.lang} label={video.captionsLabel} src={video.captions} default />
+              track to choose between. A clip whose words are burnt into the
+              picture has no track at all, and gets none here. */}
+          {video.captions && (
+            <track kind="captions" srcLang={video.lang} label={video.captionsLabel} src={video.captions} default />
+          )}
         </video>
       </div>
       {caption && <figcaption className="mt-3 text-sm leading-relaxed text-slate-400">{caption}</figcaption>}

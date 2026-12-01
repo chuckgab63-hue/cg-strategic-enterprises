@@ -287,25 +287,31 @@ export const SITE_ROUTES: SiteRoute[] = [
         description: 'Cada llamada que no alcanza le manda un mensaje de texto a esa persona desde su número, le avisa a usted y guarda la conversación en un solo panel. Aplicación de autoservicio con 7 días de prueba gratis, en desarrollo.',
       },
     },
-    // NO og BLOCK, ON PURPOSE, AND THIS IS TEMPORARY.
+    // A card per language, which this page did not have before. It used to
+    // borrow the English one on /es with a Spanish `alt`, and an alt is read
+    // by a screen reader, not by anyone scrolling a feed.
     //
-    // public/og/missed-call-rescue.jpg has "$497 setup" and "$149/mo" and the
-    // words "AI receptionist" painted into the picture. Every one of those is
-    // retired, and a card is the one piece of a page that gets reposted on its
-    // own, with no copy around it to correct it — so sharing this page with
-    // that card attached would state the old offer to people who never see the
-    // page. An og:image is also a single URL with no fallback, so there is no
-    // way to show a corrected version to some crawlers and not others.
-    //
-    // Dropping the block means this page has no social card at all for now,
-    // which is worse-looking and honest, rather than better-looking and false.
-    // The JPEG is left in public/ untouched: the session that owns the media is
-    // cutting a replacement, and nothing else on the site references it.
-    //
-    // WHEN THE NEW CARD LANDS: put the block back here — image, width 1200,
-    // height 630, type 'website', and an `alt` per language describing what the
-    // new card actually shows. src/i18n/i18n.test.ts checks the shape of any og
-    // block it finds, so a wrong one fails rather than ships.
+    // Both are drawn from design/og/missed-call-rescue{,-es}.html with
+    // `node scripts/og-card.mjs <name>`, not cropped from the artwork master
+    // the way the old one was. The old card had "AI receptionist answers the
+    // calls you miss", "Live in 14 days", "$497 setup + $149/mo" and the
+    // phone number burnt into it; all four are retired, and a card is the one
+    // part of a page that gets reposted with no copy around it to correct it.
+    // Type on a flat ground is also a one-line edit next time, which the
+    // master was not.
+    og: {
+      image: {
+        en: '/og/missed-call-rescue.jpg',
+        es: '/og/missed-call-rescue-es.jpg',
+      },
+      width: 1200,
+      height: 630,
+      type: 'website',
+      alt: {
+        en: 'Missed-Call Rescue: "Never lose another job to voicemail", an instant text back when you cannot pick up, a text to you with who called and why, in development with a 7-day free trial',
+        es: 'Missed-Call Rescue: "Que ningún trabajo se le vaya al buzón de voz", un mensaje de texto al instante cuando no puede contestar, un aviso para usted con quién llamó y por qué, en desarrollo con 7 días de prueba gratis',
+      },
+    },
     lastmod: '2026-12-01',
   },
   {
@@ -549,23 +555,87 @@ export const SITE_ROUTES: SiteRoute[] = [
     path: '/videos',
     meta: {
       en: {
-        title: `Demo Videos: Ordering & Website Tours | ${SHORT_NAME}`,
-        description: 'Watch the demos: a full tour of online ordering for meal prep, and narrated walkthroughs of the websites and admin areas we build.',
+        title: `Demo Videos: Rescue Apps, Ordering & Websites | ${SHORT_NAME}`,
+        description: 'Watch the demos: a missed call texting the caller back, Instagram DMs answered in seconds, a full tour of online ordering for meal prep, and the websites and admin areas we build.',
       },
       es: {
-        title: `Videos: pedidos en línea y sitios web | ${SHORT_NAME}`,
-        description: 'Vea las demostraciones: un recorrido completo por los pedidos en línea para comidas preparadas y recorridos narrados por los sitios que construimos.',
+        title: `Videos: aplicaciones Rescue, pedidos y sitios | ${SHORT_NAME}`,
+        description: 'Vea las demostraciones: una llamada perdida que recibe un mensaje de texto, mensajes de Instagram contestados en segundos, los pedidos en línea para comidas preparadas y los sitios que construimos.',
       },
     },
     lastmod: '2026-11-23',
   },
-  // /videos/missed-call-rescue-demo is gone (2026-12-01). The clip it was
-  // about narrates the retired $497 offer and calls the product an AI
-  // receptionist, so it came off the site with the offer; the path 301s to
-  // /missed-call-rescue in vercel.json. A replacement clip is coming from the
-  // session that owns the media — when it lands, this entry comes back, along
-  // with the row in src/config/watchPages.ts and the copy in
-  // src/i18n/videoPages.ts.
+  {
+    // Re-cut on 2026-12-01 with the product. Neither the title nor the
+    // description may say "receptionist" or name a price: the clip is about a
+    // text-back app that never answers a call.
+    path: '/videos/missed-call-rescue-demo',
+    meta: {
+      en: {
+        title: `Missed-Call Rescue Demo: Instant Text Back | ${SHORT_NAME}`,
+        description: 'Watch one missed call get an instant text back from the business, and the lead texted to the owner while they are still on the job. A 46-second demo, with captions.',
+      },
+      es: {
+        title: `Demo de Missed-Call Rescue: mensaje al instante | ${SHORT_NAME}`,
+        description: 'Vea una llamada perdida recibir al instante un mensaje de texto del negocio, y al dueño recibir el cliente potencial mientras sigue trabajando. Demostración de 63 segundos, con subtítulos.',
+      },
+    },
+    og: {
+      image: {
+        en: '/og/missed-call-rescue.jpg',
+        es: '/og/missed-call-rescue-es.jpg',
+      },
+      width: 1200,
+      height: 630,
+      type: 'video.other',
+      alt: {
+        en: 'Missed-Call Rescue demo video: a missed call getting an instant text back',
+        es: 'Video de Missed-Call Rescue: una llamada perdida que recibe un mensaje de texto al instante',
+      },
+      video: {
+        path: { en: '/videos/missed-call-rescue-hero.mp4', es: '/videos/missed-call-rescue-hero-es.mp4' },
+        type: 'video/mp4',
+        width: 1280,
+        height: 720,
+      },
+    },
+    lastmod: '2026-12-01',
+  },
+  {
+    // English only. The reel's words are burnt into the frames, so there is no
+    // Spanish cut and no track to swap, and SiteRoute.langs keeps /es out of
+    // the sitemap and the hreflang tags rather than wrapping Spanish copy
+    // around an English picture.
+    path: '/videos/dm-rescue-demo',
+    langs: ['en'],
+    meta: {
+      en: {
+        title: `DM Rescue Reel: Instagram DMs Answered | ${SHORT_NAME}`,
+        description: 'A 26-second reel: a missed Instagram DM gets an instant reply with your prices and a booking link, and you get a text with every new lead. On-screen text, with the words written out.',
+      },
+      es: {
+        title: `Reel de Rescate de Mensajes: Instagram | ${SHORT_NAME}`,
+        description: 'Un reel de 26 segundos: un mensaje directo de Instagram recibe una respuesta al instante con sus precios y un enlace para agendar, y a usted le llega un aviso con cada cliente potencial.',
+      },
+    },
+    og: {
+      image: '/og/dm-rescue.jpg',
+      width: 1200,
+      height: 630,
+      type: 'video.other',
+      alt: {
+        en: 'DM Rescue reel: an Instagram DM answered in seconds, with prices and a booking link',
+        es: 'Reel de Rescate de Mensajes: un mensaje de Instagram contestado en segundos',
+      },
+      video: {
+        path: '/videos/dm-rescue-ad.mp4',
+        type: 'video/mp4',
+        width: 1080,
+        height: 1920,
+      },
+    },
+    lastmod: '2026-12-01',
+  },
   {
     path: '/videos/meal-prep-ordering-tour',
     meta: {

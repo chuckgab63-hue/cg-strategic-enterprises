@@ -81,6 +81,16 @@ const en = {
   title: 'Stop losing customers in your DMs.',
   intro: `People ask for prices, menus and quotes in your Instagram DMs and under your posts. If nobody answers fast, they message the next business. DM Rescue is becoming a self-serve app: you connect your own Instagram professional account, write your replies in a few minutes, and the first ${OFFER.trialDays} days are free. Launching soon.`,
 
+  // The reel in the hero (DM_RESCUE_AD in src/config/videos.ts). English only:
+  // its words are burnt into the frames, so /es gets the Spanish end card as a
+  // still and the two `still` lines below instead of the two above them.
+  reel: {
+    label: 'DM Rescue reel: a missed Instagram DM answered in seconds, with prices and a booking link',
+    caption: '26 seconds, on-screen text. The words are on the watch page.',
+    stillAlt: 'The end of the DM Rescue reel: the CG Strategic lion, "DM Rescue by CG Strategic", and "Muy pronto. Avísenme cuando esté disponible"',
+    stillCaption: 'The reel is narrated on screen in English. The words are on its page, in English.',
+  },
+
   ctaDemo: `Try it now: DM us ${DEMO_KEYWORD}`,
   /** The page's one call to action until the app opens. */
   ctaNotify: 'Get notified at launch',
@@ -253,6 +263,13 @@ const es: typeof en = {
   tagline: 'Cada mensaje directo nuevo de Instagram recibe respuesta en segundos, incluso cuando usted está en un trabajo.',
   title: 'Deje de perder clientes en sus mensajes.',
   intro: `La gente le pregunta precios, menús y cotizaciones por mensaje directo de Instagram y en los comentarios de sus publicaciones. Si nadie contesta rápido, le escriben al siguiente negocio. Rescate de Mensajes se está convirtiendo en una aplicación de autoservicio: usted conecta su propia cuenta profesional de Instagram, escribe sus respuestas en unos minutos y los primeros ${OFFER.trialDays} días son gratis. Muy pronto.`,
+
+  reel: {
+    label: 'Reel de Rescate de Mensajes: un mensaje directo de Instagram contestado en segundos, con precios y un enlace para agendar',
+    caption: '26 segundos, con texto en pantalla.',
+    stillAlt: 'El final del reel de DM Rescue: el león de CG Strategic, "DM Rescue by CG Strategic" y "Muy pronto. Avísenme cuando esté disponible"',
+    stillCaption: 'El reel lleva el texto en pantalla en inglés, así que aquí mostramos su última imagen. Las palabras están en su página, en inglés.',
+  },
 
   ctaDemo: `Pruébelo ahora: escríbanos ${DEMO_KEYWORD}`,
   ctaNotify: 'Avíseme cuando salga',

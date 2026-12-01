@@ -42,6 +42,8 @@ export const PAGE_FILES: [path: string, file: string][] = [
   ['/demo-guide', 'DemoGuide'],
   ['/search-ai-visibility', 'SearchAiVisibility'],
   ['/videos', 'Videos'],
+  ['/videos/missed-call-rescue-demo', 'VideoWatch'],
+  ['/videos/dm-rescue-demo', 'VideoWatch'],
   ['/videos/meal-prep-ordering-tour', 'VideoWatch'],
   ['/videos/lawn-care-site-tour', 'VideoWatch'],
   ['/videos/pest-control-site-tour', 'VideoWatch'],

@@ -1,9 +1,12 @@
 import { Link } from 'react-router-dom';
 import ContactForm from '../components/ContactForm';
+import NarratedVideo from '../components/NarratedVideo';
+import WatchDemoLink from '../components/WatchDemoLink';
 import {
   PriceTiles, ServiceClosing, ServiceFaq, ServiceHero, ServicePage, ServiceSection, StepList,
   primaryButtonClass, secondaryButtonClass,
 } from '../components/ServicePage';
+import { RESCUE_VIDEO, RESCUE_VIDEO_ANCHOR, videoJsonLdText } from '../config/videos';
 import { DM_RESCUE_PATH, MISSED_CALL_RESCUE as OFFER } from '../config/offers';
 import { ORGANIZATION_ID, SITE_URL } from '../config/site';
 import { breadcrumbJsonLdText } from '../i18n/breadcrumbs';
@@ -30,11 +33,10 @@ import missedCallRescue, {
 //     MISSED_CALL_RESCUE_WAITLIST_SOURCE. No calendar link, and no phone
 //     button — the (904) number reaches Alex, our AI receptionist, which is
 //     not this app. The site header still shows it as the company line.
-//   * No player. The hero clip narrates the retired $497 offer and calls the
-//     product an AI receptionist, so the page shows the clip's own poster
-//     frame as a still instead. See the note at the still itself.
-//   * No "watch the demo" link, for the same reason: the watch page that clip
-//     was the subject of came off the site with it.
+//   * The hero clip is the re-cut one (2026-12-01). The clip that ran here
+//     before narrated the retired offer in its own words and called the
+//     product an AI receptionist; between those two dates the page showed the
+//     clip's poster frame as a still instead. See RESCUE_VIDEO.
 
 /** The id on the launch-notification section, so the buttons can reach it. */
 const NOTIFY_ANCHOR = 'get-notified';
@@ -60,42 +62,6 @@ function serviceJsonLd(lang: Lang, t: typeof missedCallRescue.en): string {
     ],
     audience: { '@type': 'BusinessAudience', name: t.schema.audience },
   }).replace(/</g, '\\u003c');
-}
-
-/**
- * The poster frame of the old hero clip, shown as a plain picture.
- *
- * INTERIM. The clip itself (RESCUE_VIDEO in src/config/videos.ts) cannot play
- * here: its narration and its end card state the retired $497 setup and $149 a
- * month, and it describes the product as an AI receptionist answering calls
- * out loud, which this app never does. So the page shows frame one and no
- * player: no <video>, no captions track, no VideoObject, and nothing in the
- * video sitemap. A REPLACEMENT CLIP IS COMING from the session that owns the
- * media; when it lands, put NarratedVideo back in the hero, re-add the
- * VideoObject script and restore the watch page (src/config/watchPages.ts).
- *
- * Each language gets its own poster, never the other's: the Spanish page must
- * not show an English frame any more than it would play English narration.
- */
-const POSTER: Record<Lang, string> = {
-  en: '/videos/missed-call-rescue-hero-poster.webp',
-  es: '/videos/missed-call-rescue-hero-es-poster.webp',
-};
-
-function PosterStill({ lang, alt }: { lang: Lang; alt: string }) {
-  return (
-    <figure className="rounded-3xl overflow-hidden border border-slate-800 bg-slate-950">
-      <img
-        src={POSTER[lang]}
-        alt={alt}
-        width={1280}
-        height={720}
-        loading="lazy"
-        decoding="async"
-        className="w-full h-auto block"
-      />
-    </figure>
-  );
 }
 
 export default function MissedCallRescue() {
@@ -138,7 +104,7 @@ export default function MissedCallRescue() {
         eyebrow={t.eyebrow}
         title={t.title}
         intro={t.intro}
-        media={<PosterStill lang={lang} alt={t.poster.alt} />}
+        media={<NarratedVideo video={RESCUE_VIDEO[lang]} anchor={RESCUE_VIDEO_ANCHOR} label={t.video.label} caption={t.video.caption} />}
       >
         {/* What is true today, where the two prices used to be: the trial, who
             does the setup, and the one thing people most often get wrong about
@@ -152,6 +118,11 @@ export default function MissedCallRescue() {
         />
         <div className="mt-6">{notifyButton()}</div>
       </ServiceHero>
+
+      {/* Each page claims the one clip it plays. */}
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: videoJsonLdText(RESCUE_VIDEO[lang]) }} />
+
+      <WatchDemoLink slug="missed-call-rescue-demo" />
 
       {/* One line to the other app in the suite: this one watches the phone,
           that one watches the DMs, and plenty of these businesses need both. */}

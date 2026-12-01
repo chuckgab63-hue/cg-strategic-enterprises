@@ -76,23 +76,8 @@
       "statusCode": 301
     },
     {
-      "source": "/videos/dm-rescue-demo",
-      "destination": "/dm-rescue",
-      "statusCode": 301
-    },
-    {
       "source": "/es/videos/dm-rescue-demo",
       "destination": "/es/dm-rescue",
-      "statusCode": 301
-    },
-    {
-      "source": "/videos/missed-call-rescue-demo",
-      "destination": "/missed-call-rescue",
-      "statusCode": 301
-    },
-    {
-      "source": "/es/videos/missed-call-rescue-demo",
-      "destination": "/es/missed-call-rescue",
       "statusCode": 301
     }
   ],
@@ -100,6 +85,14 @@
     {
       "source": "/videos",
       "destination": "/videos/index.html"
+    },
+    {
+      "source": "/videos/missed-call-rescue-demo",
+      "destination": "/videos/missed-call-rescue-demo/index.html"
+    },
+    {
+      "source": "/videos/dm-rescue-demo",
+      "destination": "/videos/dm-rescue-demo/index.html"
     },
     {
       "source": "/videos/meal-prep-ordering-tour",
@@ -116,6 +109,10 @@
     {
       "source": "/es/videos",
       "destination": "/es/videos/index.html"
+    },
+    {
+      "source": "/es/videos/missed-call-rescue-demo",
+      "destination": "/es/videos/missed-call-rescue-demo/index.html"
     },
     {
       "source": "/es/videos/meal-prep-ordering-tour",

@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<title>Tarjeta social de Missed-Call Rescue</title>
+<!--
+  The source of public/og/missed-call-rescue-es.jpg, the 1200x630 link-preview
+  card for /es/missed-call-rescue. design/og/missed-call-rescue.html is the
+  English one beside it, and this file is a translation of it, nothing more --
+  same layout, same furniture, same rules. Edit one and edit the other.
+
+  It exists because the English card has five lines of English type on it, and
+  /es/missed-call-rescue used to borrow it with a Spanish alt attribute. An
+  alt is read by a screen reader; it is not read by anyone scrolling a feed.
+
+  Render both with:
+    node scripts/og-card.mjs missed-call-rescue
+    node scripts/og-card.mjs missed-call-rescue-es
+
+  WHY THIS IS A PAGE NOW. The card used to be cropped from the artwork master
+  in design/og/missed-call-rescue-src.jpg, so changing a word in it meant
+  redrawing the master. On 2026-12-01 every word on it needed changing at once
+  -- it read "AI receptionist answers the calls you miss", "Live in 14 days",
+  "$497 setup + $149/mo" and the phone number -- and all four are retired. It
+  is type on a flat ground, exactly like the DM Rescue card, so it is drawn the
+  same way: here, in text, where the next change is a one-line edit. The master
+  stays in design/og for reference.
+
+  Same furniture as design/og/dm-rescue.html: near-black ground with a faint
+  warm glow top right, the headline in white, three bullets with orange dots,
+  an orange pill with the status beside the ask, and the wordmark line along
+  the bottom.
+
+  NO PRICE, NO TIMELINE, NO PHONE NUMBER, AND NO "RECEPTIONIST". The app is
+  text-back and is not for sale; the AI receptionist is Alex, a different
+  product on /answering-service. src/config/offers.test.ts holds the page to
+  the same rules, but nothing can test a JPEG, so it is written here instead.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;800&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --ink: #050812;
+    --orange: #FF5F1F;
+    --brand-ink: #020617;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1200px; height: 630px; }
+  body {
+    font-family: Montserrat, system-ui, sans-serif;
+    background: var(--ink);
+    color: #fff;
+    overflow: hidden;
+  }
+  .card {
+    position: relative;
+    width: 1200px;
+    height: 630px;
+    padding: 50px 90px 46px;
+    display: flex;
+    flex-direction: column;
+    background:
+      radial-gradient(900px 520px at 100% 0%, rgba(255, 95, 31, 0.10), transparent 62%),
+      var(--ink);
+  }
+  h1 {
+    font-weight: 800;
+    font-size: 54px;
+    line-height: 1.08;
+    letter-spacing: -0.028em;
+    max-width: 20ch;
+  }
+  ul { list-style: none; margin-top: 30px; display: flex; flex-direction: column; gap: 15px; }
+  li { display: flex; align-items: center; gap: 18px; font-size: 25px; font-weight: 600; color: #E6EAF4; }
+  li::before {
+    content: '';
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    background: var(--orange);
+    flex: none;
+  }
+  .prices { margin-top: auto; display: flex; align-items: center; gap: 36px; padding-top: 28px; }
+  .pill {
+    background: var(--orange);
+    color: var(--brand-ink);
+    font-weight: 800;
+    font-size: 36px;
+    letter-spacing: -0.01em;
+    padding: 26px 46px;
+    border-radius: 22px;
+  }
+  .price .setup { font-weight: 800; font-size: 36px; letter-spacing: -0.01em; }
+  .price .monthly { font-weight: 500; font-size: 29px; color: #9FA9BE; margin-top: 4px; }
+  .foot {
+    margin-top: 32px;
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    font-size: 25px;
+    color: #8C97AD;
+    letter-spacing: 0.01em;
+  }
+  .wordmark { font-weight: 800; color: #E6EAF4; letter-spacing: 0.02em; }
+  .dot { color: #44506A; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <h1>Que ning&uacute;n trabajo se le vaya al buz&oacute;n de voz.</h1>
+    <ul>
+      <li>Un mensaje de texto al instante cuando no puede contestar</li>
+      <li>A usted le llega un mensaje con qui&eacute;n llam&oacute; y por qu&eacute;</li>
+      <li>Usted desv&iacute;a su l&iacute;nea y escribe sus respuestas</li>
+    </ul>
+    <div class="prices">
+      <span class="pill">En desarrollo</span>
+      <span class="price">
+        <div class="setup">Av&iacute;seme cuando salga</div>
+        <div class="monthly">7 d&iacute;as de prueba gratis</div>
+      </span>
+    </div>
+    <div class="foot">
+      <span class="wordmark">CG STRATEGIC</span>
+      <span class="dot">&middot;</span>
+      <span>cgstrategic.dev/es/missed-call-rescue</span>
+    </div>
+  </div>
+</body>
+</html>
