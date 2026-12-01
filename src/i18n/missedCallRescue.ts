@@ -79,6 +79,15 @@ const en = {
   /** The page's one call to action until the app opens. */
   ctaNotify: 'Get notified at launch',
 
+  // Alt text for the still in the hero. It describes the picture, which is a
+  // frame from the clip that cannot play here: a phone ringing on a truck
+  // dashboard at dusk, with the product name and the line under it. Both
+  // languages have their own frame, with their own words burnt in, so the alt
+  // quotes the words each one actually shows.
+  poster: {
+    alt: 'A phone ringing in a dashboard mount in a work truck at sunset, captioned "Missed-Call Rescue — every missed call, texted back"',
+  },
+
   problem: {
     title: 'What this fixes',
     cards: [
@@ -252,6 +261,10 @@ const es: typeof en = {
   intro: `Una llamada que usted no alcanza a contestar ya no termina en el buzón de voz. La persona recibe de inmediato un mensaje de texto desde su número, usted recibe un aviso, y la conversación completa lo espera en un solo lugar. Missed-Call Rescue está convirtiéndose en una aplicación de autoservicio: usted se registra, desvía su línea, escribe sus propios mensajes y los primeros ${OFFER.trialDays} días son gratis. En desarrollo.`,
 
   ctaNotify: 'Avíseme cuando salga',
+
+  poster: {
+    alt: 'Un teléfono sonando en un soporte en el tablero de una camioneta de trabajo al atardecer, con el texto "Missed-Call Rescue — cada llamada perdida, contestada por texto"',
+  },
 
   problem: {
     title: 'Qué resuelve',

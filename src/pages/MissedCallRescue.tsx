@@ -138,7 +138,7 @@ export default function MissedCallRescue() {
         eyebrow={t.eyebrow}
         title={t.title}
         intro={t.intro}
-        media={<PosterStill lang={lang} alt={t.proof.title} />}
+        media={<PosterStill lang={lang} alt={t.poster.alt} />}
       >
         {/* What is true today, where the two prices used to be: the trial, who
             does the setup, and the one thing people most often get wrong about
