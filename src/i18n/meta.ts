@@ -540,14 +540,15 @@ export const SITE_ROUTES: SiteRoute[] = [
     meta: {
       en: {
         title: `Terms of Service | ${NAME}`,
-        description: 'The terms for using cgstrategic.dev and our text message program: the services we provide, intellectual property, liability, privacy and Florida governing law.',
+        description: 'The terms for using cgstrategic.dev, our text message program and the optional Missed-Call Rescue launch deposit: services, intellectual property, liability, privacy and Florida governing law.',
       },
       es: {
         title: `Términos del servicio | ${NAME}`,
-        description: 'Los términos para usar cgstrategic.dev y nuestro programa de mensajes de texto: servicios, propiedad intelectual, responsabilidad, privacidad y ley de Florida.',
+        description: 'Los términos para usar cgstrategic.dev, nuestro programa de mensajes de texto y el depósito opcional de reserva de Missed-Call Rescue: servicios, propiedad intelectual, responsabilidad, privacidad y ley de Florida.',
       },
     },
-    lastmod: '2026-11-18',
+    // Bumped for the Launch Deposit section (2026-12-01).
+    lastmod: '2026-12-01',
   },
   {
     // The video hub. Not a watch page itself, so no og:video and no

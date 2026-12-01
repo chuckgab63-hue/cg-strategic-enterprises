@@ -4,8 +4,10 @@ import MailingAddress from '../components/MailingAddress';
 import TermsEs from '../i18n/es/TermsEs';
 import { useLang } from '../i18n/useLang';
 import {
-  BUSINESS_NAME, LEGAL_BUSINESS_NAME, EMAIL, EMAIL_HREF, PHONE_DISPLAY, PHONE_HREF, TERMS_LAST_UPDATED,
+  BUSINESS_NAME, LEGAL_BUSINESS_NAME, EMAIL, EMAIL_HREF, PHONE_DISPLAY, PHONE_HREF,
+  SMS_TERMS_LAST_UPDATED, TERMS_LAST_UPDATED,
 } from '../config/site';
+import { LAUNCH_DEPOSIT } from '../config/launchDeposit';
 
 const linkClass = 'text-brand-orange underline hover:text-white transition-colors';
 
@@ -65,7 +67,45 @@ export default function Terms() {
         </p>
       </LegalSection>
 
-      <LegalSection title="6. Governing Law">
+      <LegalSection id="launch-deposit" title="6. Launch Deposit">
+        <p>
+          Missed-Call Rescue is in development. Joining its launch list is free. Separately, and
+          only if you choose to, you may place an optional deposit of{' '}
+          {LAUNCH_DEPOSIT.display} to hold a place in the first group of customers we open the app
+          to. These terms apply to that deposit.
+        </p>
+        <ul className="list-disc pl-6 flex flex-col gap-2">
+          <li>
+            The deposit is {LAUNCH_DEPOSIT.display} and it is optional. It is not a purchase of a
+            plan, it does not start a subscription, and it is not required to join the launch list
+            or to become a customer later.
+          </li>
+          <li>
+            It is credited in full to your first invoice when you sign up for a plan at launch.
+          </li>
+          <li>
+            It is refundable in full, on request, at any time before the app opens. Reply to your
+            payment receipt or email us at{' '}
+            <a href={EMAIL_HREF} className={linkClass}>{EMAIL}</a> and we will refund it. You do not
+            have to give a reason.
+          </li>
+          <li>
+            If we do not launch Missed-Call Rescue, the deposit is refunded automatically, in full,
+            without you asking.
+          </li>
+          <li>
+            There are no other charges. We will not bill you anything further unless and until you
+            sign up for a plan at launch, at prices published before you do.
+          </li>
+          <li>
+            Holding a place is not a promise of a launch date, and no launch date has been
+            committed. Payments are processed by our payment provider; we do not store your card
+            details.
+          </li>
+        </ul>
+      </LegalSection>
+
+      <LegalSection title="7. Governing Law">
         <p>These Terms are governed by the laws of the State of Florida.</p>
       </LegalSection>
 
@@ -116,7 +156,9 @@ export default function Terms() {
           For details on how we handle your mobile number and consent, see our{' '}
           <Link to="/privacy" className={linkClass}>Privacy Policy</Link>.
         </p>
-        <p className="text-sm text-slate-400">SMS Terms last updated: {TERMS_LAST_UPDATED}</p>
+        {/* The SMS programs' own date: it does not move when another section
+            of this page changes. See SMS_TERMS_LAST_UPDATED. */}
+        <p className="text-sm text-slate-400">SMS Terms last updated: {SMS_TERMS_LAST_UPDATED}</p>
       </LegalSection>
 
       <LegalSection title="Contact Us">

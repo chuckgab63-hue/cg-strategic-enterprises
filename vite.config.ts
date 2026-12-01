@@ -79,6 +79,9 @@ function prerenderedPages(): Plugin {
         root,
         logLevel: 'warn',
         plugins: [react()],
+        // Must match the main build's list, or the pre-rendered HTML and the
+        // hydrated page disagree about the launch deposit. See below.
+        envPrefix: ['VITE_', 'NEXT_PUBLIC_'],
         build: { ssr: 'src/entry-server.tsx', outDir: ssrDir, emptyOutDir: true, copyPublicDir: false },
       })
       const { render } = await import(pathToFileURL(join(ssrDir, 'entry-server.js')).href) as { render: (path: string) => Promise<string> }
@@ -111,6 +114,14 @@ export default defineConfig({
   ],
   // Read by prerenderedPages(), then deleted so it isn't deployed.
   build: { manifest: true },
+  // NEXT_PUBLIC_ as well as VITE_, so NEXT_PUBLIC_MCR_DEPOSIT_URL (the
+  // Stripe Payment Link for the Missed-Call Rescue launch deposit) reaches the
+  // browser bundle under the name it has in Vercel. The SSR build above sets
+  // the same list: it pre-renders the HTML, and if only one of the two builds
+  // knew the variable, the pre-rendered page and the hydrated page would
+  // disagree about whether there is a deposit. Only names with one of these
+  // prefixes are inlined, so nothing else in the environment is exposed.
+  envPrefix: ['VITE_', 'NEXT_PUBLIC_'],
   test: {
     // claude-seo/ is a separate plugin repo checked out locally (gitignored).
     //

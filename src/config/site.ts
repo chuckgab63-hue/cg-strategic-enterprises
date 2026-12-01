@@ -47,7 +47,19 @@ export const MAILING_ADDRESS_LINES = [
 // reviewers read the Terms and SMS Terms, so their date shouldn't move when
 // only the Privacy Policy does.
 export const PRIVACY_LAST_UPDATED = 'October 23, 2026';
-export const TERMS_LAST_UPDATED = 'October 2, 2026';
+// Bumped 2026-12-01 for the Launch Deposit section (the optional $19 hold on a
+// place in the first Missed-Call Rescue launch group).
+export const TERMS_LAST_UPDATED = 'December 1, 2026';
+/**
+ * The SMS Terms' own date, inside the Terms page.
+ *
+ * Separate from the date above for the reason the note there gives: carrier
+ * (A2P) reviewers read the SMS programs, and that wording has not changed
+ * since they last read it. Moving its date because a different section of the
+ * same page changed would say it had. Bump this one only when the SMS
+ * programs, the opt-in wording or the consent text change.
+ */
+export const SMS_TERMS_LAST_UPDATED = 'October 2, 2026';
 
 // A2P 10DLC opt-in language. Carrier reviewers check this against the live
 // site word for word, and the exact text is sent with every contact-form

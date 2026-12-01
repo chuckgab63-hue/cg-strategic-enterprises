@@ -25,6 +25,16 @@
 //   * One way to reach us: the launch form below, tagged with
 //      MISSED_CALL_RESCUE_WAITLIST_SOURCE. No calendar link, no phone number.
 //
+// ADDED 2026-12-01, same day: the optional launch deposit (`deposit` below,
+// and src/config/launchDeposit.ts). It is the one figure either Rescue page
+// may print, and it is not a plan price — it is a refundable hold on a place
+// in the first launch group, $19, credited to the first bill. Everything in
+// that block is a SECOND version of copy that already exists free of it:
+// `deposit.notifyBody` for `notify.body`, `deposit.closingBody` for
+// `closing.body`, `deposit.faq` appended to `faq`. The page picks between them
+// on whether a Payment Link is configured, so a build with no link set says
+// nothing about a deposit nobody can pay. Both versions are tested.
+//
 // Honesty rules for this page: no results, no testimonials, no call volumes
 // and no "studies show" figures. Carrier texting registration (A2P 10DLC) is
 // the one promise with a date nobody here controls, and on a text-only app it
@@ -41,6 +51,7 @@
 
 import { MISSED_CALL_RESCUE as OFFER } from '../config/offers.ts';
 import type { InclusionKey } from '../config/offers.ts';
+import { LAUNCH_DEPOSIT } from '../config/launchDeposit.ts';
 import type { ContactFormCopy } from '../components/ContactForm';
 import type { FaqItem } from './faq.ts';
 import { RESCUE_MODEL } from './rescueModel.ts';
@@ -172,9 +183,47 @@ const en = {
       messagePlaceholder: 'How many calls do you reckon you miss in a week?',
       submitLabel: 'Get notified at launch',
       submittingLabel: 'Adding you…',
-      successTitle: "You're on the list",
+      successTitle: "You're on the list.",
       successMessage: 'We will email you the day Missed-Call Rescue opens.',
     } as ContactFormCopy,
+  },
+
+  /**
+   * The optional launch deposit. Shown only where a Payment Link is
+   * configured; src/config/launchDeposit.ts says why, and holds the figure
+   * that every sentence here takes from it.
+   *
+   * The offer appears after the free signup has gone through, never before:
+   * nothing on this page asks for money until the visitor is already on the
+   * list and has been told so.
+   */
+  deposit: {
+    /** The one sentence that replaces "Nothing to buy today." wherever it appeared. */
+    optional: `Joining the list is free. If you want a guaranteed spot in the first group, there's an optional ${LAUNCH_DEPOSIT.display} deposit, fully refundable and credited to your first bill.`,
+    /** Shown in the form's success panel, under "You're on the list." */
+    offer: `Want a guaranteed spot in the first group? Hold it with a ${LAUNCH_DEPOSIT.display} deposit. It comes off your first bill at launch, and it's fully refundable any time before then.`,
+    button: `Hold my spot for ${LAUNCH_DEPOSIT.display}`,
+    /** Turning the deposit down goes back to the plain confirmation, not to the form. */
+    decline: 'No thanks, just tell me when it launches',
+    /**
+     * The banner on ?spot=held, where Stripe's after-payment redirect lands.
+     * A display flag only — see SPOT_PARAM. "Reply to your receipt" is the
+     * refund route because Stripe emails the receipt from our address.
+     */
+    held: {
+      title: 'Your spot is held.',
+      body: "We'll email you the day Missed-Call Rescue opens. Need a refund? Just reply to your receipt.",
+    },
+    /** Appended to the FAQ, and so to the page's FAQPage structured data. */
+    faq: {
+      id: 'pay-to-join',
+      question: 'Do I have to pay anything to join?',
+      answer: `No. The list is free. The ${LAUNCH_DEPOSIT.display} deposit is optional. It holds a spot in the first launch group, comes off your first bill, and is refunded in full if you ask before launch or if we don't launch.`,
+    } as FaqItem,
+    /** `notify.body` with the deposit named instead of "Nothing to buy today." */
+    notifyBody: `Leave your name and email and we will send one message the day Missed-Call Rescue opens. Joining the list is free. If you want a guaranteed spot in the first group, there's an optional ${LAUNCH_DEPOSIT.display} deposit, fully refundable and credited to your first bill.`,
+    /** `closing.body`, the same way. */
+    closingBody: `Joining the list is free. If you want a guaranteed spot in the first group, there's an optional ${LAUNCH_DEPOSIT.display} deposit, fully refundable and credited to your first bill. Leave your email and we will tell you the day it opens, with the first ${OFFER.trialDays} days free.`,
   },
 
   // One line pointing at the other app in the suite. Not a section: the
@@ -340,9 +389,31 @@ const es: typeof en = {
       messagePlaceholder: '¿Cuántas llamadas calcula que pierde en una semana?',
       submitLabel: 'Avíseme cuando salga',
       submittingLabel: 'Agregándolo…',
-      successTitle: 'Ya está en la lista',
+      successTitle: 'Ya está en la lista.',
       successMessage: 'Le escribimos el día que salga Missed-Call Rescue.',
     },
+  },
+
+  // NEEDS NATIVE REVIEW (docs/SPANISH_REVIEW.md), and more than the rest of
+  // this file: it is the only Spanish copy on the site that asks for money.
+  // "depósito" is the word used, "reembolsable" for refundable, and the offer
+  // keeps "usted" like everything else on /es.
+  deposit: {
+    optional: `Unirse a la lista es gratis. Si quiere un lugar asegurado en el primer grupo, hay un depósito opcional de ${LAUNCH_DEPOSIT.display}, totalmente reembolsable y que se le acredita a su primera factura.`,
+    offer: `¿Quiere un lugar asegurado en el primer grupo? Resérvelo con un depósito de ${LAUNCH_DEPOSIT.display}. Se le descuenta de su primera factura cuando salga la aplicación y es totalmente reembolsable en cualquier momento antes de eso.`,
+    button: `Reservar mi lugar por ${LAUNCH_DEPOSIT.display}`,
+    decline: 'No, gracias; solo avísenme cuando salga',
+    held: {
+      title: 'Su lugar está reservado.',
+      body: 'Le escribimos el día que salga Missed-Call Rescue. ¿Necesita un reembolso? Solo responda a su recibo.',
+    },
+    faq: {
+      id: 'pay-to-join',
+      question: '¿Tengo que pagar algo para unirme a la lista?',
+      answer: `No. La lista es gratis. El depósito de ${LAUNCH_DEPOSIT.display} es opcional: reserva un lugar en el primer grupo, se le descuenta de su primera factura y se le devuelve completo si usted lo pide antes del lanzamiento o si no llegamos a lanzar.`,
+    },
+    notifyBody: `Déjenos su nombre y su correo y le mandamos un solo mensaje el día que salga Missed-Call Rescue. Unirse a la lista es gratis. Si quiere un lugar asegurado en el primer grupo, hay un depósito opcional de ${LAUNCH_DEPOSIT.display}, totalmente reembolsable y que se le acredita a su primera factura.`,
+    closingBody: `Unirse a la lista es gratis. Si quiere un lugar asegurado en el primer grupo, hay un depósito opcional de ${LAUNCH_DEPOSIT.display}, totalmente reembolsable y que se le acredita a su primera factura. Déjenos su correo y le decimos el día que salga, con los primeros ${OFFER.trialDays} días gratis.`,
   },
 
   dmCrossLink: {

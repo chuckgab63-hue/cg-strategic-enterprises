@@ -20,6 +20,13 @@ import { TRANSCRIPTS } from '../i18n/videoTranscripts';
 // changing by accident; these catch one coming back. They have to be relaxed
 // deliberately, by whoever lands the real plan, rather than quietly passing
 // the day a figure reappears.
+//
+// The optional $19 launch deposit (2026-12-01) did NOT relax any of it.
+// `pageText` below is the page as it stands with no Payment Link configured,
+// which is how the site ships, and it still has to contain no "$" at all. The
+// deposit copy is a second set of strings under `deposit`, tested at the
+// bottom of this file against every rule here except the dollar sign, and in
+// src/config/launchDeposit.test.ts for the figure itself.
 
 const LANGS = ['en', 'es'] as const;
 
@@ -353,5 +360,70 @@ describe('the Missed-Call Rescue page itself', () => {
     // the English copy may point at #tour.
     expect(missedCallRescue.en.proof.link.path).toBe('/pest-control#tour');
     expect(missedCallRescue.es.proof.link.path).toBe('/pest-control');
+  });
+});
+
+describe('the optional launch deposit obeys every rule but the dollar sign', () => {
+  /** Every sentence the deposit adds to the page, in one string. */
+  function depositText(lang: (typeof LANGS)[number]): string {
+    const d = missedCallRescue[lang].deposit;
+    return [
+      d.optional, d.offer, d.button, d.decline,
+      d.held.title, d.held.body,
+      d.faq.question, d.faq.answer,
+      d.notifyBody, d.closingBody,
+    ].join(' \n ');
+  }
+
+  it('brings back none of the retired figures', () => {
+    // $19 is a refundable hold on a place in the queue. $497, $149 and the
+    // bundle's numbers were the done-for-you offer, and a deposit is not a
+    // doorway for them to come back through.
+    for (const lang of LANGS) {
+      const all = depositText(lang);
+      for (const figure of RETIRED_FIGURES) {
+        expect(all, `${lang} ${figure}`).not.toContain(figure);
+      }
+    }
+  });
+
+  it('still never says the app answers a call, or calls itself a receptionist', () => {
+    for (const lang of LANGS) {
+      expect(claimsOnly(depositText(lang)), lang).not.toMatch(VOICE_WORDS);
+      expect(receptionistClaims(depositText(lang)), lang).toEqual([]);
+    }
+  });
+
+  it('promises no date, no setup and no phone call', () => {
+    for (const lang of LANGS) {
+      const all = depositText(lang);
+      expect(all, `${lang} 14 days`).not.toMatch(/14 d(?:ays|ías)/i);
+      expect(all, `${lang} we set it up`).not.toMatch(/we set (?:it|you) up|nosotros lo (?:configuramos|instalamos)/i);
+      expect(all, `${lang} phone`).not.toMatch(/904|\(\d{3}\)/);
+      expect(all, `${lang} booking`).not.toMatch(/cal\.com|book a|agende una llamada/i);
+      // Paying does not buy a launch date, and the copy must not imply one.
+      expect(all, `${lang} launch date`).not.toMatch(/launch(?:es|ing)? (?:on|in) |sale el \d|en enero|in January/i);
+    }
+  });
+
+  it('leaves the head and the social card alone', () => {
+    // The deposit is a thing you can do once you are on the page. It is not a
+    // search result and it is not a social card: no figure belongs in either,
+    // because both outlive the offer.
+    for (const lang of LANGS) {
+      expect(headText(lang), `${lang} head`).not.toContain('$');
+      expect(findRoute(MISSED_CALL_RESCUE_PATH)!.og!.alt[lang], `${lang} alt`).not.toContain('$');
+    }
+  });
+
+  it('makes a seven-question FAQ with no repeated id', () => {
+    // What the page renders once a Payment Link is set.
+    for (const lang of LANGS) {
+      const items = [...missedCallRescue[lang].faq, missedCallRescue[lang].deposit.faq];
+      const ids = items.map(f => f.id);
+      expect(ids.length, lang).toBe(7);
+      expect(new Set(ids).size, lang).toBe(7);
+      expect(ids.at(-1), lang).toBe('pay-to-join');
+    }
   });
 });

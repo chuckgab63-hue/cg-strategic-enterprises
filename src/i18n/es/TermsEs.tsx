@@ -7,14 +7,16 @@ import { Link } from 'react-router-dom';
 import LegalPage, { LegalSection } from '../../components/LegalPage';
 import MailingAddress from '../../components/MailingAddress';
 import {
-  BUSINESS_NAME, LEGAL_BUSINESS_NAME, EMAIL, EMAIL_HREF, PHONE_DISPLAY, PHONE_HREF, TERMS_LAST_UPDATED,
+  BUSINESS_NAME, LEGAL_BUSINESS_NAME, EMAIL, EMAIL_HREF, PHONE_DISPLAY, PHONE_HREF,
+  SMS_TERMS_LAST_UPDATED, TERMS_LAST_UPDATED,
 } from '../../config/site';
+import { LAUNCH_DEPOSIT } from '../../config/launchDeposit';
 import { LOCALE } from '../lang';
 
 const linkClass = 'text-brand-orange underline hover:text-white transition-colors';
 
 export default function TermsEs() {
-  const updated = new Date(TERMS_LAST_UPDATED).toLocaleDateString(LOCALE.es, { day: 'numeric', month: 'long', year: 'numeric' });
+  const smsUpdated = new Date(SMS_TERMS_LAST_UPDATED).toLocaleDateString(LOCALE.es, { day: 'numeric', month: 'long', year: 'numeric' });
 
   return (
     <LegalPage title="Términos del servicio" lastUpdated={TERMS_LAST_UPDATED}>
@@ -69,7 +71,46 @@ export default function TermsEs() {
         </p>
       </LegalSection>
 
-      <LegalSection title="6. Ley aplicable">
+      <LegalSection id="launch-deposit" title="6. Depósito de reserva para el lanzamiento">
+        <p>
+          Missed-Call Rescue está en desarrollo. Unirse a su lista de lanzamiento es gratis. Por
+          separado, y solo si usted lo decide, puede dejar un depósito opcional de{' '}
+          {LAUNCH_DEPOSIT.display} para reservar un lugar en el primer grupo de clientes para el que
+          abramos la aplicación. Estos términos se aplican a ese depósito.
+        </p>
+        <ul className="list-disc pl-6 flex flex-col gap-2">
+          <li>
+            El depósito es de {LAUNCH_DEPOSIT.display} y es opcional. No es la compra de un plan, no
+            inicia ninguna suscripción y no hace falta para unirse a la lista de lanzamiento ni para
+            ser cliente más adelante.
+          </li>
+          <li>
+            Se le acredita por completo a su primera factura cuando usted contrate un plan en el
+            lanzamiento.
+          </li>
+          <li>
+            Es reembolsable en su totalidad, cuando usted lo pida, en cualquier momento antes de que
+            la aplicación salga. Responda al recibo de su pago o escríbanos a{' '}
+            <a href={EMAIL_HREF} className={linkClass}>{EMAIL}</a> y le devolvemos el dinero. No
+            tiene que darnos ningún motivo.
+          </li>
+          <li>
+            Si no llegamos a lanzar Missed-Call Rescue, le devolvemos el depósito completo de forma
+            automática, sin que usted tenga que pedirlo.
+          </li>
+          <li>
+            No hay ningún otro cargo. No le cobraremos nada más a menos que usted contrate un plan
+            en el lanzamiento, y a los precios que se publiquen antes de que lo haga.
+          </li>
+          <li>
+            Reservar un lugar no es una promesa de una fecha de lanzamiento, y no nos hemos
+            comprometido a ninguna. Los pagos los procesa nuestro proveedor de pagos; nosotros no
+            guardamos los datos de su tarjeta.
+          </li>
+        </ul>
+      </LegalSection>
+
+      <LegalSection title="7. Ley aplicable">
         <p>Estos Términos se rigen por las leyes del estado de Florida.</p>
       </LegalSection>
 
@@ -120,7 +161,7 @@ export default function TermsEs() {
           Para saber cómo tratamos su número de celular y su consentimiento, consulte nuestra{' '}
           <Link to="/es/privacy" className={linkClass}>Política de privacidad</Link>.
         </p>
-        <p className="text-sm text-slate-400">Última actualización de los Términos de SMS: {updated}</p>
+        <p className="text-sm text-slate-400">Última actualización de los Términos de SMS: {smsUpdated}</p>
       </LegalSection>
 
       <LegalSection title="Contáctenos">

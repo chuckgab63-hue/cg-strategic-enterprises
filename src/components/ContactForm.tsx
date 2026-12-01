@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useId, useRef } from 'react';
+import React, { useState, useEffect, useId, useRef, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { CONTACT_WEBHOOK_URL } from '../config/webhooks';
 import { EMAIL, EMAIL_HREF, PHONE_DISPLAY, PHONE_HREF } from '../config/site';
@@ -29,6 +29,17 @@ interface ContactFormProps {
    * itself). Without it, the success message stays up with a "send another" option.
    */
   onSuccess?: () => void;
+  /**
+   * Replaces `copy.successMessage` in the success panel, and takes over the
+   * actions under it (so no "send another" button: whatever this renders owns
+   * what happens next). It is handed the address that was just submitted —
+   * /missed-call-rescue uses it to pre-fill the deposit checkout, so nobody
+   * types their email twice.
+   *
+   * Rendered instead of the plain sentence, not beside it: a success panel
+   * with a second thing to do in it should read as one message.
+   */
+  successBody?: (email: string) => ReactNode;
 }
 
 const EMPTY_FORM = {
@@ -54,9 +65,15 @@ export function ConsentText({ text }: { text: string }) {
   });
 }
 
-export default function ContactForm({ source, copy, initialMessage = '', onSuccess }: ContactFormProps) {
+export default function ContactForm({ source, copy, initialMessage = '', onSuccess, successBody }: ContactFormProps) {
   const [formStatus, setFormStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
   const [formData, setFormData] = useState({ ...EMPTY_FORM, message: initialMessage });
+  /**
+   * The address that was just submitted, kept because the form clears itself
+   * on success and the success panel may still need it (successBody). Only
+   * ever read in this browser — it is not sent anywhere a second time.
+   */
+  const [sentEmail, setSentEmail] = useState('');
   const [phoneError, setPhoneError] = useState('');
   const [nameErrors, setNameErrors] = useState({ firstName: '', lastName: '' });
   const phoneRef = useRef<HTMLInputElement>(null);
@@ -134,6 +151,7 @@ export default function ContactForm({ source, copy, initialMessage = '', onSucce
       });
       if (!response.ok) throw new Error(`Webhook responded with ${response.status}`);
       setFormStatus('success');
+      setSentEmail(formData.email.trim());
       setFormData(EMPTY_FORM);
       trackEvent('contact_form_submitted', lang);
     } catch (error) {
@@ -149,8 +167,10 @@ export default function ContactForm({ source, copy, initialMessage = '', onSucce
           <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M5 13l4 4L19 7"></path></svg>
         </div>
         <h5 className="text-emerald-400 font-bold mb-2">{copy.successTitle}</h5>
-        <p className="text-slate-400 text-sm">{copy.successMessage}</p>
-        {!onSuccess && (
+        {successBody
+          ? successBody(sentEmail)
+          : <p className="text-slate-400 text-sm">{copy.successMessage}</p>}
+        {!onSuccess && !successBody && (
           <button
             type="button"
             onClick={() => setFormStatus('idle')}

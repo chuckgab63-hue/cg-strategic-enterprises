@@ -1,5 +1,6 @@
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import ContactForm from '../components/ContactForm';
+import LaunchDepositOffer from '../components/LaunchDepositOffer';
 import NarratedVideo from '../components/NarratedVideo';
 import WatchDemoLink from '../components/WatchDemoLink';
 import {
@@ -7,6 +8,7 @@ import {
   primaryButtonClass, secondaryButtonClass,
 } from '../components/ServicePage';
 import { RESCUE_VIDEO, RESCUE_VIDEO_ANCHOR, videoJsonLdText } from '../config/videos';
+import { depositLink, SPOT_HELD, SPOT_PARAM } from '../config/launchDeposit';
 import { DM_RESCUE_PATH, MISSED_CALL_RESCUE as OFFER } from '../config/offers';
 import { ORGANIZATION_ID, SITE_URL } from '../config/site';
 import { breadcrumbJsonLdText } from '../i18n/breadcrumbs';
@@ -37,6 +39,24 @@ import missedCallRescue, {
 //     before narrated the retired offer in its own words and called the
 //     product an AI receptionist; between those two dates the page showed the
 //     clip's poster frame as a still instead. See RESCUE_VIDEO.
+//
+// THE LAUNCH DEPOSIT (added 2026-12-01, src/config/launchDeposit.ts). The one
+// figure this page may print, and the only thing on it that takes money. It is
+// a $19 refundable hold on a place in the first launch group, never a plan
+// price, and it is offered only inside the form's success panel — after the
+// free signup has gone through. Three states, and all three are reachable:
+//
+//   * NO LINK CONFIGURED. `depositLink(lang)` is null, and the page is exactly
+//     what it was: the free-signup copy, six FAQ items, no button and no
+//     sentence offering a deposit nobody can pay. This is what ships until
+//     Chuck pastes the Stripe Payment Link into the environment variable.
+//   * LINK CONFIGURED. The deposit copy replaces the "nothing to buy" lines,
+//     a seventh FAQ item answers "do I have to pay anything to join?", and the
+//     success panel offers the hold with a way to decline it.
+//   * BACK FROM STRIPE on ?spot=held. A thank-you banner, which does NOT
+//     depend on the link still being set — somebody who has paid gets thanked
+//     even if the offer has since been taken down. It is a display flag and
+//     never proof of payment: anyone can type it, so it unlocks nothing.
 
 /** The id on the launch-notification section, so the buttons can reach it. */
 const NOTIFY_ANCHOR = 'get-notified';
@@ -69,6 +89,14 @@ export default function MissedCallRescue() {
   const lang = useLang();
   const lp = useLocalePath();
 
+  /** The Stripe Payment Link for this language, or null when none is set. */
+  const deposit = depositLink(lang);
+  /** Back from Stripe's after-payment redirect. See the note at the top. */
+  const spotHeld = useSearchParams()[0].get(SPOT_PARAM) === SPOT_HELD;
+
+  /** The FAQ gains the "do I have to pay anything?" question only when there is a deposit. */
+  const faqItems = deposit ? [...t.faq, t.deposit.faq] : t.faq;
+
   const crumbs = [
     { name: t.breadcrumbs.home, path: '/' },
     { name: t.breadcrumbs.here, path: MISSED_CALL_RESCUE_PATH },
@@ -99,6 +127,16 @@ export default function MissedCallRescue() {
           <li><span aria-current="page" className="text-slate-200">{t.breadcrumbs.here}</span></li>
         </ol>
       </nav>
+
+      {/* Back from the deposit checkout. Above the hero because it answers the
+          question the visitor has right now — did that go through? — and it
+          names the refund route in the same breath. */}
+      {spotHeld && (
+        <div role="status" className="mb-8 bg-emerald-500/10 border border-emerald-500/50 rounded-2xl p-5 md:p-6">
+          <p className="text-emerald-300 font-bold">{t.deposit.held.title}</p>
+          <p className="text-slate-300 leading-relaxed mt-1">{t.deposit.held.body}</p>
+        </div>
+      )}
 
       <ServiceHero
         eyebrow={t.eyebrow}
@@ -181,7 +219,7 @@ export default function MissedCallRescue() {
         <p className="text-slate-500 text-sm leading-relaxed max-w-3xl mt-6">{t.included.finePrint}</p>
       </ServiceSection>
 
-      <ServiceFaq title={t.faqTitle} items={t.faq} path={MISSED_CALL_RESCUE_PATH} />
+      <ServiceFaq title={t.faqTitle} items={faqItems} path={MISSED_CALL_RESCUE_PATH} />
 
       {/* How it will be sold, with no figure in it: the one sentence from
           src/i18n/rescueModel.ts, which /dm-rescue and /skunkworks also say. */}
@@ -227,17 +265,34 @@ export default function MissedCallRescue() {
         <h2 id={`${NOTIFY_ANCHOR}-title`} className="text-2xl md:text-3xl font-black text-white tracking-tight">
           {t.notify.title}
         </h2>
-        <p className="text-slate-300 leading-relaxed mt-3 max-w-2xl">{t.notify.body}</p>
+        <p className="text-slate-300 leading-relaxed mt-3 max-w-2xl">
+          {deposit ? t.deposit.notifyBody : t.notify.body}
+        </p>
         <div className="mt-8 max-w-xl">
           <ContactForm
             source={MISSED_CALL_RESCUE_WAITLIST_SOURCE}
             copy={t.notify.form}
             initialMessage={t.notify.initialMessage}
+            // The deposit offer, in the panel that confirms the free signup —
+            // and nowhere else on the page. Without a Payment Link this is
+            // undefined and the form keeps its plain confirmation.
+            successBody={deposit ? (email => (
+              <LaunchDepositOffer
+                email={email}
+                link={deposit}
+                copy={{
+                  offer: t.deposit.offer,
+                  button: t.deposit.button,
+                  decline: t.deposit.decline,
+                  declined: t.notify.form.successMessage,
+                }}
+              />
+            )) : undefined}
           />
         </div>
       </section>
 
-      <ServiceClosing title={t.closing.title} body={t.closing.body}>
+      <ServiceClosing title={t.closing.title} body={deposit ? t.deposit.closingBody : t.closing.body}>
         <div className="flex flex-wrap items-start gap-3">
           {notifyButton()}
         </div>
