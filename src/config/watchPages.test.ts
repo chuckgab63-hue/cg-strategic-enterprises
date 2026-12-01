@@ -20,14 +20,15 @@ const LANGS = ['en', 'es'] as const;
 const MAX_TITLE = 65;
 
 describe('video watch pages', () => {
-  it('covers the six clips, each at its own URL', () => {
+  // Four, not six: the two vertical reels came off the site on 2026-11-30.
+  // Their end cards are burnt-in text stating the retired $397 install and the
+  // retired $697 bundle, which no copy edit around them could fix.
+  it('covers the four clips, each at its own URL', () => {
     expect(WATCH_PAGES.map(p => p.slug)).toEqual([
       'missed-call-rescue-demo',
-      'dm-rescue-demo',
       'meal-prep-ordering-tour',
       'lawn-care-site-tour',
       'pest-control-site-tour',
-      'never-miss-a-customer',
     ]);
     expect(new Set(WATCH_PAGES.map(p => p.slug)).size).toBe(WATCH_PAGES.length);
   });
@@ -138,8 +139,8 @@ describe('video watch pages', () => {
         expect(/<video:duration>(\d+)<\/video:duration>/.test(block), loc).toBe(true);
       }
     }
-    // Six English watch pages plus the two with a Spanish recording.
-    expect(withVideo).toBe(8);
+    // Four English watch pages plus the two with a Spanish recording.
+    expect(withVideo).toBe(6);
     expect(xml).toContain('xmlns:video="http://www.google.com/schemas/sitemap-video/1.1"');
   });
 

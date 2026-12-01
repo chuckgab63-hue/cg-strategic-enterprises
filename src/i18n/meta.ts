@@ -312,26 +312,28 @@ export const SITE_ROUTES: SiteRoute[] = [
     lastmod: '2026-11-23',
   },
   {
-    // The second fixed-price offer. Same arrangement as the one above: the
-    // prices and the inclusions are src/config/offers.ts, which is where the
-    // path comes from, and the figures are written out here rather than
-    // imported because this file is in the bundle every page loads.
-    // src/config/dmRescue.test.ts fails if a number here drifts from the
-    // offer config.
+    // The DM Rescue page, between two offers: the done-for-you install is
+    // retired and the self-serve app is in Meta App Review. So this entry
+    // states no price, and src/config/dmRescue.test.ts holds it to that.
+    //
+    // Instagram only. The old title and description sold "Instagram &
+    // Facebook" replies; the app connects an Instagram professional account
+    // and nothing else, so that claim came off on 2026-11-30.
     path: DM_RESCUE_PATH,
     meta: {
       en: {
-        title: `DM Rescue: Instant Instagram & Facebook Replies | ${SHORT_NAME}`,
-        description: 'Auto-reply to every Instagram DM and Facebook message in seconds, send your menu or quote link, and get a text alert. $397 setup + $129/mo.',
+        title: `DM Rescue: Instant Instagram DM Replies | ${SHORT_NAME}`,
+        description: 'Auto-reply to every new Instagram DM in seconds, send your menu or quote link, and get a text alert. A self-serve app with a 7-day free trial, launching soon.',
       },
       es: {
-        title: `Rescate de Mensajes: Instagram y Facebook | ${SHORT_NAME}`,
-        description: 'Conteste cada mensaje de Instagram y Facebook en segundos, envíe su menú o su enlace de cotización y reciba una alerta por texto. $397 de instalación y $129 al mes.',
+        title: `Rescate de Mensajes: Instagram | ${SHORT_NAME}`,
+        description: 'Conteste cada mensaje directo nuevo de Instagram en segundos, envíe su menú o su enlace de cotización y reciba una alerta por texto. Aplicación de autoservicio con 7 días de prueba gratis, muy pronto.',
       },
     },
     // Drawn as a 1200x630 card rather than cropped from a master, so there is
     // no separate source file: design/og/dm-rescue.html is the card, and
-    // scripts/og-dm-rescue.mjs is what turned it into this JPEG. Same dark
+    // `node scripts/og-card.mjs dm-rescue` is what turns it into this JPEG.
+    // Redrawn on 2026-11-30, when the prices came off it. Same dark
     // ground, same orange and the same wordmark line as the Missed-Call
     // Rescue card above.
     //
@@ -345,8 +347,8 @@ export const SITE_ROUTES: SiteRoute[] = [
       height: 630,
       type: 'website',
       alt: {
-        en: 'DM Rescue: "Stop losing customers in your DMs.", instant replies to every Instagram and Facebook message, $397 setup and $129 a month, from CG Strategic',
-        es: 'Vista previa de DM Rescue: "Stop losing customers in your DMs.", respuestas al instante a cada mensaje de Instagram y Facebook, $397 de instalación y $129 al mes',
+        en: 'DM Rescue: "Stop losing customers in your DMs.", an instant reply to every new Instagram DM, from CG Strategic',
+        es: 'Vista previa de DM Rescue: "Stop losing customers in your DMs.", respuestas al instante a cada mensaje directo nuevo de Instagram',
       },
     },
     lastmod: '2026-11-23',
@@ -551,11 +553,11 @@ export const SITE_ROUTES: SiteRoute[] = [
     meta: {
       en: {
         title: `Demo Videos: AI Answering, Ordering & Websites | ${SHORT_NAME}`,
-        description: 'Watch the demos: an AI receptionist answering a missed call, instant Instagram and Facebook replies, and full tours of the websites and admin areas we build.',
+        description: 'Watch the demos: an AI receptionist answering a missed call, and full tours of the websites and admin areas we build.',
       },
       es: {
         title: `Videos: IA, pedidos en línea y sitios web | ${SHORT_NAME}`,
-        description: 'Vea las demostraciones: una recepcionista con IA contestando una llamada perdida, respuestas al instante en Instagram y Facebook, y recorridos por los sitios que construimos.',
+        description: 'Vea las demostraciones: una recepcionista con IA contestando una llamada perdida y recorridos por los sitios que construimos.',
       },
     },
     lastmod: '2026-11-23',
@@ -584,32 +586,6 @@ export const SITE_ROUTES: SiteRoute[] = [
       video: { path: { en: '/videos/missed-call-rescue-hero.mp4', es: '/videos/missed-call-rescue-hero-es.mp4' }, type: 'video/mp4', width: 1280, height: 720 },
     },
     lastmod: '2026-11-23',
-  },
-  {
-    path: '/videos/dm-rescue-demo',
-    meta: {
-      en: {
-        title: `Instagram Auto-Reply Demo: DM Rescue | ${SHORT_NAME}`,
-        description: 'An 18-second look at DM Rescue: a customer messages at 9pm, gets an answer in seconds, and the owner gets a text. Instagram and Facebook replies on autopilot.',
-      },
-      es: {
-        title: `Demo de respuestas automáticas: DM Rescue | ${SHORT_NAME}`,
-        description: 'Un video de 18 segundos sobre DM Rescue: un cliente escribe a las 9 de la noche, recibe respuesta en segundos y el dueño recibe un mensaje de texto.',
-      },
-    },
-    og: {
-      image: '/og/dm-rescue.jpg',
-      width: 1200,
-      height: 630,
-      type: 'video.other',
-      alt: {
-        en: 'DM Rescue demo video: an instant reply to an Instagram message at 9pm',
-        es: 'Video de DM Rescue: una respuesta al instante a un mensaje de Instagram',
-      },
-      video: { path: '/videos/dm-rescue-reel.mp4', type: 'video/mp4', width: 1080, height: 1920 },
-    },
-    lastmod: '2026-11-23',
-    langs: ['en'],
   },
   {
     path: '/videos/meal-prep-ordering-tour',
@@ -684,32 +660,6 @@ export const SITE_ROUTES: SiteRoute[] = [
         es: 'Video del recorrido por un sitio de control de plagas: el sitio y su administración',
       },
       video: { path: '/videos/pest-tour-hero.mp4', type: 'video/mp4', width: 1280, height: 720 },
-    },
-    lastmod: '2026-11-23',
-    langs: ['en'],
-  },
-  {
-    path: '/videos/never-miss-a-customer',
-    meta: {
-      en: {
-        title: `Never Miss a Customer: Calls + DMs Answered | ${SHORT_NAME}`,
-        description: 'A 25-second look at Missed-Call Rescue and DM Rescue together: the call answered, the DMs replied to in seconds, and a text to you, even on your day off.',
-      },
-      es: {
-        title: `No pierda ningún cliente: llamadas y mensajes | ${SHORT_NAME}`,
-        description: 'Un video de 25 segundos con Missed-Call Rescue y DM Rescue juntos: la llamada contestada, los mensajes respondidos en segundos y un texto para usted.',
-      },
-    },
-    og: {
-      image: '/og/missed-call-rescue.jpg',
-      width: 1200,
-      height: 630,
-      type: 'video.other',
-      alt: {
-        en: 'Rescue Bundle video: a diver off duty while the calls and DMs are answered',
-        es: 'Video del Paquete Rescate: un buzo en su día libre mientras se contestan las llamadas',
-      },
-      video: { path: '/videos/dm-call-manta-reel.mp4', type: 'video/mp4', width: 1080, height: 1920 },
     },
     lastmod: '2026-11-23',
     langs: ['en'],

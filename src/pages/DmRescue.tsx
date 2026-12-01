@@ -1,35 +1,42 @@
 import { Link } from 'react-router-dom';
-import WatchDemoLink from '../components/WatchDemoLink';
+import ContactForm from '../components/ContactForm';
 import {
   PriceTiles, ServiceClosing, ServiceFaq, ServiceHero, ServicePage, ServiceSection, StepList,
   primaryButtonClass, secondaryButtonClass,
 } from '../components/ServicePage';
-import RescueBundleCard from '../components/RescueBundleCard';
-import { bookingUrl } from '../config/booking';
-import { DM_RESCUE as OFFER, OFFER_CURRENCY, RESCUE_BUNDLE_ANCHOR } from '../config/offers';
-import rescueBundle from '../i18n/rescueBundle';
+import { DM_RESCUE as OFFER } from '../config/offers';
 import { INSTAGRAM_DM_URL } from '../config/social';
 import { ORGANIZATION_ID, SITE_URL } from '../config/site';
 import { breadcrumbJsonLdText } from '../i18n/breadcrumbs';
 import { localizePath, type Lang } from '../i18n/lang';
 import { useLang, useLocalePath, useT } from '../i18n/useLang';
-import dmRescue, { DM_RESCUE_CAMPAIGN, DM_RESCUE_MEDIUM, DM_RESCUE_PATH, DM_RESCUE_SOURCE } from '../i18n/dmRescue';
+import dmRescue, { DM_RESCUE_PATH, DM_RESCUE_WAITLIST_SOURCE } from '../i18n/dmRescue';
 
 // /dm-rescue and /es/dm-rescue: the DM Rescue offer.
 //
 // Same split as /missed-call-rescue: the offer is data (src/config/offers.ts:
-// prices and the ordered list of inclusions), the words are
+// the free-trial length and the ordered list of inclusions), the words are
 // src/i18n/dmRescue.ts, and this file is the layout and the structured data.
 // The page reuses the service-page building blocks rather than styling its
 // own — ServiceHero, StepList, ServiceFaq and ServiceClosing all come from
 // src/components/ServicePage.tsx.
+//
+// INTERIM, 2026-11-30: the done-for-you install is retired and the self-serve
+// app is in Meta App Review, so this page sells neither. Two things follow
+// here, and both are deliberate:
+//
+//   * No Offer nodes in the JSON-LD. There is no price to put in them, and an
+//     Offer with no price is worse than no Offer at all.
+//   * One way to reach us: the launch form below, tagged with
+//     DM_RESCUE_WAITLIST_SOURCE. No calendar link and no signup link — the app
+//     cannot take a signup until Meta approves it.
+
+/** The id on the launch-notification section, so the buttons can reach it. */
+const NOTIFY_ANCHOR = 'get-notified';
 
 /**
- * Service with the two prices as Offers, in the page's own language — the same
- * shape /missed-call-rescue uses, for the same reason: this offer has a fixed
- * price, so it can state one. The monthly Offer gets a UnitPriceSpecification
- * so the figure reads as "per month" rather than as a second one-time charge,
- * and the provider is the Organization node vite.config.ts puts in every
+ * Service, in the page's own language, and with no Offer: this page states no
+ * price. The provider is the Organization node vite.config.ts puts in every
  * page's head, by @id rather than described again.
  */
 function serviceJsonLd(lang: Lang, t: typeof dmRescue.en): string {
@@ -47,28 +54,6 @@ function serviceJsonLd(lang: Lang, t: typeof dmRescue.en): string {
       { '@type': 'State', name: 'Georgia' },
     ],
     audience: { '@type': 'BusinessAudience', name: t.schema.audience },
-    offers: [
-      {
-        '@type': 'Offer',
-        name: t.schema.setupOffer,
-        price: OFFER.setupPrice,
-        priceCurrency: OFFER_CURRENCY,
-        url,
-      },
-      {
-        '@type': 'Offer',
-        name: t.schema.monthlyOffer,
-        price: OFFER.monthlyPrice,
-        priceCurrency: OFFER_CURRENCY,
-        url,
-        priceSpecification: {
-          '@type': 'UnitPriceSpecification',
-          price: OFFER.monthlyPrice,
-          priceCurrency: OFFER_CURRENCY,
-          referenceQuantity: { '@type': 'QuantitativeValue', value: 1, unitCode: 'MON' },
-        },
-      },
-    ],
   }).replace(/</g, '\\u003c');
 }
 
@@ -123,7 +108,6 @@ function ChatMock({ t }: { t: typeof dmRescue.en.demo.mock }) {
 
 export default function DmRescue() {
   const t = useT(dmRescue);
-  const bundle = useT(rescueBundle);
   const lang = useLang();
   const lp = useLocalePath();
 
@@ -143,29 +127,21 @@ export default function DmRescue() {
     </a>
   );
 
-  // The booking link, with this offer's own source, medium and campaign on top
-  // of the placement every booking link carries. The note under it says what
-  // the calendar actually offers (one free 30-minute slot), and on Spanish
-  // pages it also says the Cal.com page is in English.
-  const bookButton = (placement: string, className = secondaryButtonClass) => (
-    <span className="inline-flex flex-col items-start gap-1">
-      <a
-        href={bookingUrl(DM_RESCUE_MEDIUM, placement, DM_RESCUE_SOURCE, DM_RESCUE_CAMPAIGN)}
-        target="_blank"
-        rel="noopener"
-        data-book-call={placement}
-        className={className}
-      >
-        {t.ctaBook}
-      </a>
-      <small className="text-[11px] leading-4 text-slate-400 max-w-[18rem]">{t.ctaBookNote}</small>
-    </span>
+  /**
+   * The launch-notification button: an in-page link down to the form, not an
+   * off-site one. While the app is in review this is the only way to reach us
+   * from this page, so it is the same button in all three placements.
+   */
+  const notifyButton = (className = secondaryButtonClass) => (
+    <a href={`#${NOTIFY_ANCHOR}`} className={className}>
+      {t.ctaNotify}
+    </a>
   );
 
-  const ctas = (placement: string) => (
+  const ctas = () => (
     <div className="flex flex-wrap items-start gap-3">
       {demoButton(t.ctaDemo)}
-      {bookButton(placement)}
+      {notifyButton()}
     </div>
   );
 
@@ -185,10 +161,12 @@ export default function DmRescue() {
       </nav>
 
       <ServiceHero eyebrow={t.eyebrow} title={t.title} intro={t.intro}>
-        {ctas('hero')}
+        {ctas()}
       </ServiceHero>
 
-      <WatchDemoLink slug="dm-rescue-demo" kind="video" />
+      {/* No "watch the demo" link while this page is in the interim state: the
+          reel it pointed at sells the retired $397 install on screen, so the
+          clip and its watch page came off the site with the offer. */}
 
       {/* The live demo, directly under the hero, in its own framed block: it is
           the one thing on this page a visitor can check for themselves, so it
@@ -248,33 +226,46 @@ export default function DmRescue() {
 
       <ServiceFaq title={t.faqTitle} items={t.faq} path={DM_RESCUE_PATH} />
 
+      {/* Where the two prices used to be. The tiles say what is true today:
+          the trial, who does the setup, and which platform. No figure, and
+          the note says the plan is not announced yet. */}
       <ServiceSection title={t.pricing.title}>
-        {/* The figures as their own row, the way /missed-call-rescue prints
-            them: it is a fixed-price offer, so the figures are the offer. */}
         <PriceTiles
           tiles={[
-            { label: t.pricing.setup },
-            { label: t.pricing.monthly, detail: t.pricing.term },
-            { label: t.pricing.live },
+            { label: t.pricing.trial },
+            { label: t.pricing.selfServe },
+            { label: t.pricing.instagram },
           ]}
         />
-        {/* The bundle price is stated once, on the card below, so this is a
-            link to it rather than a second copy of the figures. */}
-        <p className="mt-6">
-          <a href={`#${RESCUE_BUNDLE_ANCHOR}`} className="text-brand-orange font-bold underline underline-offset-4 hover:text-white transition-colors">
-            {bundle.jumpLink} <span aria-hidden="true">&darr;</span>
-          </a>
-        </p>
-        <div className="mt-6">{ctas('pricing')}</div>
+        <p className="text-slate-300 leading-relaxed mt-6 max-w-2xl">{t.pricing.note}</p>
+        <div className="mt-6">{ctas()}</div>
       </ServiceSection>
 
-      {/* Both offers together, directly after this page's own prices. */}
-      <RescueBundleCard medium="dm-rescue" />
+      {/* The launch form: the page's one way to reach us while the app is in
+          review. Tagged dm-rescue-waitlist so the leads sheet shows a launch
+          signup for what it is. */}
+      <section
+        id={NOTIFY_ANCHOR}
+        aria-labelledby={`${NOTIFY_ANCHOR}-title`}
+        className="mt-16 md:mt-20 bg-slate-900/50 border border-brand-orange/40 rounded-3xl p-6 md:p-10"
+      >
+        <h2 id={`${NOTIFY_ANCHOR}-title`} className="text-2xl md:text-3xl font-black text-white tracking-tight">
+          {t.notify.title}
+        </h2>
+        <p className="text-slate-300 leading-relaxed mt-3 max-w-2xl">{t.notify.body}</p>
+        <div className="mt-8 max-w-xl">
+          <ContactForm
+            source={DM_RESCUE_WAITLIST_SOURCE}
+            copy={t.notify.form}
+            initialMessage={t.notify.initialMessage}
+          />
+        </div>
+      </section>
 
       <ServiceClosing title={t.closing.title} body={t.closing.body}>
         <div className="flex flex-wrap items-start gap-3">
           {demoButton(t.ctaDemo)}
-          {bookButton('closing')}
+          {notifyButton()}
         </div>
       </ServiceClosing>
     </ServicePage>

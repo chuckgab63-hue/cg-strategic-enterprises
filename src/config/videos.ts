@@ -17,8 +17,6 @@
 
 import type { Lang } from '../i18n/lang.ts';
 
-/** The reels' first commit, which is the commit that adds them. */
-const UPLOADED_TODAY = '2026-11-23T08:30:00-05:00';
 import { BUSINESS_NAME, ORGANIZATION_ID, SITE_URL } from './site.ts';
 
 export type VideoFile = {
@@ -161,50 +159,14 @@ export const RESCUE_VIDEO: Record<Lang, VideoFile> = {
   },
 };
 
-/**
- * The two vertical reels, made for Instagram and reused on their own watch
- * pages. They differ from every row above in three ways that matter to the
- * markup: they are 1080x1920 rather than 16:9, they are short enough to be
- * measured in seconds rather than minutes, and they carry no captions file —
- * their words are burnt-in on-screen text, not narration, so the watch page
- * prints them as a transcript instead of shipping a .vtt with invented
- * timings.
- *
- * `captions` is empty for both, and the player omits the track element rather
- * than pointing at a file that is not there.
- *
- * dm-call-manta-reel.mp4 is the already-compressed cut of that reel
- * (dm-call-manta-reel-ad.mp4 in the Runway folder, 6.7 MB against 12.8 MB for
- * the master, same 24s and same 1080x1920).
- */
-export const REEL_VIDEO = {
-  dmRescue: {
-    mp4: '/videos/dm-rescue-reel.mp4',
-    poster: '/videos/dm-rescue-reel-poster.jpg',
-    captions: '',
-    captionsLabel: '',
-    lang: 'en',
-    width: 1080,
-    height: 1920,
-    seconds: 18, // 17.50s in the file
-    uploadDate: UPLOADED_TODAY,
-    name: `DM Rescue: instant Instagram and Facebook replies — ${BUSINESS_NAME}`,
-    description: 'An 18-second look at DM Rescue. A customer messages a business at 9:14 at night, nobody answers, and they message the next business instead. With DM Rescue the reply goes out in seconds and the owner gets a text the moment someone reaches out. $397 to set up and $129 a month, or $697 and $199 bundled with Missed-Call Rescue.',
-  },
-  manta: {
-    mp4: '/videos/dm-call-manta-reel.mp4',
-    poster: '/videos/dm-call-manta-reel-poster.jpg',
-    captions: '',
-    captionsLabel: '',
-    lang: 'en',
-    width: 1080,
-    height: 1920,
-    seconds: 25, // 24.34s in the file
-    uploadDate: UPLOADED_TODAY,
-    name: `Never miss a customer, even on your day off — ${BUSINESS_NAME}`,
-    description: 'A 25-second look at Missed-Call Rescue and DM Rescue working together. The owner is forty feet underwater on a dive; back on the boat the phone is ringing and the messages are arriving. The call is answered, the DMs are replied to in seconds, and a text arrives so the owner can stay where they are. $697 to set up and $199 a month for both.',
-  },
-} as const satisfies Record<string, VideoFile>;
+// The two vertical reels that used to live here (dm-rescue-reel.mp4 and
+// dm-call-manta-reel.mp4) came off the site on 2026-11-30. Their end cards
+// are burnt-in text, and that text sold the retired offers: "$397 setup +
+// $129/mo" on the DM Rescue reel and "$697 setup + $199/mo" on the pair. A
+// clip whose own frames state a price we no longer charge cannot be fixed by
+// editing copy around it, so both clips, both watch pages and both files are
+// gone rather than relabelled. /videos/dm-rescue-demo and
+// /videos/never-miss-a-customer 301 to the offer pages (vercel.json).
 
 /** The id on the Missed-Call Rescue figure, so #rescue-video reaches the player. */
 export const RESCUE_VIDEO_ANCHOR = 'rescue-video';

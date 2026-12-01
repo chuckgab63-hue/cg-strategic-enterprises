@@ -126,15 +126,15 @@ const en = {
         cta: 'See the offer',
         badge: `Starter · ${offerMoney(OFFER.setupPrice, 'en')} setup`,
       },
-      // Straight after it: the other fixed-price offer. Its price is in the
-      // body rather than on a badge, so the grid keeps the single badge the
-      // starter offer above carries.
+      // Straight after it: DM Rescue, which is between offers. No price in
+      // the body while the plan price is undecided, and no badge either, so
+      // the grid keeps the single badge the starter offer above carries.
       {
         icon: 'dm',
         path: '/dm-rescue',
         title: 'DM Rescue',
-        body: `Instant replies to every Instagram and Facebook message, plus a text alert to you. ${offerMoney(DM_RESCUE.setupPrice, 'en')} setup + ${offerMoney(DM_RESCUE.monthlyPrice, 'en')}/mo.`,
-        cta: 'See the offer',
+        body: `Instant replies to every new Instagram DM, plus a text alert to you. A self-serve app with a ${DM_RESCUE.trialDays}-day free trial, launching soon.`,
+        cta: 'See what it does',
         secondary: { label: `Try it: DM us ${DEMO_KEYWORD}`, href: INSTAGRAM_DM_URL },
       },
       {
@@ -288,8 +288,8 @@ const es: typeof en = {
         icon: 'dm',
         path: '/dm-rescue',
         title: 'Rescate de Mensajes',
-        body: `Respuestas al instante a cada mensaje de Instagram y Facebook, y una alerta por texto para usted. ${offerMoney(DM_RESCUE.setupPrice, 'es')} de instalación + ${offerMoney(DM_RESCUE.monthlyPrice, 'es')} al mes.`,
-        cta: 'Ver la oferta',
+        body: `Respuestas al instante a cada mensaje directo nuevo de Instagram, y una alerta por texto para usted. Una aplicación de autoservicio con ${DM_RESCUE.trialDays} días de prueba gratis, muy pronto.`,
+        cta: 'Vea qué hace',
         secondary: { label: `Pruébelo: escríbanos ${DEMO_KEYWORD}`, href: INSTAGRAM_DM_URL },
       },
       // Pest control card: NEW, not yet reviewed by a native speaker.

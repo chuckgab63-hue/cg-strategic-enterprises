@@ -88,6 +88,9 @@ export const DM_RESCUE_PATH = '/dm-rescue';
  * missed-call offer above: the keys are the contract, and src/i18n/dmRescue.ts
  * is a Record over them, so an item added here fails the build until both
  * languages describe it.
+ *
+ * These are the features, not a plan. There will be one way to buy DM Rescue —
+ * the self-serve app — and it delivers all six.
  */
 export type DmInclusionKey =
   | 'autoReply'
@@ -97,13 +100,21 @@ export type DmInclusionKey =
   | 'oncePerConversation'
   | 'existingAccounts';
 
+/**
+ * DM Rescue: becoming a self-serve app, and not for sale today.
+ *
+ * The done-for-you install was retired on 2026-11-29, and the Rescue Bundle —
+ * the last thing that still derived a figure from it — the same week. So its
+ * $397 and $129 are gone from this file rather than kept as the inputs to a
+ * comparison nothing makes any more.
+ *
+ * There is deliberately no price here. The plan price is not decided, and
+ * until it is, no figure for DM Rescue belongs anywhere on this site. The page
+ * says "launching soon" and collects an email instead.
+ */
 export const DM_RESCUE = {
-  /** One-time setup fee, in OFFER_CURRENCY. */
-  setupPrice: 397,
-  /** Then this much a month, month to month, cancel anytime. */
-  monthlyPrice: 129,
-  /** Usually live within this many business days of the kickoff call. */
-  liveInBusinessDays: 3,
+  /** Free trial length, in days. The one promise the page makes about the app. */
+  trialDays: 7,
   inclusions: [
     'autoReply',
     'keywords',
@@ -113,38 +124,3 @@ export const DM_RESCUE = {
     'existingAccounts',
   ] as DmInclusionKey[],
 } as const;
-
-export const RESCUE_BUNDLE_PATH = '/missed-call-rescue';
-
-/** The anchor the bundle card carries, on whichever offer page shows it. */
-export const RESCUE_BUNDLE_ANCHOR = 'rescue-bundle';
-
-/**
- * Missed-Call Rescue and DM Rescue bought together: the phone and the inbox
- * on one invoice.
- *
- * The two prices are a decision, so they are typed. Everything the card
- * compares them against is arithmetic, so it is derived here and nowhere
- * else — change either offer's price above and the struck-through totals and
- * both savings follow, in both languages, on every page that shows them.
- * That is the whole reason this block exists rather than four more numbers in
- * the copy files.
- */
-const SEPARATE_SETUP = MISSED_CALL_RESCUE.setupPrice + DM_RESCUE.setupPrice;
-const SEPARATE_MONTHLY = MISSED_CALL_RESCUE.monthlyPrice + DM_RESCUE.monthlyPrice;
-
-export const RESCUE_BUNDLE = {
-  /** One-time setup fee for both, in OFFER_CURRENCY. */
-  setupPrice: 697,
-  /** Then this much a month for both, month to month, cancel anytime. */
-  monthlyPrice: 199,
-  /** The same two offers bought apart. Derived: never type this. */
-  separateSetupPrice: SEPARATE_SETUP,
-  separateMonthlyPrice: SEPARATE_MONTHLY,
-  /** What the bundle takes off each figure. Derived, so it cannot drift. */
-  setupSaving: SEPARATE_SETUP - 697,
-  monthlySaving: SEPARATE_MONTHLY - 199,
-} as const;
-
-/** utm_campaign on every booking link from the bundle card. */
-export const RESCUE_BUNDLE_CAMPAIGN = 'rescue-bundle';

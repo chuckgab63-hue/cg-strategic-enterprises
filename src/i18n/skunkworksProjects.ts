@@ -47,11 +47,12 @@ const en = {
   pilotAria: (title: string) => `Want to pilot ${title}?`,
   // Sits above the cards and names the family the five self-serve 'Rescue'
   // concepts belong to. DM Rescue is deliberately not linked here and is not
-  // called available: its public pages are on a held branch until launch.
-  // The sentence says "a self-serve DM Rescue" on purpose. /dm-rescue on main
-  // is the done-for-you offer and is already for sale (it is in the footer),
-  // so calling DM Rescue itself "launching soon" would contradict that page.
-  // What is launching is the self-serve one.
+  // called available: the app's own pages are on a held branch until Meta
+  // approves App Review.
+  // The sentence says "a self-serve DM Rescue" on purpose, and since
+  // 2026-11-30 /dm-rescue agrees with it: the done-for-you offer is retired
+  // and that page now says the self-serve app is launching soon. These two
+  // pages have to keep saying the same thing.
   // WHEN DM RESCUE LAUNCHES: this is the spot. Add `linkLabel` to this object
   // in both languages and render a <Link to={lp(DM_RESCUE_PATH)}> after the
   // body in src/components/SkunkworksProjects.tsx, where the same marker is.

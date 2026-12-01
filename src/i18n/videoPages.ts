@@ -29,16 +29,14 @@ interface WatchCopy {
 type BilingualSlug = 'missed-call-rescue-demo' | 'meal-prep-ordering-tour';
 /** Slugs that are English recordings only. */
 type EnglishOnlySlug =
-  | 'dm-rescue-demo'
   | 'lawn-care-site-tour'
-  | 'pest-control-site-tour'
-  | 'never-miss-a-customer';
+  | 'pest-control-site-tour';
 
 const en = {
   hub: {
     eyebrow: 'Demo videos',
     heading: 'Watch what we build',
-    intro: 'Every demo and tour in one place: an AI receptionist taking a call, instant replies to Instagram and Facebook messages, and full walkthroughs of the websites and admin areas behind two live local businesses.',
+    intro: 'Every demo and tour in one place: an AI receptionist taking a call, and full walkthroughs of the websites and admin areas behind two live local businesses.',
     /** Shown under each card. `%s` is the length in seconds. */
     length: (seconds: number) => `${seconds} seconds`,
     watch: 'Watch',
@@ -64,19 +62,6 @@ const en = {
       cta: 'See the Missed-Call Rescue offer',
       transcript: TRANSCRIPTS.missedCallRescueEn,
     },
-    'dm-rescue-demo': {
-      heading: 'DM Rescue: an instant reply to every Instagram and Facebook message',
-      intro: 'Someone messages a business at 9:14 at night. Nobody answers, so they message the next business instead. This is what happens with DM Rescue switched on, and what the owner gets on their phone.',
-      cta: 'See the DM Rescue offer',
-      transcript: [
-        '9:14 PM. Still cooking.',
-        "Nobody's answering. They DM the next business.",
-        'With DM Rescue...',
-        '...they get an answer in seconds.',
-        'And you get a text, the moment they reach out.',
-        'DM Rescue. Instant replies to every Instagram & Facebook message. Text alerts to you. $397 setup + $129/mo. Pair it with Missed-Call Rescue: $697 + $199/mo. DM us DEMO, @cgstrategic.dev',
-      ],
-    },
     'meal-prep-ordering-tour': {
       heading: 'Online ordering for meal prep: the full customer and kitchen tour',
       intro: 'A walkthrough of a meal prep ordering system from both sides. The customer side: the weekly menu, macros, the cart, weekly plans and checkout. The kitchen side: every order in one list, prep and shopping lists, printable labels, delivery routes and the numbers for the week.',
@@ -94,21 +79,6 @@ const en = {
       intro: 'A narrated tour of a pest control site we built and the office system behind it. A page per service, a photo pest analyzer, an AI voice assistant answering after hours, a ZIP code checker, and licensing and training tracked for every technician.',
       cta: 'See the pest control packages',
       transcript: TRANSCRIPTS.pestEn,
-    },
-    'never-miss-a-customer': {
-      heading: 'Never miss a customer, even on your day off',
-      intro: 'The owner is forty feet underwater. Back on the boat the phone is ringing and the messages are stacking up. This is Missed-Call Rescue and DM Rescue running together: the call answered, the DMs replied to, and a text so you can stay where you are.',
-      cta: 'See the Rescue Bundle',
-      transcript: [
-        "You're 40 ft down.",
-        'Not thinking about work.',
-        'Meanwhile, on the boat...',
-        "Who's answering?",
-        'The call? Answered.',
-        'The DMs? Replied in seconds.',
-        'And you get a text, so you can relax.',
-        'Never miss a customer. Even on your day off. Missed-Call Rescue + DM Rescue. $697 setup + $199/mo. DM us DEMO, @cgstrategic.dev',
-      ],
     },
   } as Record<BilingualSlug | EnglishOnlySlug, WatchCopy>,
 };
@@ -129,10 +99,10 @@ const es: {
   hub: {
     eyebrow: 'Videos de demostración',
     heading: 'Vea lo que construimos',
-    intro: 'Todas las demostraciones y recorridos en un solo lugar: una recepcionista con IA contestando una llamada, respuestas al instante a los mensajes de Instagram y Facebook, y recorridos completos por los sitios web y las áreas de administración de dos negocios locales reales.',
+    intro: 'Todas las demostraciones y recorridos en un solo lugar: una recepcionista con IA contestando una llamada y recorridos completos por los sitios web y las áreas de administración de dos negocios locales reales.',
     length: (seconds: number) => `${seconds} segundos`,
     watch: 'Ver',
-    /** The four English-only recordings are labelled on the Spanish hub. */
+    /** The two English-only recordings are labelled on the Spanish hub. */
     englishOnly: '(video en inglés)',
   },
   transcriptHeading: 'Transcripción',

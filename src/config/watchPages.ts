@@ -12,18 +12,22 @@
 // of which page, and which offer that page sends a visitor to.
 //
 // Language: a page exists in a language only when the clip exists in that
-// language. Four of the six are English-only recordings, so they have no
+// language. Two of the four are English-only recordings, so they have no
 // /es/ page at all rather than a Spanish page playing English narration —
 // the same rule /es/pest-control already follows by showing no tour. The
-// Spanish hub still lists all six and labels those four.
+// Spanish hub still lists all four and labels those two.
+//
+// Two reels were removed on 2026-11-30 (the DM Rescue reel and the Rescue
+// Bundle one): their burnt-in end cards state retired prices. See the note at
+// the top of src/config/videos.ts.
 
 import type { Lang } from '../i18n/lang.ts';
-import { DEMO_VIDEO, REEL_VIDEO, RESCUE_VIDEO, TOUR_VIDEO, type VideoFile } from './videos.ts';
-import { DM_RESCUE_PATH, MISSED_CALL_RESCUE_PATH, RESCUE_BUNDLE_ANCHOR } from './offers.ts';
+import { DEMO_VIDEO, RESCUE_VIDEO, TOUR_VIDEO, type VideoFile } from './videos.ts';
+import { MISSED_CALL_RESCUE_PATH } from './offers.ts';
 
 export const VIDEOS_HUB_PATH = '/videos';
 
-/** The watch page path for a slug: "dm-rescue-demo" -> "/videos/dm-rescue-demo". */
+/** The watch page path for a slug: "lawn-care-site-tour" -> "/videos/lawn-care-site-tour". */
 export function watchPath(slug: string): string {
   return `${VIDEOS_HUB_PATH}/${slug}`;
 }
@@ -50,12 +54,6 @@ export const WATCH_PAGES: WatchPage[] = [
     campaign: 'video-missed-call-rescue',
   },
   {
-    slug: 'dm-rescue-demo',
-    video: { en: REEL_VIDEO.dmRescue },
-    offer: DM_RESCUE_PATH,
-    campaign: 'video-dm-rescue',
-  },
-  {
     slug: 'meal-prep-ordering-tour',
     video: { en: DEMO_VIDEO.en, es: DEMO_VIDEO.es },
     offer: '/meal-prep-ordering',
@@ -72,14 +70,6 @@ export const WATCH_PAGES: WatchPage[] = [
     video: { en: TOUR_VIDEO.pest },
     offer: '/pest-control',
     campaign: 'video-pest-control',
-  },
-  {
-    // Both offers at once, so it sends people to the bundle card rather than
-    // to one of the two pages.
-    slug: 'never-miss-a-customer',
-    video: { en: REEL_VIDEO.manta },
-    offer: `${MISSED_CALL_RESCUE_PATH}#${RESCUE_BUNDLE_ANCHOR}`,
-    campaign: 'video-rescue-bundle',
   },
 ];
 
