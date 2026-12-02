@@ -177,7 +177,7 @@ function NumberField({
  * announced as a choice and reachable with the arrow keys.
  */
 function CountOrPctField({
-  label, hint, value, unit, onValue, onUnit, unitLabel, unitCalls, unitPct, max,
+  label, hint, value, unit, onValue, onUnit, unitLabel, unitCalls, unitPct, unitCallsAria, unitPctAria, max,
 }: {
   label: string;
   hint?: string;
@@ -188,6 +188,8 @@ function CountOrPctField({
   unitLabel: string;
   unitCalls: string;
   unitPct: string;
+  unitCallsAria: string;
+  unitPctAria: string;
   max: number;
 }) {
   const id = useId();
@@ -209,7 +211,7 @@ function CountOrPctField({
         </div>
         <fieldset className="flex items-center gap-1 bg-slate-950 border border-slate-700 rounded-xl p-1">
           <legend className="sr-only">{unitLabel}</legend>
-          {([['calls', unitCalls], ['pct', unitPct]] as [Unit, string][]).map(([u, text]) => (
+          {([['calls', unitCalls, unitCallsAria], ['pct', unitPct, unitPctAria]] as [Unit, string, string][]).map(([u, text, spoken]) => (
             <label
               key={u}
               className={`px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer transition-colors ${
@@ -218,6 +220,7 @@ function CountOrPctField({
             >
               <input
                 type="radio" name={group} value={u} checked={unit === u}
+                aria-label={spoken}
                 onChange={() => onUnit(u)}
                 className="sr-only"
               />
@@ -343,6 +346,7 @@ export default function MissedCallCheck() {
             onValue={(v) => set({ missed: v })}
             onUnit={(u) => set({ missedUnit: u })}
             unitLabel={t.unitLabel} unitCalls={t.unitCalls} unitPct={t.unitPct}
+            unitCallsAria={t.unitCallsAria} unitPctAria={t.unitPctAria}
             max={100000}
           />
           <CountOrPctField
@@ -352,6 +356,7 @@ export default function MissedCallCheck() {
             onValue={(v) => set({ afterHours: v })}
             onUnit={(u) => set({ afterHoursUnit: u })}
             unitLabel={t.unitLabel} unitCalls={t.unitCalls} unitPct={t.unitPct}
+            unitCallsAria={t.unitCallsAria} unitPctAria={t.unitPctAria}
             max={100000}
           />
           <NumberField

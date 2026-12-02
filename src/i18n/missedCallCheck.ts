@@ -56,6 +56,10 @@ const en = {
   unitCalls: 'calls',
   unitPct: '%',
   unitLabel: 'Answer in',
+  // "%" on its own computes to no accessible name, so the two radios carry
+  // spoken labels of their own rather than being announced as "pct".
+  unitCallsAria: 'a number of calls',
+  unitPctAria: 'a percentage',
 
   resultsHeading: 'What that adds up to',
   missedHeading: 'Calls you are missing',
@@ -165,6 +169,8 @@ const es: typeof en = {
   unitCalls: 'llamadas',
   unitPct: '%',
   unitLabel: 'Responder en',
+  unitCallsAria: 'un número de llamadas',
+  unitPctAria: 'un porcentaje',
 
   resultsHeading: 'A cuánto suma eso',
   missedHeading: 'Llamadas que está perdiendo',
