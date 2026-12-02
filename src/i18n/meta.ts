@@ -254,6 +254,20 @@ export const SITE_ROUTES: SiteRoute[] = [
     lastmod: '2026-11-20',
   },
   {
+    path: '/missed-call-check',
+    meta: {
+      en: {
+        title: `Free Missed-Call Check | ${NAME}`,
+        description: 'You know your customers. Do you know your missed calls? Answer six questions to see how many calls you miss each week and the revenue that puts at risk.',
+      },
+      es: {
+        title: `Revisión gratuita de llamadas perdidas | ${NAME}`,
+        description: 'Usted conoce a sus clientes. ¿Conoce sus llamadas perdidas? Responda seis preguntas y vea cuántas llamadas pierde y los ingresos que eso pone en riesgo.',
+      },
+    },
+    lastmod: '2026-12-02',
+  },
+  {
     path: '/answering-service',
     meta: {
       en: {

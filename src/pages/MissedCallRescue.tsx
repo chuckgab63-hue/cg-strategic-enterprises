@@ -9,7 +9,7 @@ import {
 } from '../components/ServicePage';
 import { RESCUE_VIDEO, RESCUE_VIDEO_ANCHOR, videoJsonLdText } from '../config/videos';
 import { depositLink, SPOT_HELD, SPOT_PARAM } from '../config/launchDeposit';
-import { DM_RESCUE_PATH, MISSED_CALL_RESCUE as OFFER } from '../config/offers';
+import { DM_RESCUE_PATH, MISSED_CALL_CHECK_PATH, MISSED_CALL_RESCUE as OFFER } from '../config/offers';
 import { ORGANIZATION_ID, SITE_URL } from '../config/site';
 import { breadcrumbJsonLdText } from '../i18n/breadcrumbs';
 import { localizePath, type Lang } from '../i18n/lang';
@@ -161,6 +161,25 @@ export default function MissedCallRescue() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: videoJsonLdText(RESCUE_VIDEO[lang]) }} />
 
       <WatchDemoLink slug="missed-call-rescue-demo" />
+
+      {/* The free check, high on the page on purpose. While the app is in
+          development this is the only thing here a visitor can actually use
+          today, and it costs them nothing and asks for no address to see a
+          result. The positioning line sits with it because that is where
+          somebody is deciding what this product is. */}
+      <section
+        aria-labelledby="free-check-title"
+        className="mt-10 bg-slate-900/50 border border-brand-orange/40 rounded-3xl p-6 md:p-8"
+      >
+        <h2 id="free-check-title" className="text-2xl md:text-3xl font-black text-white tracking-tight">
+          {t.check.title}
+        </h2>
+        <p className="text-slate-300 leading-relaxed mt-3 max-w-2xl">{t.check.body}</p>
+        <p className="text-slate-200 font-semibold leading-relaxed mt-3 max-w-2xl">{t.check.positioning}</p>
+        <div className="mt-6">
+          <Link to={lp(MISSED_CALL_CHECK_PATH)} className={primaryButtonClass}>{t.check.link}</Link>
+        </div>
+      </section>
 
       {/* One line to the other app in the suite: this one watches the phone,
           that one watches the DMs, and plenty of these businesses need both. */}

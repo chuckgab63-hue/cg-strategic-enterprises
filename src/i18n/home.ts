@@ -2,7 +2,7 @@
 // The case study card under the services has its own file (caseStudyCard.ts).
 // Spanish: NEEDS NATIVE REVIEW (docs/SPANISH_REVIEW.md).
 
-import { DM_RESCUE, MISSED_CALL_RESCUE as OFFER } from '../config/offers.ts';
+import { DM_RESCUE, MISSED_CALL_CHECK_PATH, MISSED_CALL_RESCUE as OFFER } from '../config/offers.ts';
 import { DEMO_KEYWORD, INSTAGRAM_DM_URL } from '../config/social.ts';
 
 /** Picks the card's icon in Home.tsx. */
@@ -41,6 +41,13 @@ interface ServiceCard {
    * Rescue, whose demo lives on Instagram rather than on this site.
    */
   secondary?: { label: string; href: string };
+  /**
+   * The same idea for a link that stays on this site: a second button under
+   * the card, rendered as a router Link in the page's language. Missed-Call
+   * Rescue has one — the free missed-call check, which is the way into that
+   * product that asks nothing of the visitor.
+   */
+  secondaryTo?: { label: string; path: string };
 }
 
 const en = {
@@ -130,6 +137,7 @@ const en = {
         title: 'Missed-Call Rescue',
         body: `Every call you miss texts the caller back from your own number, and you get an alert. A self-serve app with a ${OFFER.trialDays}-day free trial, in development.`,
         cta: 'See what it does',
+        secondaryTo: { label: 'Free missed-call check', path: MISSED_CALL_CHECK_PATH },
       },
       // Straight after it: DM Rescue, the other app in the suite.
       {
@@ -285,6 +293,7 @@ const es: typeof en = {
         title: 'Missed-Call Rescue',
         body: `Cada llamada que usted no alcanza le manda un mensaje de texto a esa persona desde su propio número, y a usted le llega un aviso. Una aplicación de autoservicio con ${OFFER.trialDays} días de prueba gratis, en desarrollo.`,
         cta: 'Vea qué hace',
+        secondaryTo: { label: 'Revisión gratuita de llamadas perdidas', path: MISSED_CALL_CHECK_PATH },
       },
       // DM Rescue card: NEW, not yet reviewed by a native speaker.
       {

@@ -361,6 +361,17 @@ export default function Home() {
                 <span className="sr-only"> {t.demoFeature.newTab}</span>
               </a>
             )}
+            {/* The same slot for a link that stays on this site: Missed-Call
+                Rescue's free check, which asks nothing of the visitor and is
+                where every Missed-Call call to action points. */}
+            {card.secondaryTo && (
+              <Link
+                to={lp(card.secondaryTo.path)}
+                className="self-start mt-3 px-2 text-left text-xs font-bold tracking-widest uppercase text-slate-400 hover:text-brand-orange transition-colors"
+              >
+                {card.secondaryTo.label} <span aria-hidden="true">&rarr;</span>
+              </Link>
+            )}
             </div>
           ))}
         </div>

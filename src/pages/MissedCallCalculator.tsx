@@ -9,7 +9,7 @@ import { trackEvent } from '../lib/analytics';
 import { calculateMissedCalls, type MissedCallInputs } from '../lib/missedCall/model';
 import { formatCount, formatMoney, formatPct } from '../lib/missedCall/format';
 import { buildMissedCallSearch, missedCallCalculatorUrl, NUMERIC_PARAMS, parseMissedCallParams } from '../lib/missedCall/url';
-import { MISSED_CALL_RESCUE_PATH } from '../config/offers';
+import { MISSED_CALL_CHECK_PATH, MISSED_CALL_RESCUE_PATH } from '../config/offers';
 
 type NumericField = Exclude<keyof MissedCallInputs, 'recurring'>;
 type Kind = 'count' | 'pct' | 'money';
@@ -150,6 +150,17 @@ export default function MissedCallCalculator() {
       </span>
       <h1 className="text-4xl md:text-6xl font-black text-white tracking-tight leading-[1.05]">{t.title}</h1>
       <p className="text-slate-300 text-base md:text-lg leading-relaxed mt-5 max-w-3xl">{t.intro}</p>
+
+      {/* The free check: the same formula, six questions instead of seven, and
+          where every Missed-Call call to action on the site now points. This
+          page keeps its URL and everything on it — the check is an offer, not
+          a replacement (see docs/missed-call-check.md). */}
+      <p className="mt-5 text-sm text-slate-300 leading-relaxed max-w-3xl">
+        {t.checkBanner.body}{' '}
+        <Link to={lp(MISSED_CALL_CHECK_PATH)} className="text-brand-orange font-bold underline underline-offset-4 hover:text-white transition-colors">
+          {t.checkBanner.link} <span aria-hidden="true">&rarr;</span>
+        </Link>
+      </p>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mt-12 items-start">
         {/* --- Inputs --- */}

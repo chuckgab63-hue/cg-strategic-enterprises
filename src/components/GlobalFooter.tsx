@@ -4,6 +4,7 @@ import MailingAddress from './MailingAddress';
 import ContactForm from './ContactForm';
 import SocialLinks from './SocialLinks';
 import { stripLang } from '../i18n/lang';
+import { MISSED_CALL_CHECK_PATH } from '../config/offers';
 import { useLocalePath, useT } from '../i18n/useLang';
 import common from '../i18n/common';
 import contactDict from '../i18n/contact';
@@ -36,6 +37,9 @@ export default function GlobalFooter() {
     {
       heading: t.footer.freeTools,
       links: [
+        // First in Free tools: it is the one every Missed-Call call to
+        // action points at, and it asks nothing of the visitor.
+        [MISSED_CALL_CHECK_PATH, t.nav.missedCallCheck],
         ['/website-check', t.nav.websiteCheck],
         ['/missed-call-calculator', t.nav.missedCallCalculator],
         ['/meal-prep-calculator', t.nav.mealPrep],

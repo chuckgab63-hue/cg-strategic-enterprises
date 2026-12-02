@@ -20,6 +20,8 @@ export type AnalyticsEvent =
   | 'contact_form_submitted'
   | 'calculator_used'
   | 'calculator_emailed'
+  | 'missed_call_check_used'
+  | 'missed_call_check_emailed'
   | 'check_learn_more'
   | 'check_estimator_used'
   | 'home_website_check_click'

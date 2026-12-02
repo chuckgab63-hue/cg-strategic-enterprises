@@ -26,6 +26,15 @@
 export const MISSED_CALL_RESCUE_PATH = '/missed-call-rescue';
 
 /**
+ * The free missed-call check: the lead magnet in front of Missed-Call Rescue.
+ *
+ * It lives here with the product paths so src/i18n/meta.ts (and through it
+ * vite.config.ts, which pre-renders and lists the page) can take it from the
+ * same place every Rescue call to action takes it from.
+ */
+export const MISSED_CALL_CHECK_PATH = '/missed-call-check';
+
+/**
  * What Missed-Call Rescue does, in the order the page lists it.
  *
  * `note: 'a2p'` marks the one thing that cannot switch on the day an owner

@@ -20,6 +20,7 @@ export const PAGE_FILES: [path: string, file: string][] = [
   ['/meal-prep-calculator', 'MealPrepCalculator'],
   ['/website-check', 'WebsiteCheck'],
   ['/missed-call-calculator', 'MissedCallCalculator'],
+  ['/missed-call-check', 'MissedCallCheck'],
   ['/faq', 'Faq'],
   ['/answering-service', 'AnsweringService'],
   ['/missed-call-rescue', 'MissedCallRescue'],

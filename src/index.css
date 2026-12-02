@@ -174,3 +174,37 @@ code {
   padding: 4px 8px;
   background: var(--code-bg);
 }
+
+/* The 7-day missed-call tracker on /missed-call-check is the one thing on this
+   site that is meant to come out of a printer. Scoped to .mcc-print so it
+   cannot affect any other page: :has() keeps the rules inert unless that
+   element is on the page, and a browser without :has() simply prints the whole
+   page, which still works. */
+@media print {
+  body:has(.mcc-print) header,
+  body:has(.mcc-print) footer,
+  body:has(.mcc-print) .mcc-print-page > *:not(.mcc-print) {
+    display: none !important;
+  }
+  .mcc-print .mcc-no-print {
+    display: none !important;
+  }
+  .mcc-print,
+  .mcc-print * {
+    color: #000 !important;
+    background: transparent !important;
+    border-color: #666 !important;
+    box-shadow: none !important;
+  }
+  .mcc-print table {
+    border-collapse: collapse;
+    width: 100%;
+    min-width: 0 !important;
+  }
+  .mcc-print th,
+  .mcc-print td {
+    border: 1px solid #666 !important;
+    padding: 10px 8px;
+    text-align: left;
+  }
+}

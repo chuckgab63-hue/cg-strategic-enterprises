@@ -28,6 +28,16 @@ const en = {
   badge: 'Free calculator',
   title: 'What are missed calls costing you?',
   intro: "Enter your own numbers to estimate how much revenue slips away when calls go unanswered. Nothing is saved or sent unless you ask us to email the estimate.",
+  /**
+   * The free check, offered above this calculator's own inputs. The check is
+   * the shorter way to the same money (it runs the same formula), so somebody
+   * who landed here first should be told it exists before they work through
+   * seven sliders.
+   */
+  checkBanner: {
+    body: 'In a hurry? The free missed-call check asks six questions instead of seven, and runs the same numbers.',
+    link: 'Take the free missed-call check',
+  },
   inputsHeading: 'Your numbers',
   exampleNote: 'Example numbers — use your own.',
   fields: {
@@ -116,6 +126,10 @@ const es: typeof en = {
   badge: 'Calculadora gratuita',
   title: '¿Cuánto le cuestan las llamadas perdidas?',
   intro: 'Ingrese sus propios números para estimar cuántos ingresos se pierden cuando nadie contesta. No se guarda ni se envía nada, a menos que nos pida enviarle la estimación por correo.',
+  checkBanner: {
+    body: '¿Con prisa? La revisión gratuita de llamadas perdidas hace seis preguntas en vez de siete y calcula lo mismo.',
+    link: 'Hacer la revisión gratuita de llamadas perdidas',
+  },
   inputsHeading: 'Sus números',
   exampleNote: 'Números de ejemplo: use los suyos.',
   fields: {

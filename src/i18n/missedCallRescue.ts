@@ -232,6 +232,18 @@ const en = {
     text: 'Get leads from Instagram too? DM Rescue is the same idea for your DMs',
   },
 
+  /**
+   * The free check, near the top of the page: the way into this product that
+   * asks nothing of the visitor while the app itself is still in development.
+   * Every Missed-Call call to action on this site points at it.
+   */
+  check: {
+    title: 'Not sure how many calls you are missing?',
+    body: 'Take the free missed-call check. Six questions, under a minute, no sign-up, and the numbers are on the page as soon as you answer them.',
+    positioning: 'No robot on your phone line. Your callers get a real text, in your words, and you keep your number.',
+    link: 'Free missed-call check',
+  },
+
   calculator: {
     title: 'See what missed calls cost you',
     body: 'Put in your own calls per week, how many you miss and what a customer is worth. The estimate is yours, from your numbers, and the calculator works today whether or not the app is open.',
@@ -418,6 +430,13 @@ const es: typeof en = {
 
   dmCrossLink: {
     text: '¿También le llegan clientes por Instagram? Rescate de Mensajes es lo mismo para sus mensajes directos',
+  },
+
+  check: {
+    title: '¿No sabe cuántas llamadas está perdiendo?',
+    body: 'Haga la revisión gratuita de llamadas perdidas. Seis preguntas, menos de un minuto, sin registrarse, y los números aparecen en la página en cuanto las responda.',
+    positioning: 'Ningún robot en su línea telefónica. Quien llama recibe un mensaje de texto de verdad, con sus palabras, y usted conserva su número.',
+    link: 'Revisión gratuita de llamadas perdidas',
   },
 
   calculator: {

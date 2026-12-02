@@ -155,6 +155,10 @@
       "destination": "/missed-call-calculator/index.html"
     },
     {
+      "source": "/missed-call-check",
+      "destination": "/missed-call-check/index.html"
+    },
+    {
       "source": "/answering-service",
       "destination": "/answering-service/index.html"
     },
@@ -289,6 +293,10 @@
     {
       "source": "/es/missed-call-calculator",
       "destination": "/es/missed-call-calculator/index.html"
+    },
+    {
+      "source": "/es/missed-call-check",
+      "destination": "/es/missed-call-check/index.html"
     },
     {
       "source": "/es/answering-service",
