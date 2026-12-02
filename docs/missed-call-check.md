@@ -76,3 +76,6 @@ A convenience draft of the six answers in `localStorage` under
 `cg-missed-call-check`, so an owner who prints the tracker and comes back a
 week later does not retype them. Every access is wrapped in `try/catch`
 (private windows, blocked site data) and nothing from it is ever sent.
+
+A sample of the exact body, with every optional field present, is in
+[`missed-call-check-payload.json`](./missed-call-check-payload.json).
