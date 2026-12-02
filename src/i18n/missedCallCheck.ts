@@ -21,6 +21,11 @@
 //    offered after the free signup (src/components/LaunchDepositOffer.tsx).
 //  * Text-back only. Never "call back", never "answers your calls", never
 //    "AI receptionist" — that is a different product on a different page.
+//  * The positioning line says no robot HOLDS A CONVERSATION, not that there
+//    is no robot on the line. A forwarded call does hear a short synthesised
+//    greeting (Polly.Joanna) before the text goes out, so the shorter claim
+//    would not survive a customer ringing the number. getcgstrategic.com
+//    carries this same sentence word for word.
 
 /** The numbers a report line needs, already formatted in the page language. */
 export interface CheckSummaryValues {
@@ -116,7 +121,7 @@ const en = {
 
   rescueHeading: 'Missed-Call Rescue',
   rescueIntro: 'A missed call does not have to be a lost one. Missed-Call Rescue texts the caller back from your own number, in your words, the moment a call goes unanswered — and texts you so you know it happened.',
-  rescuePositioning: 'No robot on your phone line. Your callers get a real text, in your words, and you keep your number.',
+  rescuePositioning: 'No robot holds a conversation with your caller: they hear a short greeting, then get a real text in your own words, and you keep your number.',
   rescueStatus: 'It is in development. Joining the launch list is free, and there is nothing to buy.',
   rescueCta: 'Join the launch list',
   rescueLearnMore: 'How Missed-Call Rescue works',
@@ -227,7 +232,7 @@ const es: typeof en = {
 
   rescueHeading: 'Missed-Call Rescue',
   rescueIntro: 'Una llamada perdida no tiene que ser un cliente perdido. Missed-Call Rescue le manda un mensaje de texto a quien llamó, desde su propio número y con sus palabras, en el momento en que una llamada queda sin contestar, y a usted le avisa por texto para que lo sepa.',
-  rescuePositioning: 'Ningún robot en su línea telefónica. Quien llama recibe un mensaje de texto de verdad, con sus palabras, y usted conserva su número.',
+  rescuePositioning: 'Ningún robot se pone a conversar con quien le llama: escucha un saludo corto y enseguida recibe un mensaje de texto real, escrito por usted, y usted conserva su número.',
   rescueStatus: 'Está en desarrollo. Entrar a la lista de lanzamiento es gratis y no hay nada que comprar.',
   rescueCta: 'Únase a la lista de lanzamiento',
   rescueLearnMore: 'Cómo funciona Missed-Call Rescue',

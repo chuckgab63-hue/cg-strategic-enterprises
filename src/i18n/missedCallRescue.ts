@@ -240,7 +240,7 @@ const en = {
   check: {
     title: 'Not sure how many calls you are missing?',
     body: 'Take the free missed-call check. Six questions, under a minute, no sign-up, and the numbers are on the page as soon as you answer them.',
-    positioning: 'No robot on your phone line. Your callers get a real text, in your words, and you keep your number.',
+    positioning: 'No robot holds a conversation with your caller: they hear a short greeting, then get a real text in your own words, and you keep your number.',
     link: 'Free missed-call check',
   },
 
@@ -435,7 +435,7 @@ const es: typeof en = {
   check: {
     title: '¿No sabe cuántas llamadas está perdiendo?',
     body: 'Haga la revisión gratuita de llamadas perdidas. Seis preguntas, menos de un minuto, sin registrarse, y los números aparecen en la página en cuanto las responda.',
-    positioning: 'Ningún robot en su línea telefónica. Quien llama recibe un mensaje de texto de verdad, con sus palabras, y usted conserva su número.',
+    positioning: 'Ningún robot se pone a conversar con quien le llama: escucha un saludo corto y enseguida recibe un mensaje de texto real, escrito por usted, y usted conserva su número.',
     link: 'Revisión gratuita de llamadas perdidas',
   },
 
