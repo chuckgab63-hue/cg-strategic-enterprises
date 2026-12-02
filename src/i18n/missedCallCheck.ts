@@ -9,7 +9,9 @@
 //  * No statistics. Not one. `voicemailLine` is a plain sentence about what
 //    people do, with no figure and no "studies show" — if a real, citable
 //    source for it ever exists it gets a visible link, and until then the
-//    sentence stays unquantified.
+//    sentence stays unquantified. It said "Most callers" until 2026-12-02;
+//    "most" is a quantified claim with nothing behind it, so it is "Many" now.
+//    Do not put "most" back without a source to link.
 //  * The per-trade job values are a starting point, not data, and
 //    `valueHint` says so where the visitor can see it.
 //  * "At risk", never "lost", for the money. The check counts every
@@ -23,7 +25,11 @@
 //    that sentence shipped next to a form that then offered one, for the few
 //    hours between this page going live and 2026-12-02. `rescueFree` is the
 //    no-deposit sentence and the page swaps it for the Rescue page's own
-//    `deposit.optional` whenever a Payment Link is set.
+//    `deposit.optional` whenever a Payment Link is set. Describing the
+//    deposit in that line is not the same as offering it: the BUTTON still
+//    only ever appears in the success panel, after the free signup, which is
+//    what the rule above is about and what /missed-call-rescue has always
+//    done in its own body copy.
 //  * Text-back only. Never "call back", never "answers your calls", never
 //    "AI receptionist" — that is a different product on a different page.
 //  * The positioning line rules out a bot CONVERSATION, not a bot voice. A
@@ -90,7 +96,7 @@ const en = {
     'Those jobs, times your average job value, gives the revenue at risk.',
   ],
   formulaNote: 'Every number here comes from your own answers. We count each unanswered call as at risk, which is why this says "at risk" and not "lost" — some of those callers do try again.',
-  voicemailLine: 'Most callers who reach voicemail call the next business instead.',
+  voicemailLine: 'Many callers who reach voicemail just call the next business.',
   afterHoursLine: 'Most of your missed calls land when you are shut. Those callers are not waiting until Monday.',
   zeroState: 'Enter your calls per week to see what this adds up to.',
 
@@ -131,7 +137,7 @@ const en = {
   rescueHeading: 'Missed-Call Rescue',
   rescueIntro: 'A missed call does not have to be a lost one. Missed-Call Rescue texts the caller back from your own number, in your words, the moment a call goes unanswered — and texts you so you know it happened.',
   rescuePositioning: 'No bot conversation. Callers hear a quick greeting, then get a real text in your words, and you keep your number.',
-  rescueInDev: 'It is in development.',
+  rescueInDev: "It's in development.",
   /**
    * Only true while no deposit is configured. With a Payment Link set, the
    * page says the deposit sentence instead — taken from the Rescue page's own
@@ -208,7 +214,7 @@ const es: typeof en = {
     'Esos trabajos, por el valor promedio de un trabajo, dan los ingresos en riesgo.',
   ],
   formulaNote: 'Todos los números salen de sus propias respuestas. Contamos cada llamada sin contestar como en riesgo, y por eso dice "en riesgo" y no "perdidos": algunas de esas personas vuelven a llamar.',
-  voicemailLine: 'La mayoría de quienes caen en el buzón de voz llaman al siguiente negocio.',
+  voicemailLine: 'Muchas de las personas que caen en el buzón de voz simplemente llaman al siguiente negocio.',
   afterHoursLine: 'La mayoría de sus llamadas perdidas llegan cuando está cerrado. Esas personas no van a esperar hasta el lunes.',
   zeroState: 'Ingrese sus llamadas por semana para ver a cuánto suma esto.',
 
