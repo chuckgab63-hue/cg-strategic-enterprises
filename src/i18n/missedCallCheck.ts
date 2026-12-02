@@ -214,7 +214,7 @@ const es: typeof en = {
     'Esos trabajos, por el valor promedio de un trabajo, dan los ingresos en riesgo.',
   ],
   formulaNote: 'Todos los números salen de sus propias respuestas. Contamos cada llamada sin contestar como en riesgo, y por eso dice "en riesgo" y no "perdidos": algunas de esas personas vuelven a llamar.',
-  voicemailLine: 'Muchas de las personas que caen en el buzón de voz simplemente llaman al siguiente negocio.',
+  voicemailLine: 'Muchos de quienes caen en el buzón de voz simplemente llaman al siguiente negocio.',
   afterHoursLine: 'La mayoría de sus llamadas perdidas llegan cuando está cerrado. Esas personas no van a esperar hasta el lunes.',
   zeroState: 'Ingrese sus llamadas por semana para ver a cuánto suma esto.',
 
