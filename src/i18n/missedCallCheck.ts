@@ -19,6 +19,11 @@
 //  * No price for Missed-Call Rescue. The $19 deposit is the only figure
 //    allowed, it comes from src/config/launchDeposit.ts, and it is only ever
 //    offered after the free signup (src/components/LaunchDepositOffer.tsx).
+//    The page must NOT say "nothing to buy" while a deposit is configured:
+//    that sentence shipped next to a form that then offered one, for the few
+//    hours between this page going live and 2026-12-02. `rescueFree` is the
+//    no-deposit sentence and the page swaps it for the Rescue page's own
+//    `deposit.optional` whenever a Payment Link is set.
 //  * Text-back only. Never "call back", never "answers your calls", never
 //    "AI receptionist" — that is a different product on a different page.
 //  * The positioning line rules out a bot CONVERSATION, not a bot voice. A
@@ -126,7 +131,14 @@ const en = {
   rescueHeading: 'Missed-Call Rescue',
   rescueIntro: 'A missed call does not have to be a lost one. Missed-Call Rescue texts the caller back from your own number, in your words, the moment a call goes unanswered — and texts you so you know it happened.',
   rescuePositioning: 'No bot conversation. Callers hear a quick greeting, then get a real text in your words, and you keep your number.',
-  rescueStatus: 'It is in development. Joining the launch list is free, and there is nothing to buy.',
+  rescueInDev: 'It is in development.',
+  /**
+   * Only true while no deposit is configured. With a Payment Link set, the
+   * page says the deposit sentence instead — taken from the Rescue page's own
+   * copy, never restated here, so there is one description of the deposit on
+   * the site (src/i18n/missedCallRescue.ts, `deposit.optional`).
+   */
+  rescueFree: 'Joining the launch list is free, and there is nothing to buy.',
   rescueCta: 'Join the launch list',
   rescueLearnMore: 'How Missed-Call Rescue works',
 
@@ -237,7 +249,8 @@ const es: typeof en = {
   rescueHeading: 'Missed-Call Rescue',
   rescueIntro: 'Una llamada perdida no tiene que ser un cliente perdido. Missed-Call Rescue le manda un mensaje de texto a quien llamó, desde su propio número y con sus palabras, en el momento en que una llamada queda sin contestar, y a usted le avisa por texto para que lo sepa.',
   rescuePositioning: 'Sin conversaciones con un robot. Quien le llama escucha un saludo breve y luego recibe un mensaje de texto real, escrito por usted, y usted conserva su número.',
-  rescueStatus: 'Está en desarrollo. Entrar a la lista de lanzamiento es gratis y no hay nada que comprar.',
+  rescueInDev: 'Está en desarrollo.',
+  rescueFree: 'Entrar a la lista de lanzamiento es gratis y no hay nada que comprar.',
   rescueCta: 'Únase a la lista de lanzamiento',
   rescueLearnMore: 'Cómo funciona Missed-Call Rescue',
 

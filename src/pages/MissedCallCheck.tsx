@@ -461,7 +461,13 @@ export default function MissedCallCheck() {
           <h2 className="text-white font-bold text-xl">{t.rescueHeading}</h2>
           <p className="text-sm text-slate-300 leading-relaxed">{t.rescueIntro}</p>
           <p className="text-sm text-slate-200 leading-relaxed font-semibold">{t.rescuePositioning}</p>
-          <p className="text-xs text-slate-400 leading-relaxed">{t.rescueStatus}</p>
+          {/* "Nothing to buy" is only true with no deposit configured. With a
+              Payment Link set, the form below offers a $19 hold in its success
+              panel, so this line says so first — in the Rescue page's own
+              words, so the deposit is described once on the site. */}
+          <p className="text-xs text-slate-400 leading-relaxed">
+            {t.rescueInDev} {deposit ? rescue.deposit.optional : t.rescueFree}
+          </p>
           <ContactForm
             source={MISSED_CALL_RESCUE_WAITLIST_SOURCE}
             copy={rescue.notify.form}
