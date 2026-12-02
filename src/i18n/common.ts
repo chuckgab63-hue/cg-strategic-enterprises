@@ -100,7 +100,7 @@ const es: typeof en = {
     pestControl: 'Control de plagas',
     lawnCare: 'Jardinería',
     mealPrep: 'Calculadora de comidas preparadas',
-    missedCallCheck: 'Revisión gratuita de llamadas perdidas',
+    missedCallCheck: 'Revisión gratis de llamadas perdidas',
     websiteCheck: 'Revisión del sitio web',
     missedCallCalculator: 'Calculadora de llamadas perdidas',
     faq: 'Preguntas frecuentes',

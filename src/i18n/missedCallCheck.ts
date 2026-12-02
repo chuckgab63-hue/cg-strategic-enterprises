@@ -21,11 +21,15 @@
 //    offered after the free signup (src/components/LaunchDepositOffer.tsx).
 //  * Text-back only. Never "call back", never "answers your calls", never
 //    "AI receptionist" — that is a different product on a different page.
-//  * The positioning line says no robot HOLDS A CONVERSATION, not that there
-//    is no robot on the line. A forwarded call does hear a short synthesised
-//    greeting (Polly.Joanna) before the text goes out, so the shorter claim
-//    would not survive a customer ringing the number. getcgstrategic.com
-//    carries this same sentence word for word.
+//  * The positioning line rules out a bot CONVERSATION, not a bot voice. A
+//    forwarded call does hear a short synthesised greeting (Polly.Joanna)
+//    before the text goes out, so "no robot on your phone line" would not
+//    survive a customer ringing the number. Chuck settled this wording on
+//    2026-12-02 and getcgstrategic.com carries it word for word — keep the
+//    two identical.
+//  * The Spanish says "escrito por usted", not "con sus palabras": Spanish
+//    "sus" does not say whose words, and whose words go out is the entire
+//    claim. The English needs no equivalent change.
 
 /** The numbers a report line needs, already formatted in the page language. */
 export interface CheckSummaryValues {
@@ -121,7 +125,7 @@ const en = {
 
   rescueHeading: 'Missed-Call Rescue',
   rescueIntro: 'A missed call does not have to be a lost one. Missed-Call Rescue texts the caller back from your own number, in your words, the moment a call goes unanswered — and texts you so you know it happened.',
-  rescuePositioning: 'No robot holds a conversation with your caller: they hear a short greeting, then get a real text in your own words, and you keep your number.',
+  rescuePositioning: 'No bot conversation. Callers hear a quick greeting, then get a real text in your words, and you keep your number.',
   rescueStatus: 'It is in development. Joining the launch list is free, and there is nothing to buy.',
   rescueCta: 'Join the launch list',
   rescueLearnMore: 'How Missed-Call Rescue works',
@@ -158,7 +162,7 @@ const en = {
 };
 
 const es: typeof en = {
-  badge: 'Revisión gratuita',
+  badge: 'Revisión gratis',
   title: 'Usted conoce a sus clientes. ¿Conoce sus llamadas perdidas?',
   intro: 'Responda seis preguntas rápidas y vea cuántas llamadas está perdiendo y cuánto podrían valer. Toma menos de un minuto, no hay que registrarse y sus respuestas se quedan en su navegador a menos que nos pida el informe por correo.',
 
@@ -232,7 +236,7 @@ const es: typeof en = {
 
   rescueHeading: 'Missed-Call Rescue',
   rescueIntro: 'Una llamada perdida no tiene que ser un cliente perdido. Missed-Call Rescue le manda un mensaje de texto a quien llamó, desde su propio número y con sus palabras, en el momento en que una llamada queda sin contestar, y a usted le avisa por texto para que lo sepa.',
-  rescuePositioning: 'Ningún robot se pone a conversar con quien le llama: escucha un saludo corto y enseguida recibe un mensaje de texto real, escrito por usted, y usted conserva su número.',
+  rescuePositioning: 'Sin conversaciones con un robot. Quien le llama escucha un saludo breve y luego recibe un mensaje de texto real, escrito por usted, y usted conserva su número.',
   rescueStatus: 'Está en desarrollo. Entrar a la lista de lanzamiento es gratis y no hay nada que comprar.',
   rescueCta: 'Únase a la lista de lanzamiento',
   rescueLearnMore: 'Cómo funciona Missed-Call Rescue',
@@ -241,8 +245,8 @@ const es: typeof en = {
   calculatorIntro: 'La calculadora completa agrega a quienes nunca vuelven a llamar y lo que vale un cliente que regresa con el tiempo.',
   calculatorCta: 'Abrir la calculadora del costo de las llamadas perdidas',
 
-  breadcrumbs: { label: 'Ruta de navegación', home: 'Inicio', here: 'Revisión gratuita de llamadas perdidas' },
-  schema: { name: 'Revisión gratuita de llamadas perdidas', description: 'Una estimación gratuita de cuántas llamadas pierde un negocio y cuánto valen esos ingresos.' },
+  breadcrumbs: { label: 'Ruta de navegación', home: 'Inicio', here: 'Revisión gratis de llamadas perdidas' },
+  schema: { name: 'Revisión gratis de llamadas perdidas', description: 'Una estimación gratuita de cuántas llamadas pierde un negocio y cuánto valen esos ingresos.' },
 
   summary: (v: CheckSummaryValues) => [
     'Su revisión gratuita de llamadas perdidas',

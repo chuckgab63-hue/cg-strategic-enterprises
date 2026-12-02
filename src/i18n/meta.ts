@@ -261,7 +261,7 @@ export const SITE_ROUTES: SiteRoute[] = [
         description: 'You know your customers. Do you know your missed calls? Answer six questions to see how many calls you miss each week and the revenue that puts at risk.',
       },
       es: {
-        title: `Revisión gratuita de llamadas perdidas | ${NAME}`,
+        title: `Revisión gratis de llamadas perdidas | ${NAME}`,
         description: 'Usted conoce a sus clientes. ¿Conoce sus llamadas perdidas? Responda seis preguntas y vea cuántas llamadas pierde y los ingresos que eso pone en riesgo.',
       },
     },

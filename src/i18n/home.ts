@@ -293,7 +293,7 @@ const es: typeof en = {
         title: 'Missed-Call Rescue',
         body: `Cada llamada que usted no alcanza le manda un mensaje de texto a esa persona desde su propio número, y a usted le llega un aviso. Una aplicación de autoservicio con ${OFFER.trialDays} días de prueba gratis, en desarrollo.`,
         cta: 'Vea qué hace',
-        secondaryTo: { label: 'Revisión gratuita de llamadas perdidas', path: MISSED_CALL_CHECK_PATH },
+        secondaryTo: { label: 'Revisión gratis de llamadas perdidas', path: MISSED_CALL_CHECK_PATH },
       },
       // DM Rescue card: NEW, not yet reviewed by a native speaker.
       {
