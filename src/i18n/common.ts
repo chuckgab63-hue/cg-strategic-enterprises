@@ -15,6 +15,11 @@ const en = {
     skunkworks: 'Skunkworks',
     contact: 'Contact',
     pestControl: 'Pest Control',
+    // Header only, like mealPrepNav above: the footer's Services column keeps
+    // the full label. English reads the same either way; Spanish shortens to
+    // "Plagas", which is what keeps the Spanish header row from outgrowing the
+    // English one and overlapping the wordmark (see GlobalHeader's WIDTHS note).
+    pestControlNav: 'Pest Control',
     lawnCare: 'Lawn Care',
     mealPrep: 'Meal Prep Calculator',
     missedCallCheck: 'Free Missed-Call Check',
@@ -93,11 +98,18 @@ const es: typeof en = {
     // Services link and the footer's new labels and headings: NEW, not yet reviewed.
     services: 'Servicios',
     engine: 'Automatización y flujos de trabajo',
-    mealPrepNav: 'Comidas preparadas',
+    // Header only. NEEDS NATIVE REVIEW: shortened from "Comidas preparadas" so
+    // the Spanish header fits; the footer and the page titles keep the full
+    // name. Check it still reads as the meal-prep service and not as food
+    // generally.
+    mealPrepNav: 'Comidas',
     videos: 'Videos',
     skunkworks: 'Skunkworks',
     contact: 'Contacto',
     pestControl: 'Control de plagas',
+    // Header only. NEEDS NATIVE REVIEW: shortened from "Control de plagas";
+    // the footer's Services column still says it in full.
+    pestControlNav: 'Plagas',
     lawnCare: 'Jardinería',
     mealPrep: 'Calculadora de comidas preparadas',
     missedCallCheck: 'Revisión gratis de llamadas perdidas',
