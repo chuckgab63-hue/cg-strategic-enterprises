@@ -7,6 +7,7 @@ import { useLang, useLocalePath, useT } from '../i18n/useLang';
 import consentDict from '../i18n/consent';
 import contactDict from '../i18n/contact';
 import { trackEvent } from '../lib/analytics';
+import { appendMustHave, MUST_HAVE_MAX } from '../lib/launchQuestion';
 
 export interface ContactFormCopy {
   firstNamePlaceholder: string;
@@ -17,6 +18,17 @@ export interface ContactFormCopy {
   submittingLabel: string;
   successTitle: string;
   successMessage: string;
+  /**
+   * The optional "what would make it a must-have?" question, on the
+   * launch-list forms only. Present means the field renders; absent means
+   * this form is exactly what it was, which is how /contact and every other
+   * caller stay untouched.
+   *
+   * The answer is NOT a new field in the payload — it is appended to
+   * `message` (src/lib/launchQuestion.ts), so it reaches the Leads sheet and
+   * the alert email without the Make scenario being edited.
+   */
+  mustHave?: { label: string; placeholder: string };
 }
 
 interface ContactFormProps {
@@ -43,7 +55,7 @@ interface ContactFormProps {
 }
 
 const EMPTY_FORM = {
-  firstName: '', lastName: '', email: '', phone: '', message: '',
+  firstName: '', lastName: '', email: '', phone: '', message: '', mustHave: '',
   smsConsent: false, smsMarketingConsent: false, emailMarketingConsent: false,
 };
 
@@ -78,6 +90,7 @@ export default function ContactForm({ source, copy, initialMessage = '', onSucce
   const [nameErrors, setNameErrors] = useState({ firstName: '', lastName: '' });
   const phoneRef = useRef<HTMLInputElement>(null);
   const phoneId = useId();
+  const mustHaveId = useId();
   const phoneErrorId = useId();
   const firstNameErrorId = useId();
   const lastNameErrorId = useId();
@@ -123,7 +136,11 @@ export default function ContactForm({ source, copy, initialMessage = '', onSucce
       return;
     }
     setFormStatus('submitting');
-    const { firstName: _first, lastName: _last, phone, smsConsent, smsMarketingConsent, emailMarketingConsent, ...fields } = formData;
+    // `mustHave` is pulled out here on purpose: it must never become a key of
+    // its own in the body (see src/lib/launchQuestion.ts). It goes into
+    // `message` below and nowhere else, so the payload Make receives has
+    // exactly the fields it had before.
+    const { firstName: _first, lastName: _last, phone, mustHave, smsConsent, smsMarketingConsent, emailMarketingConsent, ...fields } = formData;
     const now = new Date().toISOString();
     try {
       const response = await fetch(CONTACT_WEBHOOK_URL, {
@@ -135,6 +152,7 @@ export default function ContactForm({ source, copy, initialMessage = '', onSucce
           // Kept alongside the split fields so existing Make.com mappings keep working.
           name: `${firstName} ${lastName}`.trim(),
           ...fields,
+          message: appendMustHave(fields.message, mustHave),
           phone: phone.trim(),
           source,
           // "en" or "es": the page language, so follow-ups can be in Spanish.
@@ -227,6 +245,25 @@ export default function ContactForm({ source, copy, initialMessage = '', onSucce
         value={formData.message} onChange={(e) => setFormData({...formData, message: e.target.value})}
         className={`${inputClass} border-slate-700 resize-none`}
       />
+      {/* The optional launch-list question. Rendered only when the caller
+          passes copy for it, and placed above the phone so the phone keeps
+          sitting directly above the SMS consent boxes. */}
+      {copy.mustHave && (
+        <div className="flex flex-col gap-2">
+          <label htmlFor={mustHaveId} className="text-xs font-semibold text-slate-300">
+            {copy.mustHave.label}
+          </label>
+          <textarea
+            id={mustHaveId}
+            rows={3}
+            maxLength={MUST_HAVE_MAX}
+            placeholder={copy.mustHave.placeholder}
+            value={formData.mustHave}
+            onChange={(e) => setFormData({ ...formData, mustHave: e.target.value })}
+            className={`${inputClass} border-slate-700 resize-none`}
+          />
+        </div>
+      )}
       {/* The phone sits directly above the SMS consent box so carrier (A2P) reviewers
           can see which number the consent applies to. Optional unless a text box is ticked. */}
       <div className="flex flex-col gap-2">

@@ -185,6 +185,10 @@ const en = {
       submittingLabel: 'Adding you…',
       successTitle: "You're on the list.",
       successMessage: 'We will email you the day Missed-Call Rescue opens.',
+      mustHave: {
+        label: 'What would make it a must-have for you?',
+        placeholder: 'Optional — the one thing that would make you say yes.',
+      },
     } as ContactFormCopy,
   },
 
@@ -403,6 +407,10 @@ const es: typeof en = {
       submittingLabel: 'Agregándolo…',
       successTitle: 'Ya está en la lista.',
       successMessage: 'Le escribimos el día que salga Missed-Call Rescue.',
+      mustHave: {
+        label: '¿Qué lo haría indispensable para usted?',
+        placeholder: 'Opcional: lo único que lo haría decir que sí.',
+      },
     },
   },
 
