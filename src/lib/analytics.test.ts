@@ -4,6 +4,7 @@ const track = vi.fn();
 vi.mock('@vercel/analytics/react', () => ({ track: (...args: unknown[]) => track(...args) }));
 
 const { stripQueryAndHash, trackEvent, analyticsBeforeSend, isAnalyticsIgnored, setAnalyticsIgnored, IGNORE_ANALYTICS_KEY, LEGACY_IGNORE_ANALYTICS_KEY } = await import('./analytics');
+const { START_LINK_KEYS } = await import('../config/start');
 
 describe('analytics privacy', () => {
   beforeEach(() => track.mockClear());
@@ -59,6 +60,32 @@ describe('analytics privacy', () => {
     expect(track).toHaveBeenCalledWith('home_website_check_click', { language: 'es', placement: 'section' });
     trackEvent('home_case_study_click', 'en');
     expect(track).toHaveBeenLastCalledWith('home_case_study_click', { language: 'en' });
+  });
+
+  // The QR landing page on the business cards. Every row on it sends the same
+  // event, and the only thing that tells them apart is a key out of
+  // src/config/start.ts — never the label, the URL or anything a visitor did.
+  it('sends the /start taps with only the language and a fixed link key', () => {
+    trackEvent('start_link_click', 'en', { link: 'missed_call_check' });
+    trackEvent('start_link_click', 'es', { link: 'website_check' });
+    trackEvent('start_vcard_download', 'en');
+    expect(track.mock.calls).toEqual([
+      ['start_link_click', { language: 'en', link: 'missed_call_check' }],
+      ['start_link_click', { language: 'es', link: 'website_check' }],
+      ['start_vcard_download', { language: 'en' }],
+    ]);
+  });
+
+  it('sends no key but language and link from /start, for every button on it', () => {
+    for (const link of START_LINK_KEYS) trackEvent('start_link_click', 'en', { link });
+    expect(track.mock.calls.length).toBe(START_LINK_KEYS.length);
+    for (const [name, payload] of track.mock.calls) {
+      expect(name).toBe('start_link_click');
+      // The whole payload, so a value typed by a visitor cannot be added
+      // later without this failing.
+      expect(Object.keys(payload as object).sort()).toEqual(['language', 'link']);
+      expect(START_LINK_KEYS).toContain((payload as { link: string }).link);
+    }
   });
 
   describe('opt-out flag', () => {

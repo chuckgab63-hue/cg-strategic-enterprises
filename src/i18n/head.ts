@@ -45,6 +45,12 @@ export function headFor(pathname: string): HeadData {
   if (!route) {
     return { lang, htmlLang: lang, ...NOT_FOUND_META[lang], alternates: [], noindex: true };
   }
+  // An unlisted page (/start, the QR landing page on the business cards): its
+  // own title and description, because the link gets shared by hand, but
+  // noindex, no canonical and no hreflang pair. See SiteRoute.unlisted.
+  if (route.unlisted) {
+    return { lang, htmlLang: lang, ...route.meta[lang], alternates: [], noindex: true };
+  }
 
   const { title, description } = route.meta[lang];
   const canonical = absolute(localizePath(route.path, lang));

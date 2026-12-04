@@ -48,6 +48,9 @@ export const PAGE_FILES: [path: string, file: string][] = [
   ['/videos/meal-prep-ordering-tour', 'VideoWatch'],
   ['/videos/lawn-care-site-tour', 'VideoWatch'],
   ['/videos/pest-control-site-tour', 'VideoWatch'],
+  // The QR landing page on the business cards. Pre-rendered like any other
+  // page, but noindex and out of the sitemap (SiteRoute.unlisted in meta.ts).
+  ['/start', 'Start'],
 ];
 
 /** The page file for an English path ("/" for the home page), if it has one. */

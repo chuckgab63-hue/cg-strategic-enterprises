@@ -135,7 +135,9 @@ export function applyFallbackHead(indexHtml: string): string {
 }
 
 export function sitemapXml(): string {
-  const urls = SITE_ROUTES.flatMap(route => {
+  // Unlisted pages are pre-rendered and routed, but never listed: /start is
+  // the QR landing page on the business cards (SiteRoute.unlisted).
+  const urls = SITE_ROUTES.filter(route => !route.unlisted).flatMap(route => {
     // The languages this route exists in, minus Spanish while it is unlisted.
     const langs = routeLangs(route).filter(l => SPANISH_PUBLIC || l === 'en');
     return langs.map(lang => {

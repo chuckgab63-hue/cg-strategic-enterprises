@@ -82,7 +82,8 @@ describe('page meta', () => {
     const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>(\n    <lastmod>([^<]+)<\/lastmod>)?/g)];
     // Not simply routes x languages any more: a watch page built from an
     // English-only recording has no Spanish URL at all (SiteRoute.langs).
-    const expected = SITE_ROUTES.reduce(
+    // ...and an unlisted route has no URL in the sitemap at all (/start).
+    const expected = SITE_ROUTES.filter(r => !r.unlisted).reduce(
       (n, r) => n + routeLangs(r).filter(l => SPANISH_PUBLIC || l === 'en').length, 0);
     expect(locs.length).toBe(expected);
     for (const [, loc, , lastmod] of locs) expect(lastmod, loc).toMatch(/^\d{4}-\d{2}-\d{2}$/);
@@ -118,6 +119,67 @@ describe('page meta', () => {
     expect(headFor('/contact').noindex).toBe(false);
     expect(headFor('/contact').alternates.length).toBe(SPANISH_PUBLIC ? 3 : 0);
     expect(sitemapXml().includes('/es')).toBe(SPANISH_PUBLIC);
+  });
+});
+
+// /start is the page the QR code on the business cards opens. It has to be
+// pre-rendered in both languages and reachable, and it has to stay out of
+// search: a QR landing page competing in a search result with the pages it
+// links to is worse than not being there at all.
+describe('the /start QR landing page', () => {
+  it('is pre-rendered in both languages, as its own file', () => {
+    const files = new Map(prerenderTargets().map(t => [t.path, t.file]));
+    expect(files.get('/start')).toBe('start/index.html');
+    expect(files.get('/es/start')).toBe('es/start/index.html');
+  });
+
+  it('serves the page at both URLs, not the 404 (the SPA catch-all answers 200)', () => {
+    // The thing a request to a live URL can actually be judged on: the title
+    // in the HTML Vercel returns. A path with no page of its own gets the
+    // not-found title through the same code, so comparing the two is what
+    // tells a real page from the shell.
+    const shell = '<html lang="en"><head><title>x</title></head><body></body></html>';
+    const missing = headFor('/no-such-page').title;
+    for (const [path, lang] of [['/start', 'en'], ['/es/start', 'es']] as const) {
+      const head = headFor(path);
+      expect(head.title, path).toBe(findRoute('/start')!.meta[lang].title);
+      expect(head.title, path).not.toBe(missing);
+      expect(head.description, path).toBeTruthy();
+      expect(applyHead(shell, head)).toContain(`<title>${head.title}</title>`);
+    }
+    expect(headFor('/start').title).not.toBe(headFor('/es/start').title);
+  });
+
+  it('is noindex, with no canonical and no hreflang, in both languages', () => {
+    for (const path of ['/start', '/es/start', '/start/']) {
+      const head = headFor(path);
+      expect(head.noindex, path).toBe(true);
+      expect(head.canonical, path).toBeUndefined();
+      expect(head.alternates, path).toEqual([]);
+    }
+    expect(renderHeadTags(headFor('/start'))).toContain('<meta name="robots" content="noindex" data-seo />');
+  });
+
+  it('is left out of the sitemap', () => {
+    expect(sitemapXml()).not.toContain('/start');
+  });
+
+  it('has its rewrite, and sends a missing contact card to a 404 rather than the shell', () => {
+    const { rewrites } = JSON.parse(vercelJson) as { rewrites: { source: string; destination: string }[] };
+    const bySource = new Map(rewrites.map(r => [r.source, r.destination]));
+    expect(bySource.get('/start')).toBe('/start/index.html');
+    expect(bySource.get('/es/start')).toBe('/es/start/index.html');
+
+    const last = rewrites.at(-1)!;
+    const shell = new RegExp(`^(?:${last.source})$`);
+    expect(shell.test('/start')).toBe(true);
+    expect(shell.test('/start/chuck-gabbard.vcf')).toBe(false);
+  });
+
+  it('names the contact card’s media type, so every phone hands it to Contacts', () => {
+    const { headers } = JSON.parse(vercelJson) as { headers: { source: string; headers: { key: string; value: string }[] }[] };
+    const card = headers.find(h => h.source === '/start/chuck-gabbard.vcf');
+    expect(card?.headers).toContainEqual({ key: 'Content-Type', value: 'text/vcard; charset=utf-8' });
   });
 });
 

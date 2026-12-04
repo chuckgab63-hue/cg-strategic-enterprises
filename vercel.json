@@ -81,6 +81,17 @@
       "statusCode": 301
     }
   ],
+  "headers": [
+    {
+      "source": "/start/chuck-gabbard.vcf",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/vcard; charset=utf-8"
+        }
+      ]
+    }
+  ],
   "rewrites": [
     {
       "source": "/videos",
@@ -255,6 +266,10 @@
       "destination": "/terms/index.html"
     },
     {
+      "source": "/start",
+      "destination": "/start/index.html"
+    },
+    {
       "source": "/es",
       "destination": "/es/index.html"
     },
@@ -395,7 +410,11 @@
       "destination": "/es/terms/index.html"
     },
     {
-      "source": "/((?!videos/|guides/|images/)(?!.*[.](?:avif|bmp|gif|ico|jpe?g|m4v|mov|mp4|ogv|pdf|png|svg|tiff?|vtt|webm|webp)$).*)",
+      "source": "/es/start",
+      "destination": "/es/start/index.html"
+    },
+    {
+      "source": "/((?!videos/|guides/|images/)(?!.*[.](?:avif|bmp|gif|ico|jpe?g|m4v|mov|mp4|ogv|pdf|png|svg|tiff?|vcf|vtt|webm|webp)$).*)",
       "destination": "/app-shell.html"
     }
   ]

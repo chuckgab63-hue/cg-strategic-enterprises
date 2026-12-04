@@ -4,14 +4,15 @@
 // tags utm_source, utm_medium, utm_campaign, utm_content and utm_term, kept so visits
 // from emails and ads are attributed; custom events
 // carry only their name, the page language and (for check_learn_more,
-// home_website_check_click and home_industry_click) which card or button was
-// used, never anything typed into a form.
+// home_website_check_click, home_industry_click and start_link_click) which
+// card or button was used, never anything typed into a form.
 // The owner's own visits are dropped entirely: /analytics-optout (or the older
 // /ignore-me) sets a flag in this browser's localStorage that
 // analyticsBeforeSend checks on every event.
 
 import { track, type BeforeSendEvent } from '@vercel/analytics/react';
 import { langFromPath, type Lang } from '../i18n/lang';
+import type { StartLinkKey } from '../config/start';
 
 export type AnalyticsEvent =
   | 'website_check_submitted'
@@ -29,7 +30,9 @@ export type AnalyticsEvent =
   | 'home_industry_click'
   | 'pest_feature_toggled'
   | 'pest_tier_cta'
-  | 'lawn_tier_cta';
+  | 'lawn_tier_cta'
+  | 'start_link_click'
+  | 'start_vcard_download';
 
 /** public/alex-voice.js dispatches this on window when a call connects (it can't import this module). */
 export const ALEX_CALL_STARTED_EVENT = 'cg:alex-call-started';
@@ -115,6 +118,13 @@ export interface EventDetail {
   tier?: string;
   /** Which hero highlight was used (home_industry_click). */
   industry?: HomeIndustry;
+  /**
+   * Which button on /start was tapped (start_link_click). One of the fixed
+   * keys in src/config/start.ts, so the event can say "the Website Check
+   * button" without carrying the URL, the label or anything the visitor did.
+   * start_vcard_download carries no detail at all: there is only one card.
+   */
+  link?: StartLinkKey;
 }
 
 export function trackEvent(name: AnalyticsEvent, language: Lang, extra: EventDetail = {}) {

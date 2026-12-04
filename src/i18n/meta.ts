@@ -11,6 +11,7 @@ import { FEATURE_META, FEATURE_SLUGS, HUB_META, MEAL_PREP_FEATURES_PATH, feature
 import { LAWN_CARE_META, LAWN_CARE_PATH } from './lawnCareMeta.ts';
 import { PEST_CONTROL_META, PEST_CONTROL_PATH } from './pestControlMeta.ts';
 import { DM_RESCUE_PATH, MISSED_CALL_RESCUE_PATH } from '../config/offers.ts';
+import { START_PATH } from '../config/start.ts';
 
 export interface PageMeta {
   title: string;
@@ -69,6 +70,21 @@ export interface SiteRoute {
    * the sitemap or named in an hreflang tag.
    */
   langs?: Lang[];
+  /**
+   * A page that is routed and pre-rendered like any other, but deliberately
+   * kept out of search: noindex, no canonical, no hreflang pair, and no entry
+   * in the sitemap.
+   *
+   * Only /start so far. It is the landing page behind the QR code on the
+   * business cards — it exists for someone holding a card, and a search
+   * result for it would compete with the real pages it links to. It still
+   * gets a proper title and description, because a link to it is shared by
+   * hand more often than any page on the site.
+   *
+   * Different from `langs`, which is about a page that does not exist in a
+   * language. An unlisted page exists in both and is simply not advertised.
+   */
+  unlisted?: true;
 }
 
 /** The languages a route exists in; every language unless it says otherwise. */
@@ -727,6 +743,26 @@ export const SITE_ROUTES: SiteRoute[] = [
     },
     lastmod: '2026-11-23',
     langs: ['en'],
+  },
+  {
+    // The QR code on the printed business cards opens
+    // https://cgstrategic.dev/start?utm_source=card. Unlisted: a real title
+    // and description for anyone who shares the link, but noindex and out of
+    // the sitemap (SiteRoute.unlisted above). The path is on paper now, so it
+    // cannot change.
+    path: START_PATH,
+    meta: {
+      en: {
+        title: `Chuck Gabbard, Founder | ${NAME}`,
+        description: 'Chuck Gabbard of CG Strategic Enterprises: websites and automation for local businesses in Florida and Georgia. Free tools, my number, and my contact card.',
+      },
+      es: {
+        title: `Chuck Gabbard, fundador | ${NAME}`,
+        description: 'Chuck Gabbard de CG Strategic Enterprises: sitios web y automatización para negocios locales en Florida y Georgia. Herramientas gratuitas, mi número y mi tarjeta de contacto.',
+      },
+    },
+    lastmod: '2026-12-04',
+    unlisted: true,
   },
 ];
 
