@@ -1,7 +1,7 @@
 // Vercel Web Analytics: page views (the <Analytics /> in App.tsx) and a few
 // custom events. Privacy rules: URLs are sent without their fragment or query
 // string (calculator inputs, ?source= tags, ref codes), except the campaign
-// tags utm_source, utm_medium, utm_campaign and utm_content, kept so visits
+// tags utm_source, utm_medium, utm_campaign, utm_content and utm_term, kept so visits
 // from emails and ads are attributed; custom events
 // carry only their name, the page language and (for check_learn_more,
 // home_website_check_click and home_industry_click) which card or button was
@@ -35,7 +35,7 @@ export type AnalyticsEvent =
 export const ALEX_CALL_STARTED_EVENT = 'cg:alex-call-started';
 
 /** The query parameters sent with a URL: campaign tags only. */
-export const KEPT_QUERY_PARAMS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'];
+export const KEPT_QUERY_PARAMS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
 
 /** beforeSend for <Analytics />: keep only origin + path, plus any campaign tags. */
 export function stripQueryAndHash(event: BeforeSendEvent): BeforeSendEvent {

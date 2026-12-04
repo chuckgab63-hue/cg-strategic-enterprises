@@ -24,8 +24,8 @@ describe('analytics privacy', () => {
       })
     ).toEqual({
       type: 'pageview',
-      // Always in the same order; anything else, utm_term included, is dropped.
-      url: 'https://www.cgstrategic.dev/demo-guide?utm_source=email&utm_medium=email&utm_campaign=follow-up&utm_content=guide',
+      // Always in the same order; the five utm_ tags are kept and anything else is dropped.
+      url: 'https://www.cgstrategic.dev/demo-guide?utm_source=email&utm_medium=email&utm_campaign=follow-up&utm_content=guide&utm_term=x',
     });
     expect(stripQueryAndHash({ type: 'event', url: 'https://www.cgstrategic.dev/es/demo-guide?utm_campaign=otoño 2026' }).url)
       .toBe('https://www.cgstrategic.dev/es/demo-guide?utm_campaign=oto%C3%B1o+2026');
