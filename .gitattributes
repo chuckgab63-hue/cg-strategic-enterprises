@@ -1,0 +1,5 @@
+# The contact card /start links to. RFC 2426 requires CRLF line endings, and
+# this machine commits with core.autocrlf=true, which would store the file with
+# LF and deploy it that way from Vercel's Linux checkout. -text keeps the bytes
+# exactly as scripts/vcard.mjs wrote them, everywhere.
+*.vcf -text
